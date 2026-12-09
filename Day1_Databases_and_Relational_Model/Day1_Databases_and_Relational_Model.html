@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Databases — Day 1 · Databases: the Invisible Engine of Every App</title>
+<link rel="stylesheet" href="lib/reveal/reveal.css">
+<link rel="stylesheet" href="assets/day1-fonts.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/day1.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<!-- ═══════════════════════════════════════════════════════════
+     OPENING · 00:00–00:05
+     ═══════════════════════════════════════════════════════════ -->
+
+<!-- 1 · TITLE -->
+<section data-part="1" data-label="Welcome" data-t="00:00" data-background-gradient="radial-gradient(900px 640px at 78% 45%, rgba(34,211,238,.13), transparent 70%)">
+  <div class="hero">
+    <div>
+      <p class="brand">UFCFU3-15-3 · Level 6 · Advanced Databases</p>
+      <h1><span class="grad">Day 1</span><br>Databases: the invisible engine of every app</h1>
+      <p class="sub">What a database really is, how Khalti, Pathao and your bank talk to one, why AI can't live without them, and your first MySQL database, built today.</p>
+      <div class="who-row"><span class="avatar">RG</span><p class="who"><strong>Er. Rabin Raj Gautam</strong><br>gautamrabinraj@gmail.com</p></div>
+      <div class="meta"><span>⏱ 1.5 hours</span><span>🛠 <b>~40% hands-on</b></span><span>💻 laptops out</span></div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 520 520" role="img" aria-label="A database at the centre of Khalti, Pathao, mobile banking, Instagram, Daraz and AI">
+        <defs>
+          <radialGradient id="hglow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#22d3ee" stop-opacity=".26"/>
+            <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="htop" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#818cf8"/>
+          </linearGradient>
+          <linearGradient id="hbody" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#0e7490"/><stop offset=".55" stop-color="#4f46e5"/><stop offset="1" stop-color="#312e81"/>
+          </linearGradient>
+        </defs>
+        <circle cx="260" cy="260" r="205" fill="url(#hglow)"/>
+        <circle class="orbit" cx="260" cy="260" r="190"/>
+        <line class="spoke" x1="260" y1="104" x2="260" y2="180"/>
+        <line class="spoke" x1="395" y1="182" x2="332" y2="218"/>
+        <line class="spoke" x1="395" y1="338" x2="332" y2="302"/>
+        <line class="spoke" x1="260" y1="416" x2="260" y2="342"/>
+        <line class="spoke" x1="125" y1="338" x2="188" y2="302"/>
+        <line class="spoke" x1="125" y1="182" x2="188" y2="218"/>
+        <circle class="ring" cx="260" cy="260" r="82"/>
+        <circle class="ring r2" cx="260" cy="260" r="82"/>
+        <g class="bob">
+          <path d="M190,200 v120 a70,20 0 0 0 140,0 v-120" fill="url(#hbody)" stroke="#67e8f9" stroke-width="1.5"/>
+          <path d="M190,240 a70,20 0 0 0 140,0" fill="none" stroke="#a5f3fc" stroke-opacity=".55" stroke-width="1.4"/>
+          <path d="M190,280 a70,20 0 0 0 140,0" fill="none" stroke="#a5f3fc" stroke-opacity=".55" stroke-width="1.4"/>
+          <ellipse cx="260" cy="200" rx="70" ry="20" fill="url(#htop)" stroke="#a5f3fc" stroke-width="1.5"/>
+          <text x="260" y="270" text-anchor="middle" font-family="Sora, sans-serif" font-weight="800" font-size="24" fill="#ffffff">DB</text>
+          <circle cx="308" cy="306" r="4.5" fill="#34d399"><animate attributeName="opacity" values="1;.2;1" dur="1.2s" repeatCount="indefinite"/></circle>
+        </g>
+        <g><circle class="nbg" cx="260" cy="70" r="34" stroke="#a78bfa"/><text class="nic" x="260" y="71">💸</text><text class="nlb" x="260" y="24">Khalti</text></g>
+        <g><circle class="nbg" cx="424.5" cy="165" r="34" stroke="#f472b6"/><text class="nic" x="424.5" y="166">🛵</text><text class="nlb" x="424.5" y="217">Pathao</text></g>
+        <g><circle class="nbg" cx="424.5" cy="355" r="34" stroke="#34d399"/><text class="nic" x="424.5" y="356">🏦</text><text class="nlb" x="424.5" y="407">Mobile banking</text></g>
+        <g><circle class="nbg" cx="260" cy="450" r="34" stroke="#38bdf8"/><text class="nic" x="260" y="451">🤖</text><text class="nlb" x="260" y="502">AI / ChatGPT</text></g>
+        <g><circle class="nbg" cx="95.5" cy="355" r="34" stroke="#fbbf24"/><text class="nic" x="95.5" y="356">📸</text><text class="nlb" x="95.5" y="407">Instagram</text></g>
+        <g><circle class="nbg" cx="95.5" cy="165" r="34" stroke="#fb923c"/><text class="nic" x="95.5" y="166">🛒</text><text class="nlb" x="95.5" y="217">Daraz</text></g>
+        <g opacity="0"><rect x="-27" y="-9" width="54" height="18" rx="9" fill="#0b1020" stroke="#a78bfa"/><text class="tok" x="0" y="4" text-anchor="middle" fill="#c4b5fd">INSERT</text>
+          <animateMotion dur="2.6s" repeatCount="indefinite" path="M260,108 L260,176"/>
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="2.6s" repeatCount="indefinite"/></g>
+        <g opacity="0"><rect x="-27" y="-9" width="54" height="18" rx="9" fill="#0b1020" stroke="#f472b6"/><text class="tok" x="0" y="4" text-anchor="middle" fill="#f9a8d4">UPDATE</text>
+          <animateMotion dur="3s" begin=".7s" repeatCount="indefinite" path="M392,184 L336,216"/>
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="3s" begin=".7s" repeatCount="indefinite"/></g>
+        <g opacity="0"><rect x="-27" y="-9" width="54" height="18" rx="9" fill="#0b1020" stroke="#34d399"/><text class="tok" x="0" y="4" text-anchor="middle" fill="#6ee7b7">COMMIT</text>
+          <animateMotion dur="2.8s" begin="1.3s" repeatCount="indefinite" path="M392,336 L336,304"/>
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="2.8s" begin="1.3s" repeatCount="indefinite"/></g>
+        <g opacity="0"><rect x="-27" y="-9" width="54" height="18" rx="9" fill="#0b1020" stroke="#fbbf24"/><text class="tok" x="0" y="4" text-anchor="middle" fill="#fcd34d">SELECT</text>
+          <animateMotion dur="2.7s" begin=".4s" repeatCount="indefinite" path="M186,304 L128,336"/>
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="2.7s" begin=".4s" repeatCount="indefinite"/></g>
+        <g opacity="0"><rect x="-30" y="-9" width="60" height="18" rx="9" fill="#0b1020" stroke="#38bdf8"/><text class="tok" x="0" y="4" text-anchor="middle" fill="#7dd3fc">vectors</text>
+          <animateMotion dur="3.2s" begin="1.8s" repeatCount="indefinite" path="M260,346 L260,412"/>
+          <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.8;1" dur="3.2s" begin="1.8s" repeatCount="indefinite"/></g>
+      </svg>
+    </div>
+  </div>
+  <aside class="notes"><b>00:00 · 1 min.</b> Welcome. Laptops open, chargers in. Ask while they settle: <i>"Where did a database touch your life before 9 a.m. today?"</i> Point at the picture: six apps, one thing in the middle. That middle thing is today's topic. Press <b>S</b> any time for this speaker window (notes + timer).</aside>
+</section>
+
+<!-- 2 · HOOK -->
+<section data-part="1">
+  <div class="split phone-l">
+    <div class="phone"><div class="island"></div><div class="screen">
+      <div class="clock">8:57</div><div class="date">Wednesday, 7 October</div>
+      <div class="notif"><div class="ai" style="background:#5b2a91">💸</div><div class="tx"><b>Khalti <i>7:42</i></b>Payment successful · Rs 500 paid to Momo Palace</div></div>
+      <div class="notif"><div class="ai" style="background:#c8102e">🛵</div><div class="tx"><b>Pathao <i>8:05</i></b>Your rider Suman is 2 min away</div></div>
+      <div class="notif"><div class="ai" style="background:#0f766e">🏦</div><div class="tx"><b>Mobile Banking <i>8:12</i></b>A/c ••4521 debited NPR 1,200 · electricity bill</div></div>
+      <div class="notif"><div class="ai" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)">📸</div><div class="tx"><b>Instagram <i>8:21</i></b>aarav_23 and 12 others liked your photo</div></div>
+      <div class="notif"><div class="ai" style="background:#f57224">📦</div><div class="tx"><b>Daraz <i>8:40</i></b>Your order has been shipped</div></div>
+      <div class="notif"><div class="ai" style="background:#1d4ed8">🎓</div><div class="tx"><b>College portal <i>8:55</i></b>Attendance marked ✓ Advanced Databases</div></div>
+    </div></div>
+    <div>
+      <div class="toprow"><span class="kicker">Warm-up · 3 min</span></div>
+      <h2>Before 9 a.m., you already used six databases</h2>
+      <p class="lead">Every notification on this screen is a <strong>row someone INSERTed</strong> into a database, then <strong>SELECTed</strong> back for you, in milliseconds, among millions of other users.</p>
+      <div class="callout discuss"><span class="lbl">🗣 Think · pair · share (60 s)</span>Pick one app you used today. What does it <em>store</em> about you? What would break if it <em>forgot everything</em> overnight?</div>
+      <div class="callout tip fragment fade-up"><span class="lbl">💡 The big idea</span>Apps don't "remember" anything by magic. A <strong>database</strong> remembers for them: safely, correctly, for millions of people at the same time.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>3 min.</b> 60 s think-pair, then take 3–4 answers. Push for specifics: Khalti stores balance + every transaction; Pathao stores GPS trail + trips; Instagram stores likes/follows. Ask "what breaks?": Khalti forgets your balance = your money is gone. Then reveal the big idea.</aside>
+</section>
+
+<!-- 3 · MISSION -->
+<section data-part="1">
+  <div class="toprow"><span class="kicker">Today's mission</span><span class="tag min">90 min</span></div>
+  <h2>By the end of today, you can…</h2>
+  <div class="mission">
+    <div><span>🗄️</span>Explain what a database and a DBMS really are</div>
+    <div><span>✅</span>List the benefits of a DBMS over files and Excel</div>
+    <div><span>📱</span>Show the role of a database inside any app</div>
+    <div><span>🔌</span>Trace how Khalti, Pathao and banks talk to a DB</div>
+    <div><span>💾</span>Describe how data is stored and retrieved</div>
+    <div><span>🌍</span>Name the DBMSs that run today's world</div>
+    <div><span>📊</span>Define big data with the 5 V's</div>
+    <div><span>🏢</span>Explain how social media giants keep their data</div>
+    <div><span>🤖</span>Describe the role of databases in AI</div>
+    <div><span>🧭</span>Explain what a vector database does</div>
+    <div class="lab"><span>🛠️</span>Install MySQL + a free GUI on Windows or Mac</div>
+    <div class="lab"><span>⌨️</span>Write CREATE, INSERT, SELECT, UPDATE, DELETE</div>
+  </div>
+  <p class="src">Green tiles are hands-on labs. Every other tile comes with a live demo or a real app example.</p>
+  <aside class="notes"><b>1 min.</b> Read the four corners quickly. Tell them: "At 10:25 we'll do a 6-question quiz on exactly these tiles." This sets accountability.</aside>
+</section>
+
+<!-- 4 · AGENDA -->
+<section data-part="1">
+  <div class="toprow"><span class="kicker">Flight plan · 90 minutes</span></div>
+  <h2>Theory → try it → theory → try it ✈️</h2>
+  <div class="timeline">
+    <div class="slot" style="--dot:var(--p1)"><span class="time">00:00</span><span>Welcome, warm-up, <b>start your downloads</b></span><span class="pill">Intro</span></div>
+    <div class="slot" style="--dot:var(--p1)"><span class="time">00:05</span><span>Part 1 · What actually is a database? DBMS, Sam's spreadsheet, benefits</span><span class="pill">Theory</span></div>
+    <div class="slot lab" style="--dot:var(--lab)"><span class="time">00:15</span><span>Lab A · Install MySQL + SQLyog / Workbench, connect, say hello</span><span class="pill lab">Practical</span></div>
+    <div class="slot" style="--dot:var(--p2)"><span class="time">00:25</span><span>Part 2 · Databases inside Khalti, Pathao and mobile banking</span><span class="pill">Theory</span></div>
+    <div class="slot lab" style="--dot:var(--lab)"><span class="time">00:37</span><span>Lab B · Build <code class="inline">khalti_lite</code>: CRUD + a real money transfer</span><span class="pill lab">Practical</span></div>
+    <div class="slot" style="--dot:var(--p3)"><span class="time">00:55</span><span>Part 3 · How data is stored &amp; retrieved + index speed test (Lab C)</span><span class="pill lab">Both</span></div>
+    <div class="slot" style="--dot:var(--p4)"><span class="time">01:05</span><span>Part 4 · Today's DBMS universe, big data, the social media giants</span><span class="pill">Theory</span></div>
+    <div class="slot" style="--dot:var(--p5)"><span class="time">01:15</span><span>Part 5 · Databases × AI, vector databases (+ mini vector lab)</span><span class="pill">Both</span></div>
+    <div class="slot" style="--dot:var(--lab)"><span class="time">01:25</span><span>Quiz, recap, exit ticket</span><span class="pill">Wrap-up</span></div>
+  </div>
+  <aside class="notes"><b>30 s.</b> Point out the rhythm: every theory block is followed by doing it in MySQL. No break planned in 90 min, so keep energy up with the labs.</aside>
+</section>
+
+<!-- 5 · START DOWNLOADS -->
+<section data-part="lab">
+  <div class="toprow"><span class="kicker">Do this now</span><span class="tag try">🛠 Try it</span><span class="tag min">downloads run while we talk</span></div>
+  <h2>⏬ Start your downloads now</h2>
+  <div class="g2">
+    <div class="os">
+      <h3>🪟 Windows</h3><p class="osub">≈ 130 MB in total</p>
+      <ol class="steps">
+        <li><b>MySQL Community Server 9.7 LTS</b> · MSI Installer (≈ 125 MB)<span class="k">dev.mysql.com/downloads/mysql → Select Version: 9.7.x LTS → Windows (x86, 64-bit), MSI Installer</span></li>
+        <li><b>SQLyog Community 13.3.1</b> · 64-bit (≈ 6 MB, free &amp; open source)<span class="k">github.com/webyog/sqlyog-community/wiki/Downloads</span></li>
+      </ol>
+    </div>
+    <div class="os">
+      <h3>🍎 macOS</h3><p class="osub"> → About This Mac: Apple M-chip or Intel?</p>
+      <ol class="steps">
+        <li><b>MySQL Community Server 9.7 LTS</b> · DMG Archive<span class="k">dev.mysql.com/downloads/mysql → 9.7.x LTS → macOS → ARM (M1–M4) or x86 (Intel)</span></li>
+        <li><b>MySQL Workbench</b> (free, official) or Sequel Ace / DBeaver<span class="k">dev.mysql.com/downloads/workbench</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="g3 mt1">
+    <div class="callout warn mt0"><span class="lbl">⚠️ Version trap</span>The page opens on <b>26.7 Innovation</b>. Switch the dropdown to <b>9.7.x LTS</b> (supported until 2034).</div>
+    <div class="callout tip mt0"><span class="lbl">🔑 No account needed</span>If Oracle asks you to log in, click <b>"No thanks, just start my download."</b></div>
+    <div class="callout discuss mt0"><span class="lbl">🐢 Slow Wi-Fi?</span>Share one installer by USB/AirDrop. No laptop? <b>onecompiler.com/mysql</b> runs MySQL in the browser.</div>
+  </div>
+  <aside class="notes"><b>2 min.</b> Downloads take 3–8 min on college Wi-Fi, so start them now and install at 00:15. Walk the room once: check that Windows users picked 9.7 LTS, not 26.7. Mac users: Apple chip → ARM DMG. Since Oct 2026, MySQL uses calendar versions (26.7 = July 2026, Innovation). 9.7 is the current LTS (April 2026).</aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PART 1 · WHAT IS A DATABASE · 00:05–00:15
+     ═══════════════════════════════════════════════════════════ -->
+
+<!-- 6 · DIVIDER P1 -->
+<section class="pdiv" data-part="1" data-label="Part 1 · What is a database?" data-t="00:05" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(34,211,238,.16), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">01</div>
+    <div>
+      <p class="kicker">Part 1 · 10 min</p>
+      <p class="big">What <span class="pg">actually</span> is a database?</p>
+      <p class="dsub">Data, DBMS, and why spreadsheets eventually betray you</p>
+      <div class="pchips"><span>🗄️ Database vs DBMS</span><span>📒 Sam's spreadsheet</span><span>✅ 8 benefits</span><span>🔑 Tables &amp; keys</span></div>
+    </div>
+  </div>
+  <aside class="notes">Part 1 runs 00:05–00:15. Keep it brisk: definitions, one story (Sam), benefits, one table.</aside>
+</section>
+
+<!-- 7 · DEFINITIONS -->
+<section data-part="1">
+  <div class="toprow"><span class="kicker">Definitions that matter</span></div>
+  <h2>Database · DBMS · database system</h2>
+  <div class="split">
+    <div class="dlist">
+      <div class="icard pc"><span class="ic">🗄️</span><h4>Database</h4><p>An <b>organised collection of related data</b>, stored so it can be searched, shared and kept correct. <i class="muted">e.g. every student, course and mark at TBC.</i></p></div>
+      <div class="icard pc"><span class="ic">⚙️</span><h4>DBMS (Database Management System)</h4><p>The <b>software</b> that creates, stores, protects and queries the database. <i class="muted">e.g. MySQL, PostgreSQL, Oracle, SQL Server, MongoDB.</i></p></div>
+      <div class="icard pc"><span class="ic">🏫</span><h4>Database system</h4><p>Database + DBMS + <b>applications + users</b> working together. <i class="muted">e.g. the college portal you log into.</i></p></div>
+      <div class="callout mt0 fragment fade-up" style="font-size:15px"><span class="lbl" style="color:var(--p1)">Data → information → decision</span><code class="inline">27</code> is data · "27 °C in Kathmandu now" is information · "carry water today" is a decision. Databases power that whole chain.</div>
+    </div>
+    <div class="stack">
+      <div class="layer">👩‍🎓 Students · 📱 Apps · 👨‍💼 Staff · 📊 Reports<small>ask questions in SQL</small></div>
+      <p class="arrowdown">⇅ SQL queries · result rows</p>
+      <div class="layer dbms"><b>DBMS</b> · the engine (e.g. MySQL)
+        <div class="mini"><span>🧠 Query processor</span><span>🔐 Users &amp; security</span><span>🔄 Transaction manager</span><span>💾 Storage manager</span></div>
+      </div>
+      <p class="arrowdown">⇅ reads · writes</p>
+      <div class="layer">🗄️ <b>Database</b> · files on disk<small>tables · indexes · logs · backups</small></div>
+      <div class="callout tip mt0" style="font-size:14.5px"><span class="lbl">📚 Library analogy</span>Books = data · librarian + catalogue = DBMS · the whole library = database system.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>2.5 min.</b> Definitions follow Silberschatz (Database System Concepts, ch. 1) and Elmasri &amp; Navathe (ch. 1). Common confusion: people say "database" when they mean "DBMS". MySQL is NOT a database; it's a DBMS that manages many databases. Reveal the data→information strip and give the Kathmandu example.</aside>
+</section>
+
+<!-- 8 · SAM'S SPREADSHEET -->
+<section data-part="1">
+  <div class="toprow"><span class="kicker">Why not just Excel?</span><span class="tag min">story · 2 min</span></div>
+  <h2>Meet Sam, who runs the college library from Excel</h2>
+  <div class="split l">
+    <div>
+      <div class="xl">
+        <div class="bar"><span>📗 Library_loans_FINAL_v3 (2).xlsx</span><span>Sam · edited just now</span></div>
+        <table>
+          <tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
+          <tr class="hdr"><td class="rn">1</td><td>Student</td><td>Book</td><td>Issued</td><td>Phone</td></tr>
+          <tr><td class="rn">2</td><td>Aarav</td><td class="dup">DB Concepts</td><td>2026-09-01</td><td class="dup">98xxxxxx01</td></tr>
+          <tr><td class="rn">3</td><td>Bina</td><td class="dup">DB Concepts</td><td>2026-09-03</td><td>98xxxxxx02</td></tr>
+          <tr><td class="rn">4</td><td>Aarav</td><td>Networks</td><td>2026-09-10</td><td class="dup">98xxxxxx01</td></tr>
+          <tr><td class="rn">5</td><td>Bina</td><td class="dup">DB Concepts</td><td>2026-09-12</td><td class="bad">98xxxxxx22 ⚠️</td></tr>
+        </table>
+      </div>
+      <p class="src">Bina's phone is …02 in row 3 and …22 in row 5. Which one is true? Nobody knows.</p>
+    </div>
+    <div class="dlist">
+      <div class="icard fragment fade-up"><span class="ic">🔁</span><h4>Redundancy → inconsistency</h4><p>Same fact typed many times. Fix one copy, miss another, and the file contradicts itself.</p></div>
+      <div class="icard fragment fade-up"><span class="ic">👥</span><h4>Two people, one file</h4><p>Sam and an assistant save at the same moment. Last save wins; a loan silently vanishes.</p></div>
+      <div class="icard fragment fade-up"><span class="ic">🔓</span><h4>No security</h4><p>Anyone with the file sees every phone number. No "read-only for students".</p></div>
+      <div class="icard fragment fade-up"><span class="ic">💥</span><h4>No recovery · no scale</h4><p>Laptop dies = library forgets who owes books. Excel stops at 1,048,576 rows.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><b>2 min.</b> Sam comes back on Day 4 (normalisation), so make the sheet memorable. Ask: "How many of you have a file called FINAL_v3 (2)?" Reveal the four problems one by one. These map 1:1 onto the textbook "disadvantages of file-processing systems" (Silberschatz §1.2).</aside>
+</section>
+
+<!-- 9 · BENEFITS -->
+<section data-part="1">
+  <div class="toprow"><span class="kicker">The cure</span></div>
+  <h2>8 benefits of a DBMS (and the Sam problem each one fixes)</h2>
+  <div class="g4">
+    <div class="icard pc"><span class="ic">🧹</span><h4>Less redundancy</h4><p>Store each fact once; link to it everywhere.</p><span class="fix">fixes: duplicate phones</span></div>
+    <div class="icard pc"><span class="ic">🛡️</span><h4>Integrity rules</h4><p>NOT NULL, UNIQUE, CHECK, FOREIGN KEY reject bad data at the door.</p><span class="fix">fixes: "…22 ⚠️"</span></div>
+    <div class="icard pc"><span class="ic">👥</span><h4>Safe concurrency</h4><p>Thousands of users at once; locks + transactions prevent lost updates.</p><span class="fix">fixes: last save wins</span></div>
+    <div class="icard pc"><span class="ic">🔐</span><h4>Security</h4><p>Users, roles, GRANT / REVOKE, encryption, audit logs.</p><span class="fix">fixes: everyone sees phones</span></div>
+    <div class="icard pc"><span class="ic">💾</span><h4>Backup &amp; recovery</h4><p>Logs + backups: after a crash, back to the last committed state.</p><span class="fix">fixes: laptop died</span></div>
+    <div class="icard pc"><span class="ic">⚡</span><h4>Fast queries</h4><p>SQL + indexes answer in milliseconds over millions of rows.</p><span class="fix">fixes: Ctrl+F forever</span></div>
+    <div class="icard pc"><span class="ic">🔄</span><h4>Data independence</h4><p>Change how data is stored without rewriting every app.</p><span class="fix">fixes: brittle macros</span></div>
+    <div class="icard pc"><span class="ic">🌐</span><h4>One source of truth</h4><p>Web, mobile, reports and AI all read the same live data.</p><span class="fix">fixes: FINAL_v3 (2).xlsx</span></div>
+  </div>
+  <div class="callout tip mt1"><span class="lbl">💰 The one banks care about most</span><b>ACID transactions</b>: a money transfer happens completely or not at all. You'll run one in Lab B today, and go deep on Day 5.</div>
+  <aside class="notes"><b>2.5 min.</b> Don't read all eight. Pick three and connect them to Sam: integrity, concurrency, recovery. Then mention the trade-off honestly: a DBMS costs setup time, skills and server resources, so for a 20-row shopping list Excel is fine.</aside>
+</section>
+
+<!-- 10 · TABLE DISSECTED -->
+<section data-part="1">
+  <div class="toprow"><span class="kicker">The relational model in 90 seconds</span></div>
+  <h2>A table, dissected 🔬</h2>
+  <div class="split l">
+    <div>
+      <p class="rowlbl">table <span class="mono">wallet</span> · a relation</p>
+      <div class="sqlwin">
+        <table class="grid lg">
+          <tr><th style="color:#fcd34d">wallet_id 🔑</th><th>owner</th><th style="color:#67e8f9">phone ✳</th><th>city</th><th class="n">balance</th></tr>
+          <tr class="hit"><td>1</td><td>Aarav Shrestha</td><td>9841000001</td><td>Kathmandu</td><td class="n">5000.00</td></tr>
+          <tr><td>2</td><td>Bina Gurung</td><td>9856000002</td><td>Pokhara</td><td class="n">1200.00</td></tr>
+          <tr><td>5</td><td>Momo Palace</td><td>9801000005</td><td>Kathmandu</td><td class="n">0.00</td></tr>
+        </table>
+      </div>
+      <p class="rowlbl mt2">table <span class="mono">txn</span> · points back to wallet</p>
+      <div class="sqlwin">
+        <table class="grid lg">
+          <tr><th style="color:#fcd34d">txn_id 🔑</th><th style="color:#f9a8d4">from_wallet 🔗</th><th style="color:#f9a8d4">to_wallet 🔗</th><th class="n">amount</th><th>note</th></tr>
+          <tr><td>1</td><td>1 → Aarav</td><td>5 → Momo Palace</td><td class="n">500.00</td><td>Buff momo x2</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="dlist">
+      <div class="icard"><span class="ic">▤</span><h4>Row = tuple = record</h4><p>One fact: "Aarav has Rs 5,000" (the highlighted row).</p></div>
+      <div class="icard"><span class="ic">▥</span><h4>Column = attribute</h4><p>A named property with a type: <code>balance DECIMAL(10,2)</code>.</p></div>
+      <div class="icard"><span class="ic">🔑</span><h4>Primary key</h4><p>Unique, never NULL: every row's identity. <code>wallet_id</code></p></div>
+      <div class="icard"><span class="ic">🔗</span><h4>Foreign key</h4><p>Points to another table's primary key: the glue. <code>txn.from_wallet → wallet.wallet_id</code></p></div>
+      <div class="callout mt0" style="font-size:14.5px"><span class="lbl" style="color:var(--p1)">Schema vs instance</span><b>Schema</b> = the blueprint (tables, columns, keys). <b>Instance</b> = the rows right now. ✳ <code>phone</code> is UNIQUE: no two wallets share a number.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>2 min.</b> Formal model from E. F. Codd (IBM, 1970). Make "PK = identity at home, FK = glue to another table" stick, since Day 2's recap asks it. These are exactly the tables they build in Lab B, so they'll recognise them in 20 minutes.</aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     LAB A · INSTALL & CONNECT · 00:15–00:25
+     ═══════════════════════════════════════════════════════════ -->
+
+<!-- 11 · DIVIDER LAB A -->
+<section class="pdiv" data-part="lab" data-label="Lab A · Install & connect" data-t="00:15" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(52,211,153,.16), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">A</div>
+    <div>
+      <p class="kicker">Practical · 10 min</p>
+      <p class="big">Lab A: <span class="pg">install &amp; connect</span></p>
+      <p class="dsub">MySQL server + a free GUI client, on Windows or Mac, then your first three queries</p>
+      <div class="pchips"><span>🪟 MySQL 9.7 + SQLyog</span><span>🍎 MySQL 9.7 + Workbench</span><span>🌐 online fallback</span><span>👋 SELECT VERSION();</span></div>
+    </div>
+  </div>
+  <aside class="notes">00:15–00:25. Rule: if anyone's install fails after 5 minutes, move them to onecompiler.com/mysql and fix the install after class. Never let one broken laptop stall the room.</aside>
+</section>
+
+<!-- 12 · WINDOWS -->
+<section data-part="lab">
+  <div class="toprow"><span class="kicker">Lab A · Windows</span><span class="tag try">🛠 Try it</span></div>
+  <h2>🪟 Windows: MySQL 9.7 LTS + SQLyog Community</h2>
+  <div class="split l">
+    <div class="os">
+      <ol class="steps">
+        <li>Run <b>mysql-9.7.x-winx64.msi</b> → <b>Typical</b> → Install → Finish with <b>"Run MySQL Configurator"</b> ticked.</li>
+        <li>In <b>MySQL Configurator</b>: keep port <b>3306</b> → set a <b>root password</b> and write it down → keep <b>"Configure MySQL Server as a Windows Service"</b> → Execute.</li>
+        <li>Install <b>SQLyog Community 13.3.1</b> (64-bit) → File → <b>New Connection</b> (<kbd>Ctrl</kbd>+<kbd>M</kbd>).</li>
+        <li>Host <b>127.0.0.1</b> · User <b>root</b> · your password · Port <b>3306</b> → <b>Test Connection</b> → <b>Connect</b>. 🎉</li>
+      </ol>
+    </div>
+    <div class="dlist">
+      <div class="callout tip mt0"><span class="lbl">🧰 Already have XAMPP?</span>Its "MySQL" is really <b>MariaDB</b>, close enough for today. Start it in the XAMPP Control Panel and connect SQLyog with user <b>root</b> and an <b>empty</b> password.</div>
+      <div class="callout warn mt0"><span class="lbl">⚠️ Don't run both</span>XAMPP's MariaDB and MySQL 9.7 both want port <b>3306</b>. Stop one of them, or give one port 3307.</div>
+      <div class="callout danger mt0"><span class="lbl">📺 Old YouTube tutorial?</span>If it shows <b>"MySQL Installer"</b>, that's for MySQL 8.0, which reached end of life in April 2026. Use the MSI above instead.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>Windows path.</b> The MSI installs the server to C:\Program Files\MySQL\MySQL Server 9.7\ and then launches MySQL Configurator (it replaced the old MySQL Installer from 8.1 onward). SQLyog has supported MySQL 8+'s caching_sha2_password login since 13.1.3, so 13.3.1 is fine with 9.7. If "Test Connection" fails, check the troubleshooting table on the next-but-one slide.</aside>
+</section>
+
+<!-- 13 · MAC -->
+<section data-part="lab">
+  <div class="toprow"><span class="kicker">Lab A · macOS</span><span class="tag try">🛠 Try it</span></div>
+  <h2>🍎 Mac: MySQL 9.7 LTS + Workbench (or Sequel Ace)</h2>
+  <div class="split l">
+    <div class="os">
+      <ol class="steps">
+        <li>Open the <b>DMG</b> → run the <b>.pkg</b> → choose <b>"Use Strong Password Encryption"</b> → set a <b>root password</b>.</li>
+        <li>The server starts by itself. Start/stop it any time in <b>System Settings → MySQL</b>.</li>
+        <li>Install <b>MySQL Workbench</b> → click <b>⊕</b> next to "MySQL Connections".</li>
+        <li>Hostname <b>127.0.0.1</b> · Port <b>3306</b> · Username <b>root</b> → <b>Test Connection</b> → OK → double-click the tile. 🎉</li>
+      </ol>
+    </div>
+    <div class="dlist">
+      <div>
+        <p class="rowlbl">Terminal fan? Homebrew way</p>
+        <pre class="codeblock small"><code class="language-bash">brew install mysql           # latest release (26.7)
+brew services start mysql    # start now + at login
+mysql_secure_installation    # set the root password
+mysql -u root -p             # connect</code></pre>
+      </div>
+      <div class="callout warn mt0"><span class="lbl">🙅 SQLyog on Mac?</span>SQLyog is <b>Windows-only</b>. Running it through Wine/CrossOver isn't worth the pain: use Workbench, <b>Sequel Ace</b> (free, App Store) or <b>DBeaver</b>.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>Mac path.</b> The DMG installs to /usr/local/mysql (data in /usr/local/mysql/data); the command-line client is /usr/local/mysql/bin/mysql (not on PATH by default). Homebrew's plain "mysql" formula is currently 26.7 Innovation; "mysql@9.7" also exists but is keg-only, so stick to the DMG for beginners. Apple-silicon Macs need the ARM DMG.</aside>
+</section>
+
+<!-- 14 · FREE TOOLS -->
+<section data-part="lab">
+  <div class="toprow"><span class="kicker">Free alternatives</span></div>
+  <h2>The free MySQL toolbox: pick one and move on</h2>
+  <table class="cmp">
+    <tr><th>Tool</th><th>Runs on</th><th>Cost</th><th>Why pick it</th></tr>
+    <tr class="star"><td>SQLyog Community 13.3</td><td>Windows</td><td>Free, open source (GPL)</td><td><b>Light and fast.</b> Our default on Windows.</td></tr>
+    <tr class="star"><td>MySQL Workbench 26.7</td><td>Windows · Mac · Linux</td><td>Free (Oracle)</td><td><b>Official.</b> Also draws ER diagrams. Our default on Mac.</td></tr>
+    <tr><td>DBeaver Community</td><td>Windows · Mac · Linux</td><td>Free, open source</td><td>One tool for MySQL, PostgreSQL, SQLite, Oracle and more</td></tr>
+    <tr><td>HeidiSQL</td><td>Windows</td><td>Free</td><td>SQLyog-style and very lightweight</td></tr>
+    <tr><td>Sequel Ace</td><td>macOS</td><td>Free (App Store)</td><td>Native Mac app for MySQL / MariaDB</td></tr>
+    <tr><td>Beekeeper Studio</td><td>Windows · Mac · Linux</td><td>Free Community edition</td><td>Clean modern UI, great for beginners</td></tr>
+    <tr><td>DataGrip</td><td>Windows · Mac · Linux</td><td>Free for non-commercial use</td><td>Pro IDE with smart autocomplete (free since Oct 2025)</td></tr>
+    <tr><td>phpMyAdmin</td><td>Browser (comes with XAMPP)</td><td>Free</td><td>Quick web admin, nothing extra to install</td></tr>
+  </table>
+  <div class="callout tip mt1"><span class="lbl">🌐 Zero install (Chromebook, broken laptop, cyber café)</span><b>onecompiler.com/mysql</b> · <b>db-fiddle.com</b>: run MySQL in the browser. Perfect fallback, but your data won't be saved like a real server.</div>
+  <aside class="notes"><b>1 min.</b> Don't tour tools. Message: the server is MySQL; the GUI is just a window into it. Every tool here speaks the same SQL. DataGrip went free for non-commercial use on 1 Oct 2025.</aside>
+</section>
+
+<!-- 15 · CONNECT & HELLO -->
+<section data-part="lab">
+  <div class="toprow"><span class="kicker">Lab A · first contact</span><span class="tag try">🛠 Try it</span></div>
+  <h2>Connect, then say hello 👋</h2>
+  <div class="split">
+    <div>
+      <div class="dlg">
+        <div class="bar">New Connection · Local MySQL</div>
+        <div class="body">
+          <label>MySQL Host</label><span class="in">127.0.0.1</span>
+          <label>Username</label><span class="in">root</span>
+          <label>Password</label><span class="in">••••••••••</span>
+          <label>Port</label><span class="in">3306</span>
+          <div class="btns"><span>Test Connection</span><span class="go">Connect</span></div>
+        </div>
+      </div>
+      <div class="sqlwin mt1">
+        <div class="bar"><i></i><i></i><i></i><span>Query 1</span><span class="kb">F9 / Ctrl+Enter ▶</span></div>
+<pre><code class="language-sql">SELECT VERSION();   -- which MySQL am I running?
+SHOW DATABASES;     -- what already exists?
+SELECT @@datadir;   -- where is my data on disk?</code></pre>
+        <div class="res"><table class="grid"><tr><th>@@datadir</th></tr>
+          <tr><td>C:\ProgramData\MySQL\MySQL Server 9.7\Data\</td></tr>
+          <tr><td>/usr/local/mysql/data/ <span class="nul">(Mac DMG)</span></td></tr>
+          <tr><td>/opt/homebrew/var/mysql/ <span class="nul">(Homebrew)</span></td></tr></table></div>
+      </div>
+    </div>
+    <div>
+      <p class="rowlbl">If it fails, it's almost always one of these</p>
+      <table class="cmp">
+        <tr><th>You see</th><th>Fix</th></tr>
+        <tr><td>Error <b>2003</b><br>Can't connect</td><td>Server isn't running. <b>Win:</b> Services → <span class="mono">MySQL97</span> → Start. <b>Mac:</b> System Settings → MySQL → Start.</td></tr>
+        <tr><td>Error <b>1045</b><br>Access denied</td><td>Wrong password (case-sensitive) or wrong user.</td></tr>
+        <tr><td>Port 3306<br>in use</td><td>XAMPP's MariaDB is already running. Stop one.</td></tr>
+        <tr><td><span class="mono">caching_sha2</span><br>plugin error</td><td>Your client is too old. Update SQLyog to 13.3.1 / latest tool.</td></tr>
+      </table>
+      <div class="callout tip"><span class="lbl">✅ Done when…</span><code>SHOW DATABASES;</code> lists <b>information_schema, mysql, performance_schema, sys</b>.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>3 min.</b> Run the three queries live on the projector first, then let them copy. @@datadir is the first "aha": the database is just files in a folder on their own laptop. We come back to that folder in Part 3. Windows service name is usually MySQL97 (MySQL + version).</aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PART 2 · DATABASES INSIDE EVERY APP · 00:25–00:37
+     ═══════════════════════════════════════════════════════════ -->
+
+<!-- 16 · DIVIDER P2 -->
+<section class="pdiv" data-part="2" data-label="Part 2 · Databases inside every app" data-t="00:25" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(167,139,250,.18), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">02</div>
+    <div>
+      <p class="kicker">Part 2 · 12 min</p>
+      <p class="big">Every app is a database with a <span class="pg">pretty face</span></p>
+      <p class="dsub">Khalti, Pathao and your bank: same pattern, different data</p>
+      <div class="pchips"><span>📱 3-tier apps</span><span>💸 Khalti payment</span><span>🛵 Pathao ride</span><span>🏦 Bank transfer</span></div>
+    </div>
+  </div>
+  <aside class="notes">00:25–00:37. The goal: students can draw App → API → DB for any app and say what SQL runs at each step.</aside>
+</section>
+
+<!-- 17 · ROLE IN EVERY APP -->
+<section data-part="2">
+  <div class="toprow"><span class="kicker">Role of the database</span></div>
+  <h2>Take the database away, and every app breaks</h2>
+  <div class="g4">
+    <div class="icard pc"><span class="ic">💸</span><h4>Khalti · eSewa</h4><p>Wallets, balances, every transaction, KYC.</p><span class="meta">Without it: your money is a number nobody remembers.</span></div>
+    <div class="icard pc"><span class="ic">🛵</span><h4>Pathao · inDrive</h4><p>Riders, live GPS, trips, fares, ratings.</p><span class="meta">Without it: no "riders near you", no history.</span></div>
+    <div class="icard pc"><span class="ic">🏦</span><h4>Mobile banking</h4><p>Accounts, statements, beneficiaries, limits.</p><span class="meta">Without it: the bank literally can't open.</span></div>
+    <div class="icard pc"><span class="ic">🛒</span><h4>Daraz</h4><p>Products, stock, carts, orders, reviews.</p><span class="meta">Without it: you sell items you don't have.</span></div>
+    <div class="icard pc"><span class="ic">📸</span><h4>Instagram · TikTok</h4><p>Users, posts, likes, follows, comments.</p><span class="meta">Without it: an empty feed every launch.</span></div>
+    <div class="icard pc"><span class="ic">🎓</span><h4>College LMS</h4><p>Students, courses, marks, attendance.</p><span class="meta">Without it: your marks vanish. 😱</span></div>
+    <div class="icard pc"><span class="ic">🏥</span><h4>Hospital system</h4><p>Patients, prescriptions, lab reports.</p><span class="meta">Without it: no medical history, wrong medicine.</span></div>
+    <div class="icard pc"><span class="ic">🇳🇵</span><h4>Nagarik App</h4><p>Citizenship, PAN, licence, voter records.</p><span class="meta">Without it: no e-government at all.</span></div>
+  </div>
+  <div class="callout tip mt1"><span class="lbl">💡 Rule of thumb</span><b>App = UI + logic + data.</b> You can redesign the UI every year. Lose the data once, and the business is gone.</div>
+  <aside class="notes"><b>2 min.</b> Ask the room to add one more app (Foodmandu, Hamro Patro, Tootle, Netflix). Every answer has the same shape: some rows (users, items) plus events (orders, trips, payments).</aside>
+</section>
+
+<!-- 18 · 3-TIER -->
+<section data-part="2">
+  <div class="toprow"><span class="kicker">How apps talk to databases</span></div>
+  <h2>The 3-tier pattern: your phone never touches the database</h2>
+  <div class="tiers">
+    <div class="tn"><div class="ic">📱</div><b>App</b><span>presentation<br>Android · iOS · web</span></div>
+    <div class="wire">
+      <div class="pk">POST /api/pay<br>{"to":"9801000005","amount":500}</div>
+      <div class="ln"></div><div class="lbl">HTTPS · JSON</div><div class="ln back"></div>
+      <div class="pk ret">{"status":"success","txn":1}</div>
+    </div>
+    <div class="tn"><div class="ic">⚙️</div><b>API server</b><span>business logic<br>Python · Node · Java</span></div>
+    <div class="wire">
+      <div class="pk">UPDATE wallet SET balance = balance - 500 WHERE wallet_id = 1;</div>
+      <div class="ln"></div><div class="lbl">SQL via driver + pool</div><div class="ln back"></div>
+      <div class="pk ret">1 row affected</div>
+    </div>
+    <div class="tn"><div class="ic">🗄️</div><b>DBMS</b><span>MySQL · PostgreSQL<br>Oracle · SQL Server</span></div>
+  </div>
+  <div class="split mt1">
+    <div>
+      <p class="rowlbl">CRUD: the four verbs every app speaks</p>
+      <table class="cmp">
+        <tr><th>In the app</th><th>HTTP</th><th>SQL</th></tr>
+        <tr><td>Sign up</td><td>POST</td><td><b>INSERT</b> INTO users …</td></tr>
+        <tr><td>Check balance</td><td>GET</td><td><b>SELECT</b> balance FROM wallet …</td></tr>
+        <tr><td>Change MPIN</td><td>PUT / PATCH</td><td><b>UPDATE</b> users SET mpin_hash = …</td></tr>
+        <tr><td>Remove saved card</td><td>DELETE</td><td><b>DELETE</b> FROM cards WHERE …</td></tr>
+      </table>
+    </div>
+    <div class="dlist">
+      <div class="callout danger mt0"><span class="lbl">🚫 Why not connect the app straight to the DB?</span>① The DB password would sit inside every phone. ② No place for business rules (limits, fraud checks). ③ Millions of phones can't each hold a DB connection.</div>
+      <div class="callout warn mt0"><span class="lbl">🧨 Never glue SQL from user input</span><code>"…WHERE phone='" + input + "'"</code> invites <b>SQL injection</b>. Use placeholders: <code>WHERE phone = %s</code>.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>3 min.</b> Trace one request left to right, then the reply right to left. The API server is the bouncer: it authenticates, validates, applies business rules, and only then talks SQL using a driver (mysql-connector, JDBC, PDO…) through a connection pool. One sentence on SQL injection is enough for Day 1; it's in the security unit later.</aside>
+</section>
+
+<!-- 19 · KHALTI -->
+<section data-part="2">
+  <div class="split phone-l">
+    <div class="phone"><div class="island"></div><div class="screen">
+      <div class="app">
+        <div class="hdr"><span>Pay merchant</span><span>✕</span></div>
+        <div class="bal"><small>Wallet balance</small><b>Rs 5,000.00</b></div>
+        <div class="row"><span>🥟 Momo Palace</span><span>9801000005</span></div>
+        <div class="qr"><svg class="qrsvg" viewBox="0 0 29 29" role="img" aria-label="Demo QR code (decorative, not scannable)"><rect width="29" height="29" rx="2" fill="#fff"/><path d="M2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM10 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM23 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM2 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM20 3h1v1h-1zM26 3h1v1h-1zM2 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM26 4h1v1h-1zM2 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM20 5h1v1h-1zM22 5h1v1h-1zM23 5h1v1h-1zM24 5h1v1h-1zM26 5h1v1h-1zM2 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM11 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM14 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM20 7h1v1h-1zM26 7h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM23 8h1v1h-1zM24 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM17 9h1v1h-1zM4 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM15 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM6 12h1v1h-1zM8 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM24 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM4 13h1v1h-1zM5 13h1v1h-1zM6 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM23 13h1v1h-1zM25 13h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM7 14h1v1h-1zM8 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM20 14h1v1h-1zM22 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM4 15h1v1h-1zM9 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM25 15h1v1h-1zM26 15h1v1h-1zM3 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM21 16h1v1h-1zM25 16h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM2 18h1v1h-1zM5 18h1v1h-1zM8 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM25 18h1v1h-1zM12 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM26 19h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM14 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM26 20h1v1h-1zM2 21h1v1h-1zM8 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM22 21h1v1h-1zM25 21h1v1h-1zM2 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM26 22h1v1h-1zM2 23h1v1h-1zM4 23h1v1h-1zM5 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM14 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM22 23h1v1h-1zM23 23h1v1h-1zM24 23h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM23 24h1v1h-1zM25 24h1v1h-1zM2 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM25 25h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM22 26h1v1h-1zM25 26h1v1h-1z" fill="#111827"/></svg></div>
+        <div class="row"><span>Amount</span><span>Rs 500</span></div>
+        <div class="row"><span>Remarks</span><span>Buff momo x2</span></div>
+        <div class="row"><span>MPIN</span><span>● ● ● ●</span></div>
+        <div class="btn">Pay Rs 500</div>
+        <div class="ok fragment" data-fragment-index="5">✓ Paid · balance Rs 4,500.00</div>
+      </div>
+    </div></div>
+    <div>
+      <div class="toprow"><span class="kicker">Case 1 · digital wallet</span><span class="tag ill">illustrative · simplified, not Khalti's real code</span></div>
+      <h2>💸 Scan &amp; pay Rs 500 at Momo Palace</h2>
+      <ol class="flow">
+        <li class="fragment fade-up" data-fragment-index="1"><b>Scan QR</b>: the app reads the merchant's wallet ID. No database yet.</li>
+        <li class="fragment fade-up" data-fragment-index="2"><b>App → API</b>: <code>POST /payments</code> with amount, merchant and your login token, over HTTPS.</li>
+        <li class="fragment fade-up" data-fragment-index="3"><b>Who are you?</b> API checks the session and MPIN hash: <code>SELECT mpin_hash FROM users WHERE user_id = 1</code></li>
+        <li class="fragment fade-up" data-fragment-index="4"><b>Move the money, all or nothing:</b>
+<pre class="codeblock"><code class="language-sql">START TRANSACTION;
+UPDATE wallet SET balance = balance - 500 WHERE wallet_id = 1;  -- you
+UPDATE wallet SET balance = balance + 500 WHERE wallet_id = 5;  -- merchant
+INSERT INTO txn (from_wallet, to_wallet, amount) VALUES (1, 5, 500);
+COMMIT;</code></pre></li>
+        <li class="fragment fade-up" data-fragment-index="5"><b>Reply</b>: <code>{"status":"success"}</code> → green tick, push notification, and the merchant's speaker says "payment received" 🔊</li>
+      </ol>
+    </div>
+  </div>
+  <aside class="notes"><b>3 min.</b> Step through with the clicker. At step 4 ask: "Power cut between the two UPDATEs. What happens?" Answer: the transaction never COMMITs, so the DBMS rolls back and nobody loses Rs 500. They will run this exact code in Lab B, so tell them to remember it.</aside>
+</section>
+
+<!-- 20 · PATHAO -->
+<section data-part="2">
+  <div class="split phone-l">
+    <div class="phone"><div class="island"></div><div class="screen" style="padding:40px 10px 10px">
+      <svg viewBox="0 0 268 330" class="ridemap" role="img" aria-label="Map with your location, nearby riders and a 2 km search radius">
+        <rect width="268" height="330" fill="#121a35"/>
+        <g stroke="#26305e" stroke-width="9" fill="none" stroke-linecap="round">
+          <path d="M-10,80 C80,70 160,110 280,90"/><path d="M60,-10 C70,120 40,220 70,340"/><path d="M-10,250 C100,230 170,260 280,230"/><path d="M200,-10 C190,100 220,200 190,340"/>
+        </g>
+        <g stroke="#1b2350" stroke-width="4" fill="none"><path d="M-10,170 L280,160"/><path d="M130,-10 L140,340"/></g>
+        <circle cx="134" cy="165" r="82" fill="rgba(56,189,248,.08)" stroke="#38bdf8" stroke-dasharray="5 5"/>
+        <text x="134" y="98" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#7dd3fc">2 km</text>
+        <path d="M134,165 C150,150 168,140 182,128" stroke="#34d399" stroke-width="3" fill="none" stroke-dasharray="6 5"/>
+        <text x="182" y="128" font-size="20" text-anchor="middle" dominant-baseline="central">🛵</text>
+        <text x="80" y="210" font-size="17" text-anchor="middle" dominant-baseline="central" opacity=".8">🛵</text>
+        <text x="190" y="214" font-size="17" text-anchor="middle" dominant-baseline="central" opacity=".8">🛵</text>
+        <text x="112" y="118" font-size="17" text-anchor="middle" dominant-baseline="central" opacity=".8">🛵</text>
+        <text x="236" y="40" font-size="15" text-anchor="middle" dominant-baseline="central" opacity=".45">🛵</text>
+        <text x="30" y="300" font-size="15" text-anchor="middle" dominant-baseline="central" opacity=".45">🛵</text>
+        <circle cx="134" cy="165" r="9" fill="#38bdf8" stroke="#fff" stroke-width="3"/>
+      </svg>
+      <div class="app" style="height:auto;margin-top:10px">
+        <div class="row"><span>🛵 Suman · Ba 85 Pa</span><span>2 min</span></div>
+        <div class="row"><span>New Road → TBC</span><span>Rs 145</span></div>
+        <div class="btn" style="background:#c8102e">Rider on the way</div>
+      </div>
+    </div></div>
+    <div>
+      <div class="toprow"><span class="kicker">Case 2 · ride hailing</span><span class="tag ill">illustrative · simplified</span></div>
+      <h2>🛵 Book a bike ride in Kathmandu</h2>
+      <ol class="flow">
+        <li><b>Every few seconds</b>, each online rider's phone sends GPS → a fast <b>in-memory geo store</b> (e.g. Redis GEO). Thousands of writes per second.</li>
+        <li><b>You tap "Book"</b>: <code>INSERT INTO ride (customer_id, pickup, dropoff, status) VALUES (…, 'searching')</code></li>
+        <li><b>Match</b>: "free riders within 2 km of you, nearest first" → a <b>geo query</b> instead of scanning every rider.</li>
+        <li><b>Rider accepts</b>: <code>UPDATE ride SET rider_id = 42, status = 'accepted' WHERE ride_id = 9001 AND status = 'searching'</code>. That last condition stops two riders grabbing the same ride.</li>
+        <li><b>Trip ends</b>: fare, payment and rating rows in a relational DB; the GPS trail goes to analytics for surge pricing and demand heatmaps.</li>
+      </ol>
+      <div class="callout tip mt0" style="font-size:15px"><span class="lbl">💡 One app, three kinds of storage</span>in-memory geo (live location) · relational (trips, money) · warehouse (analytics). Uber even open-sourced <b>H3</b>, a hexagon grid for exactly this.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>2.5 min.</b> The key teaching moment is step 4: two riders tap "accept" at the same millisecond. The conditional UPDATE means only one gets "1 row affected"; the other gets 0 rows and the app shows "ride taken". That's concurrency control in one line of SQL. Pathao's real internals aren't public; this is the standard ride-hailing pattern.</aside>
+</section>
+
+<!-- 21 · MOBILE BANKING -->
+<section data-part="2">
+  <div class="toprow"><span class="kicker">Case 3 · interbank transfer</span><span class="tag ill">illustrative · simplified</span></div>
+  <h2>🏦 Mobile banking: NPR 10,000 to another bank</h2>
+  <div class="pipe">
+    <div class="pn"><div class="ic">📱</div><b>Bank app</b><span>login · OTP · transfer form</span></div><div class="ar">→</div>
+    <div class="pn"><div class="ic">🔐</div><b>API gateway</b><span>auth, daily limits, fraud checks</span></div><div class="ar">→</div>
+    <div class="pn hl"><div class="ic">🗄️</div><b>Your bank's core banking DB</b><span>debit your account + journal entry</span></div><div class="ar">→</div>
+    <div class="pn"><div class="ic">🔁</div><b>National switch</b><span>e.g. connectIPS (NCHL) routes the message</span></div><div class="ar">→</div>
+    <div class="pn hl"><div class="ic">🗄️</div><b>Friend's bank core DB</b><span>credit their account</span></div><div class="ar">→</div>
+    <div class="pn"><div class="ic">✅</div><b>Both confirm</b><span>SMS to both of you</span></div>
+  </div>
+  <div class="g3 mt2">
+    <div class="icard pc"><span class="ic">🧾</span><h4>Unique reference ID</h4><p>Every transfer carries an ID. If the network drops and the app retries, the bank spots the same ID and <b>won't debit you twice</b>. That's why apps say "don't press back".</p></div>
+    <div class="icard pc"><span class="ic">⚖️</span><h4>Two databases, one truth</h4><p>Your bank and your friend's bank keep separate databases. At day's end they <b>reconcile</b>: every debit must match a credit.</p></div>
+    <div class="icard pc"><span class="ic">📜</span><h4>Nothing is ever erased</h4><p>Banks don't UPDATE history away: every change is a new <b>journal row</b> plus an audit log. Mistakes are fixed by reversal entries.</p></div>
+  </div>
+  <p class="src">Core banking software (e.g. Infosys Finacle, Temenos) typically runs on enterprise relational databases such as Oracle. Day 5 covers ACID and transactions in depth.</p>
+  <aside class="notes"><b>2 min.</b> Ask: "Ever had a failed transfer where money left but didn't arrive?" That's the gap between the two databases, fixed later by reconciliation or a reversal. Idempotency (same reference ID = same transfer) is an interview favourite.</aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     LAB B · BUILD KHALTI_LITE · 00:37–00:55
+     ═══════════════════════════════════════════════════════════ -->
+
+<!-- 22 · DIVIDER LAB B -->
+<section class="pdiv" data-part="lab" data-label="Lab B · Build khalti_lite" data-t="00:37" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(52,211,153,.16), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">B</div>
+    <div>
+      <p class="kicker">Practical · 18 min</p>
+      <p class="big">Lab B: build <span class="pg">khalti_lite</span></p>
+      <p class="dsub">A tiny wallet database: create it, fill it, query it, change it, then move money safely</p>
+      <div class="pchips"><span>🧱 CREATE</span><span>➕ INSERT</span><span>🔎 SELECT</span><span>✏️ UPDATE · DELETE</span><span>💸 TRANSACTION</span></div>
+    </div>
+  </div>
+  <aside class="notes">00:37–00:55. Type it live on the projector, one step at a time, and have students follow. The full script is in Day1_Lab_khalti_lite.sql next to this deck (share it after class, not before, so they type it).</aside>
+</section>
+
+<!-- 23 · LAB B BRIEF -->
+<section data-part="lab">
+  <div class="toprow"><span class="kicker">Lab B · briefing</span><span class="tag min">1 min</span></div>
+  <h2>Your SQL cheat sheet for the next 18 minutes</h2>
+  <div class="split">
+    <div class="dlist">
+      <div class="icard"><span class="ic">🧱</span><h4>CREATE DATABASE / TABLE</h4><p>Make the containers. <span class="pill2">DDL</span></p></div>
+      <div class="icard"><span class="ic">➕</span><h4>INSERT INTO … VALUES</h4><p>Add rows. <span class="pill2">DML</span></p></div>
+      <div class="icard"><span class="ic">🔎</span><h4>SELECT … FROM … WHERE … ORDER BY</h4><p>Read rows back: filter, sort, count. <span class="pill2">DQL</span></p></div>
+      <div class="icard"><span class="ic">✏️</span><h4>UPDATE … SET … WHERE  ·  DELETE FROM … WHERE</h4><p>Change or remove rows. <b>Always with WHERE.</b> <span class="pill2">DML</span></p></div>
+      <div class="icard"><span class="ic">💸</span><h4>START TRANSACTION · COMMIT · ROLLBACK</h4><p>All-or-nothing groups of changes. <span class="pill2">TCL</span></p></div>
+    </div>
+    <div class="dlist">
+      <div class="icard pc"><span class="ic">⌨️</span><h4>Run one statement</h4><p><b>SQLyog</b>: <kbd>F9</kbd> runs the query under the cursor · select lines + <kbd>Ctrl</kbd>+<kbd>F9</kbd> runs the selection<br><b>Workbench</b>: <kbd>Ctrl/⌘</kbd>+<kbd>Enter</kbd> · all: <kbd>Ctrl/⌘</kbd>+<kbd>Shift</kbd>+<kbd>Enter</kbd><br><b>DBeaver</b>: <kbd>Ctrl/⌘</kbd>+<kbd>Enter</kbd></p></div>
+      <div class="icard pc"><span class="ic">🧠</span><h4>Three habits from minute one</h4><p>End every statement with <b>;</b> · keywords in CAPS, names in lower_snake_case · <b>predict</b> the result before you press run.</p></div>
+      <div class="icard pc"><span class="ic">📄</span><h4>Stuck or fell behind?</h4><p>The whole lab is in <span class="mono">Day1_Lab_khalti_lite.sql</span>. Ask for it, open it in your client, and run up to where we are.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><b>1 min.</b> The DDL/DML/DQL/DCL/TCL families get a full slide on Day 2; today just tag them. Tell them refreshing the left object browser (F5 in SQLyog) shows new tables.</aside>
+</section>
+
+<!-- 24 · STEP 1 CREATE -->
+<section data-part="lab">
+  <div class="toprow"><span class="kicker">Lab B · step 1 of 4</span><span class="tag try">🛠 Try it</span><span class="tag min">4 min</span></div>
+  <h2>🧱 Create the database and the <span class="mono">wallet</span> table</h2>
+  <div class="split">
+    <div class="sqlwin">
+      <div class="bar"><i></i><i></i><i></i><span>khalti_lite · step1.sql</span><span class="kb">run each ▶</span></div>
+<pre><code class="language-sql">CREATE DATABASE khalti_lite;
+USE khalti_lite;
+
+CREATE TABLE wallet (
+  wallet_id  INT AUTO_INCREMENT PRIMARY KEY,
+  owner      VARCHAR(60)   NOT NULL,
+  phone      CHAR(10)      NOT NULL UNIQUE,
+  city       VARCHAR(30),
+  balance    DECIMAL(10,2) NOT NULL DEFAULT 0,
+  created_at DATETIME      DEFAULT CURRENT_TIMESTAMP
+);
+
+DESCRIBE wallet;</code></pre>
+      <div class="res">
+        <div class="rtab"><b>Result</b><span>DESCRIBE wallet</span></div>
+        <table class="grid">
+          <tr><th>Field</th><th>Type</th><th>Null</th><th>Key</th><th>Default</th></tr>
+          <tr><td>wallet_id</td><td>int</td><td>NO</td><td>PRI</td><td class="nul">NULL</td></tr>
+          <tr><td>owner</td><td>varchar(60)</td><td>NO</td><td></td><td class="nul">NULL</td></tr>
+          <tr><td>phone</td><td>char(10)</td><td>NO</td><td>UNI</td><td class="nul">NULL</td></tr>
+          <tr><td>city</td><td>varchar(30)</td><td>YES</td><td></td><td class="nul">NULL</td></tr>
+          <tr><td>balance</td><td>decimal(10,2)</td><td>NO</td><td></td><td>0.00</td></tr>
+          <tr><td>created_at</td><td>datetime</td><td>YES</td><td></td><td>CURRENT_TIMESTAMP</td></tr>
+        </table>
+        <div class="status"><span><b>6 rows</b> in set</span><span>0.001 sec</span></div>
+      </div>
+    </div>
+    <div class="dlist">
+      <div class="icard"><span class="ic">🔢</span><h4>AUTO_INCREMENT PRIMARY KEY</h4><p>MySQL numbers the rows for you: 1, 2, 3… Never NULL, never repeated.</p></div>
+      <div class="icard"><span class="ic">✳️</span><h4>UNIQUE</h4><p>The DBMS itself refuses a second wallet with the same phone. Sam's Excel never could.</p></div>
+      <div class="icard"><span class="ic">💰</span><h4>DECIMAL for money, never FLOAT</h4><p>FLOAT is approximate: 0.1 + 0.2 ≠ 0.3. DECIMAL(10,2) is exact to the paisa.</p></div>
+      <div class="icard"><span class="ic">🕒</span><h4>DEFAULT CURRENT_TIMESTAMP</h4><p>The database records <i>when</i> each wallet was created, without the app's help.</p></div>
+      <p class="src">Data types and constraints get a full session on Day 2.</p>
+    </div>
+  </div>
+  <aside class="notes"><b>4 min.</b> Type CREATE DATABASE, USE, CREATE TABLE live. Deliberately make one typo (e.g. a missing comma) so they see a real 1064 syntax error and how to read it. DESCRIBE shows the schema (blueprint); there are no rows yet. That's the schema-vs-instance idea from slide 10. (A 6th column, Extra, also appears in the real output.)</aside>
+</section>
+
+<!-- 25 · STEP 2 INSERT & SELECT -->
+<section data-part="lab">
+  <div class="toprow"><span class="kicker">Lab B · step 2 of 4</span><span class="tag try">🛠 Try it</span><span class="tag min">5 min</span></div>
+  <h2>➕ INSERT five wallets, then 🔎 SELECT them back</h2>
+  <div class="split">
+    <div class="sqlwin sm">
+      <div class="bar"><i></i><i></i><i></i><span>khalti_lite · step2.sql</span></div>
+<pre><code class="language-sql">INSERT INTO wallet (owner, phone, city, balance) VALUES
+  ('Aarav Shrestha', '9841000001', 'Kathmandu',   5000.00),
+  ('Bina Gurung',    '9856000002', 'Pokhara',     1200.00),
+  ('Chiran Thapa',   '9842000003', 'Biratnagar',   800.00),
+  ('Dipika Rai',     '9861000004', 'Lalitpur',   15000.00),
+  ('Momo Palace',    '9801000005', 'Kathmandu',      0.00);
+
+SELECT * FROM wallet;                                 -- everything
+
+SELECT owner, balance FROM wallet
+WHERE city = 'Kathmandu';                             -- filter
+
+SELECT owner, balance FROM wallet
+ORDER BY balance DESC LIMIT 3;                        -- top 3
+
+SELECT COUNT(*) AS wallets,
+       SUM(balance) AS total_money FROM wallet;       -- summary</code></pre>
+    </div>
+    <div>
+      <p class="rowlbl">🧠 Predict first, then run</p>
+      <div class="sqlwin fragment fade-up">
+        <div class="rtab"><b>WHERE city = 'Kathmandu'</b></div>
+        <table class="grid"><tr><th>owner</th><th class="n">balance</th></tr>
+          <tr><td>Aarav Shrestha</td><td class="n">5000.00</td></tr><tr><td>Momo Palace</td><td class="n">0.00</td></tr></table>
+        <div class="status"><span><b>2 rows</b></span><span>0.000 sec</span></div>
+      </div>
+      <div class="sqlwin mt1 fragment fade-up">
+        <div class="rtab"><b>ORDER BY balance DESC LIMIT 3</b></div>
+        <table class="grid"><tr><th>owner</th><th class="n">balance</th></tr>
+          <tr><td>Dipika Rai</td><td class="n">15000.00</td></tr><tr><td>Aarav Shrestha</td><td class="n">5000.00</td></tr><tr><td>Bina Gurung</td><td class="n">1200.00</td></tr></table>
+        <div class="status"><span><b>3 rows</b></span><span>0.000 sec</span></div>
+      </div>
+      <div class="sqlwin mt1 fragment fade-up">
+        <div class="rtab"><b>COUNT · SUM</b></div>
+        <table class="grid"><tr><th class="n">wallets</th><th class="n">total_money</th></tr><tr><td class="n">5</td><td class="n">22000.00</td></tr></table>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><b>5 min.</b> Before each SELECT, ask the room to predict the row count. Point out: SELECT never changes data, it only reads, so it's safe to experiment. Text values go in single quotes; numbers don't. Optional challenge for fast finishers: "Which wallets have more than Rs 1,000?" (WHERE balance &gt; 1000).</aside>
+</section>
+
+<!-- 26 · STEP 3 UPDATE & DELETE -->
+<section data-part="lab">
+  <div class="toprow"><span class="kicker">Lab B · step 3 of 4</span><span class="tag try">🛠 Try it</span><span class="tag min">4 min</span></div>
+  <h2>✏️ UPDATE and DELETE: WHERE is your seatbelt</h2>
+  <div class="split">
+    <div>
+      <div class="sqlwin sm">
+        <div class="bar"><i></i><i></i><i></i><span>khalti_lite · step3.sql</span></div>
+<pre><code class="language-sql">-- Bina loads Rs 300 from her bank
+UPDATE wallet SET balance = balance + 300 WHERE wallet_id = 2;
+
+-- Chiran moved to Dharan
+UPDATE wallet SET city = 'Dharan' WHERE phone = '9842000003';
+
+-- add a test account, then remove it
+INSERT INTO wallet (owner, phone, city)
+VALUES ('Test User', '9999999999', 'Nowhere');
+DELETE FROM wallet WHERE phone = '9999999999';
+
+SELECT wallet_id, owner, city, balance FROM wallet;</code></pre>
+        <div class="res">
+          <table class="grid"><tr><th>wallet_id</th><th>owner</th><th>city</th><th class="n">balance</th></tr>
+            <tr><td>1</td><td>Aarav Shrestha</td><td>Kathmandu</td><td class="n">5000.00</td></tr>
+            <tr class="chg"><td>2</td><td>Bina Gurung</td><td>Pokhara</td><td class="n c">1500.00</td></tr>
+            <tr class="chg"><td>3</td><td>Chiran Thapa</td><td class="c">Dharan</td><td class="n">800.00</td></tr>
+            <tr><td>4</td><td>Dipika Rai</td><td>Lalitpur</td><td class="n">15000.00</td></tr>
+            <tr><td>5</td><td>Momo Palace</td><td>Kathmandu</td><td class="n">0.00</td></tr></table>
+          <div class="status"><span><b>5 rows</b> · the test user is gone</span><span>0.000 sec</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="dlist">
+      <div class="callout danger mt0"><span class="lbl">💀 The most expensive line in SQL</span><code>UPDATE wallet SET balance = 0;</code><br>No WHERE = <b>every wallet in the country is emptied</b>. Same for <code>DELETE FROM wallet;</code></div>
+      <div class="icard"><span class="ic">🦺</span><h4>Safety nets</h4><p><b>Workbench</b> blocks this by default (Safe Updates → Error 1175). The <b>mysql</b> command line has <code>--safe-updates</code>, also spelled <code>--i-am-a-dummy</code> 🙃. Other tools may just run it.</p></div>
+      <div class="icard"><span class="ic">✅</span><h4>Pro habit</h4><p>Write the WHERE first. Run it as a <b>SELECT</b>, check the rows, then swap SELECT for UPDATE/DELETE.</p></div>
+      <div class="icard"><span class="ic">🧮</span><h4>Notice</h4><p><code>balance = balance + 300</code> calculates <i>inside</i> the database, so two top-ups at once can't overwrite each other.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><b>4 min.</b> Run the UPDATEs and point at "Rows matched: 1  Changed: 1". That message is your proof the WHERE hit exactly one row. The deleted test user's id (6) is never reused by AUTO_INCREMENT, so ask: "why might that be a good thing for a bank?"</aside>
+</section>
+
+<!-- 27 · STEP 4 TRANSACTION -->
+<section data-part="lab">
+  <div class="toprow"><span class="kicker">Lab B · step 4 of 4</span><span class="tag try">🛠 Try it</span><span class="tag min">5 min</span></div>
+  <h2>💸 Pay Rs 500 for momo, as one transaction</h2>
+  <div class="split">
+    <div>
+      <div class="sqlwin xs">
+        <div class="bar"><i></i><i></i><i></i><span>step4a · the happy path</span></div>
+<pre><code class="language-sql">CREATE TABLE txn (
+  txn_id      INT AUTO_INCREMENT PRIMARY KEY,
+  from_wallet INT NOT NULL,
+  to_wallet   INT NOT NULL,
+  amount      DECIMAL(10,2) NOT NULL,
+  note        VARCHAR(100),
+  created_at  DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (from_wallet) REFERENCES wallet(wallet_id),
+  FOREIGN KEY (to_wallet)   REFERENCES wallet(wallet_id)
+);
+
+START TRANSACTION;
+  UPDATE wallet SET balance = balance - 500 WHERE wallet_id = 1;
+  UPDATE wallet SET balance = balance + 500 WHERE wallet_id = 5;
+  INSERT INTO txn (from_wallet, to_wallet, amount, note)
+         VALUES (1, 5, 500, 'Buff momo x2');
+COMMIT;
+
+SELECT owner, balance FROM wallet WHERE wallet_id IN (1, 5);</code></pre>
+        <div class="res"><table class="grid"><tr><th>owner</th><th class="n">balance</th></tr>
+          <tr class="chg"><td>Aarav Shrestha</td><td class="n c">4500.00</td></tr><tr class="chg"><td>Momo Palace</td><td class="n c">500.00</td></tr></table></div>
+      </div>
+    </div>
+    <div>
+      <div class="sqlwin xs">
+        <div class="bar"><i></i><i></i><i></i><span>step4b · the "oops" path</span></div>
+<pre><code class="language-sql">START TRANSACTION;
+  -- typo: 100000 instead of 100
+  UPDATE wallet SET balance = balance - 100000 WHERE wallet_id = 3;
+  SELECT owner, balance FROM wallet WHERE wallet_id = 3;
+ROLLBACK;
+SELECT owner, balance FROM wallet WHERE wallet_id = 3;</code></pre>
+        <div class="res">
+          <div class="rtab"><b>inside the transaction</b></div>
+          <table class="grid"><tr><th>owner</th><th class="n">balance</th></tr><tr class="bad"><td>Chiran Thapa</td><td class="n">-99200.00 😱</td></tr></table>
+          <div class="rtab"><b>after ROLLBACK</b></div>
+          <table class="grid"><tr><th>owner</th><th class="n">balance</th></tr><tr class="hit"><td>Chiran Thapa</td><td class="n">800.00 ✅</td></tr></table>
+        </div>
+      </div>
+      <div class="callout tip"><span class="lbl">💡 What you just proved</span><b>COMMIT</b> makes every change permanent together. <b>ROLLBACK</b> undoes all of them. Other users never see a "half-paid" state.</div>
+      <p class="src">Spot the bug: the balance went negative. On Day 2 a <span class="mono">CHECK (balance &gt;= 0)</span> constraint will refuse that at the door.</p>
+    </div>
+  </div>
+  <aside class="notes"><b>5 min.</b> This is the Khalti flow from slide 19, now real. Run 4a, then SELECT * FROM txn to show the receipt row. In 4b, pause after the -99200.00 and let the room react before ROLLBACK. The FOREIGN KEYs mean a txn can't reference a wallet that doesn't exist: try INSERT INTO txn VALUES (NULL, 1, 99, 10, 'x', NOW()) to see error 1452.</aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PART 3 · STORAGE & RETRIEVAL · 00:55–01:05
+     ═══════════════════════════════════════════════════════════ -->
+
+<!-- 28 · DIVIDER P3 -->
+<section class="pdiv" data-part="3" data-label="Part 3 · Storage & retrieval" data-t="00:55" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(251,191,36,.14), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">03</div>
+    <div>
+      <p class="kicker">Part 3 · 10 min</p>
+      <p class="big">How data is <span class="pg">stored &amp; retrieved</span></p>
+      <p class="dsub">From your SELECT down to the SSD, and why an index makes it 1,000× faster</p>
+      <div class="pchips"><span>📂 pages &amp; files</span><span>🧠 RAM vs disk</span><span>🌳 B+tree index</span><span>⏱ Lab C: speed test</span></div>
+    </div>
+  </div>
+  <aside class="notes">00:55–01:05. Short theory, then the most satisfying lab of the day: watch a query go from a full table scan to an index lookup.</aside>
+</section>
+
+<!-- 29 · WHERE DATA LIVES -->
+<section data-part="3">
+  <div class="toprow"><span class="kicker">Storage</span></div>
+  <h2>Where does your wallet table physically live?</h2>
+  <div class="split l">
+    <div class="stack">
+      <div class="layer"><span class="mono">SELECT * FROM wallet WHERE wallet_id = 1;</span><small>the question you type</small></div>
+      <p class="arrowdown">↓</p>
+      <div class="layer dbms"><b>mysqld</b> → storage engine <b>InnoDB</b></div>
+      <p class="arrowdown">↓ asks for a page</p>
+      <div class="layer dbms"><b>🧠 Buffer pool (RAM)</b><small>recently used pages kept in memory · 128 MB by default</small></div>
+      <p class="arrowdown">↓ only on a miss</p>
+      <div class="layer"><b>📄 khalti_lite/wallet.ibd</b> · one file per table<small>split into <b>16 KB pages</b>; rows live inside pages, sorted by PRIMARY KEY in a B+tree</small></div>
+      <p class="arrowdown">↓</p>
+      <div class="layer">💽 SSD / hard disk · plus a redo log for crash recovery</div>
+    </div>
+    <div class="dlist">
+      <div class="sqlwin">
+        <div class="bar"><i></i><i></i><i></i><span>try it</span></div>
+<pre><code class="language-sql">SELECT @@datadir;           -- the folder
+SELECT @@innodb_page_size;  -- 16384 bytes
+SELECT FILE_NAME FROM INFORMATION_SCHEMA.FILES
+WHERE FILE_NAME LIKE '%khalti%';</code></pre>
+        <div class="res"><table class="grid"><tr><th>FILE_NAME</th></tr><tr><td>./khalti_lite/wallet.ibd</td></tr><tr><td>./khalti_lite/txn.ibd</td></tr></table></div>
+      </div>
+      <div class="callout tip mt0"><span class="lbl">💡 So a "database" is…</span>a folder of files, organised into pages, cached in RAM, with a log so a power cut can't corrupt it. The DBMS hides all of this behind SQL.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>3 min.</b> Run the three queries. Windows users can open C:\ProgramData (a hidden folder) → MySQL → Data → khalti_lite and actually see wallet.ibd. On Mac the folder belongs to the _mysql user, so use the INFORMATION_SCHEMA query instead. The redo log is why a COMMITted payment survives a power cut.</aside>
+</section>
+
+<!-- 30 · LIFE OF A QUERY -->
+<section data-part="3">
+  <div class="toprow"><span class="kicker">Retrieval</span></div>
+  <h2>The life of a query, in six hops</h2>
+  <div class="pipe">
+    <div class="pn"><div class="ic">🔌</div><b>1 · Connect</b><span>who are you? password check</span></div><div class="ar">→</div>
+    <div class="pn"><div class="ic">📝</div><b>2 · Parse</b><span>is this valid SQL? which tables?</span></div><div class="ar">→</div>
+    <div class="pn hl"><div class="ic">🧭</div><b>3 · Optimise</b><span>pick the cheapest plan: scan or index?</span></div><div class="ar">→</div>
+    <div class="pn"><div class="ic">⚙️</div><b>4 · Execute</b><span>run the plan step by step</span></div><div class="ar">→</div>
+    <div class="pn hl"><div class="ic">📄</div><b>5 · Fetch pages</b><span>RAM if cached, else disk</span></div><div class="ar">→</div>
+    <div class="pn"><div class="ic">📤</div><b>6 · Return rows</b><span>back to your app or GUI</span></div>
+  </div>
+  <div class="split mt2">
+    <div>
+      <p class="rowlbl">Why the buffer pool matters: if RAM took 1 second…</p>
+      <div class="lat">
+        <span class="k">🧠 RAM read</span><span class="r">~100 ns</span><span class="h">1 second</span>
+        <span class="k">⚡ SSD read</span><span class="r">~100 µs</span><span class="h">≈ 17 minutes</span>
+        <span class="k">💿 Hard-disk seek</span><span class="r">~10 ms</span><span class="h">≈ 28 hours</span>
+        <span class="k">🌍 Kathmandu → US server</span><span class="r">~250 ms</span><span class="h">≈ 29 days</span>
+      </div>
+      <p class="src">Order-of-magnitude figures, after "Latency Numbers Every Programmer Should Know" (Jeff Dean, Peter Norvig).</p>
+    </div>
+    <div class="dlist">
+      <div class="callout tip mt0"><span class="lbl">🎯 Two ways to make queries fast</span>① keep hot data in <b>RAM</b> (buffer pool, caches like Redis) · ② read <b>fewer pages</b> (indexes). The optimiser in hop 3 decides how.</div>
+      <div class="callout mt0" style="font-size:15px"><span class="lbl" style="color:var(--p3)">🔍 See the plan yourself</span>Put <code>EXPLAIN</code> in front of any SELECT and MySQL tells you its plan instead of running it. You'll do that in 3 minutes.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>2 min.</b> The latency analogy is the memorable bit: a disk read is a day's wait compared with RAM. That's why databases obsess about caching and about touching fewer pages. CMU 15-445 (Andy Pavlo) has free lectures on buffer pools and query execution for anyone curious.</aside>
+</section>
+
+<!-- 31 · INDEX RACE -->
+<section data-part="3">
+  <div class="toprow"><span class="kicker">Retrieval · interactive</span><span class="tag demo">▶ click to race</span></div>
+  <h2>Find wallet #73: full table scan vs B+tree index</h2>
+  <div data-widget="race">
+  <div class="race">
+    <div class="lane">
+      <h4>🐢 Full table scan <span>rows checked: <b data-scan-n>0</b></span></h4>
+      <div class="cells"></div>
+      <p class="src">No index: read every row until you find it (and keep going, because there might be another match).</p>
+    </div>
+    <div class="lane">
+      <h4>🌳 B+tree index <span>pages read: <b data-idx-n>0</b></span></h4>
+      <svg class="btree" viewBox="0 0 460 210" role="img" aria-label="B+tree lookup path: root, branch, leaf">
+        <line id="bt-l1" x1="230" y1="44" x2="370" y2="92"/>
+        <line x1="230" y1="44" x2="90" y2="92"/><line x1="230" y1="44" x2="230" y2="92"/>
+        <line id="bt-l2" x1="370" y1="122" x2="300" y2="166"/>
+        <line x1="370" y1="122" x2="370" y2="166"/><line x1="370" y1="122" x2="440" y2="166"/>
+        <rect id="bt-root" x="180" y="12" width="100" height="32" rx="7"/><text x="230" y="28">34 · 67</text>
+        <rect x="40" y="92" width="100" height="30" rx="7"/><text x="90" y="107">12 · 23</text>
+        <rect x="180" y="92" width="100" height="30" rx="7"/><text x="230" y="107">45 · 56</text>
+        <rect id="bt-mid" x="320" y="92" width="100" height="30" rx="7"/><text x="370" y="107">78 · 89</text>
+        <rect id="bt-leaf" x="270" y="166" width="62" height="30" rx="7"/><text x="301" y="181">67–77</text>
+        <rect x="340" y="166" width="62" height="30" rx="7"/><text x="371" y="181">78–88</text>
+        <rect x="410" y="166" width="48" height="30" rx="7"/><text x="434" y="181">89+</text>
+        <text x="90" y="160" style="fill:#7c87ab">…</text><text x="230" y="160" style="fill:#7c87ab">…</text>
+      </svg>
+      <p class="src">73 ≥ 67 → go right · 73 &lt; 78 → go left · leaf 67–77 → found. <b class="okline" data-idx-note></b></p>
+    </div>
+  </div>
+  <div class="ctrl"><button class="btn pri" data-act="scan">▶ Full scan</button><button class="btn ok" data-act="index">▶ Index lookup</button><button class="btn" data-act="reset">↺ Reset</button></div>
+  </div>
+  <div class="callout mt1" style="font-size:15.5px"><span class="lbl" style="color:var(--p3)">📈 Now scale it up</span>1,000,000 rows: the scan checks up to <b>1,000,000</b> rows. Each B+tree page holds hundreds of keys, so <b>3–4 page reads</b> reach any row. That's why <code>WHERE wallet_id = …</code> is instant even at Khalti scale.</div>
+  <aside class="notes"><b>2.5 min.</b> Click "Full scan" first and let the room count along; then "Index lookup". Ask: "What's the catch?" Indexes cost disk space and slow down every INSERT/UPDATE a little, because the tree must be updated too. A phone book is the classic analogy: sorted by name = an index on name.</aside>
+</section>
+
+<!-- 32 · LAB C INDEX -->
+<section data-part="lab">
+  <div class="toprow"><span class="kicker">Lab C · speed test</span><span class="tag try">🛠 Try it</span><span class="tag min">5 min</span></div>
+  <h2>⏱ Add 100,000 wallets, then make a slow query instant</h2>
+  <div class="split">
+    <div class="sqlwin xs">
+      <div class="bar"><i></i><i></i><i></i><span>khalti_lite · lab C</span></div>
+<pre><code class="language-sql">SET SESSION cte_max_recursion_depth = 1000000;  -- MariaDB: skip
+
+INSERT INTO wallet (owner, phone, city, balance)
+WITH RECURSIVE seq AS (
+  SELECT 1 AS n UNION ALL SELECT n + 1 FROM seq WHERE n &lt; 100000
+)
+SELECT CONCAT('User ', n), CONCAT('97', LPAD(n, 8, '0')),
+       ELT(1 + n % 5, 'Kathmandu','Pokhara','Lalitpur','Biratnagar','Butwal'),
+       ROUND(RAND() * 20000, 2)
+FROM seq;                                   -- 100000 rows in ~0.3 s
+
+EXPLAIN SELECT * FROM wallet WHERE owner = 'User 77777';
+SELECT * FROM wallet WHERE owner = 'User 77777';   -- time it
+
+CREATE INDEX idx_owner ON wallet(owner);
+
+EXPLAIN SELECT * FROM wallet WHERE owner = 'User 77777';
+SELECT * FROM wallet WHERE owner = 'User 77777';   -- time it again</code></pre>
+    </div>
+    <div class="dlist">
+      <div class="sqlwin">
+        <div class="rtab"><b>EXPLAIN · before</b><span>MySQL 9.x tree format</span></div>
+        <pre class="tree">-&gt; Filter: (wallet.owner = 'User 77777')
+    -&gt; <span class="warnline">Table scan on wallet  (rows=100005)</span></pre>
+        <div class="rtab"><b>EXPLAIN · after the index</b></div>
+        <pre class="tree">-&gt; <span class="okline">Index lookup on wallet using idx_owner</span>
+     (owner = 'User 77777')  (rows=1)</pre>
+      </div>
+      <div class="g2">
+        <div class="kpi"><div class="v">0.016<small>s</small></div><div class="l">full scan of 100,005 rows</div></div>
+        <div class="kpi"><div class="v">0.000<small>s</small></div><div class="l">index lookup: 1 row</div></div>
+      </div>
+      <p class="src">Measured on MySQL 9.6 on a laptop; your numbers will differ. MySQL 8.4 / MariaDB show EXPLAIN as a table instead: <span class="mono">type = ALL</span> before, <span class="mono">type = ref</span> after.</p>
+    </div>
+  </div>
+  <aside class="notes"><b>5 min.</b> The generator is a recursive CTE: tell them it's "copy-paste magic for now". Point to the "rows=100005" and "rows=1" in the plans. The wallet.ibd file is now about 18 MB (7.5 MB data + 5 MB of indexes). Bonus: SELECT COUNT(*) FROM wallet → 100005. MariaDB/XAMPP users who get an error on the INSERT can replace the WITH … FROM seq part with: SELECT … FROM seq_1_to_100000 (MariaDB's built-in sequence table).</aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PART 4 · UNIVERSE, BIG DATA, GIANTS · 01:05–01:15
+     ═══════════════════════════════════════════════════════════ -->
+
+<!-- 33 · DIVIDER P4 -->
+<section class="pdiv" data-part="4" data-label="Part 4 · DBMS universe, big data & giants" data-t="01:05" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(244,114,182,.15), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">04</div>
+    <div>
+      <p class="kicker">Part 4 · 10 min</p>
+      <p class="big">The DBMS universe, <span class="pg">big data</span> &amp; the giants</p>
+      <p class="dsub">Which databases run the world in 2026, how big "big" is, and how Facebook, Instagram, WhatsApp and Discord keep their data</p>
+      <div class="pchips"><span>🌍 10 database families</span><span>📈 what's popular</span><span>📊 5 V's</span><span>🏢 8 giants</span></div>
+    </div>
+  </div>
+  <aside class="notes">01:05–01:15. Fast and visual. Students love the "how does Instagram do it" part; protect time for slide 38.</aside>
+</section>
+
+<!-- 34 · UNIVERSE -->
+<section data-part="4">
+  <div class="toprow"><span class="kicker">DBMS available today</span></div>
+  <h2>Ten database families, one job each</h2>
+  <div class="g5">
+    <div class="icard pc" style="border-width:2px"><span class="ic">🗃️</span><h4>Relational (SQL)</h4><p><b>Oracle · MySQL · SQL Server · PostgreSQL · MariaDB · SQLite · Db2</b></p><span class="meta">tables + ACID: banks, ERPs, shops, today's lab</span></div>
+    <div class="icard"><span class="ic">📄</span><h4>Document</h4><p><b>MongoDB · Couchbase · Firestore</b></p><span class="meta">JSON records: catalogues, profiles</span></div>
+    <div class="icard"><span class="ic">🔑</span><h4>Key-value / in-memory</h4><p><b>Redis · Valkey · DynamoDB</b></p><span class="meta">sessions, carts, caches, live locations</span></div>
+    <div class="icard"><span class="ic">🧱</span><h4>Wide-column</h4><p><b>Cassandra · ScyllaDB · HBase · Bigtable</b></p><span class="meta">huge write streams: messages, logs</span></div>
+    <div class="icard"><span class="ic">🕸️</span><h4>Graph</h4><p><b>Neo4j · Amazon Neptune</b></p><span class="meta">friends-of-friends, fraud rings</span></div>
+    <div class="icard"><span class="ic">🔍</span><h4>Search</h4><p><b>Elasticsearch · OpenSearch</b></p><span class="meta">full-text search, log analytics</span></div>
+    <div class="icard"><span class="ic">📈</span><h4>Time-series</h4><p><b>InfluxDB · TimescaleDB</b></p><span class="meta">sensors, metrics, stock ticks</span></div>
+    <div class="icard"><span class="ic">🧭</span><h4>Vector</h4><p><b>Pinecone · Milvus · Qdrant · Weaviate · pgvector</b></p><span class="meta">AI search by meaning (Part 5)</span></div>
+    <div class="icard"><span class="ic">🏭</span><h4>Warehouse / lakehouse</h4><p><b>Snowflake · BigQuery · Databricks · Redshift</b></p><span class="meta">analytics over years of history</span></div>
+    <div class="icard"><span class="ic">🌐</span><h4>Distributed SQL</h4><p><b>Spanner · CockroachDB · TiDB · YugabyteDB</b></p><span class="meta">SQL + global scale</span></div>
+  </div>
+  <div class="callout tip mt1"><span class="lbl">⚖️ SQL vs NoSQL in one line</span><b>Relational</b>: fixed schema, strong consistency, joins: pick it when mistakes cost money. <b>NoSQL</b>: flexible shape, scale-out by design, often looser consistency: pick it for massive scale or changing structure. Real companies use <b>both</b>.</div>
+  <aside class="notes"><b>2.5 min.</b> Don't read every product. Ask: "Which family would Pathao use for live rider locations?" (key-value / in-memory geo). "For bank balances?" (relational). "For Instagram's 'people you may know'?" (graph). Unit 3 of this module goes deep into NoSQL.</aside>
+</section>
+
+<!-- 35 · POPULARITY -->
+<section data-part="4">
+  <div class="toprow"><span class="kicker">What employers use</span></div>
+  <h2>The most popular databases right now</h2>
+  <div class="split l">
+    <div>
+      <p class="rowlbl">Developers who used it extensively in the past year (%)</p>
+      <div class="hbars">
+        <span class="nm">PostgreSQL</span><div class="tr" title="PostgreSQL 55.6%"><div class="br" style="--v:85.5"></div><span class="vl" style="--v:85.5">55.6%</span></div>
+        <span class="nm em">MySQL ← today</span><div class="tr" title="MySQL 40.5%"><div class="br em" style="--v:62.3"></div><span class="vl" style="--v:62.3">40.5%</span></div>
+        <span class="nm">SQLite</span><div class="tr" title="SQLite 37.5%"><div class="br" style="--v:57.7"></div><span class="vl" style="--v:57.7">37.5%</span></div>
+        <span class="nm">SQL Server</span><div class="tr" title="Microsoft SQL Server 30.1%"><div class="br" style="--v:46.3"></div><span class="vl" style="--v:46.3">30.1%</span></div>
+        <span class="nm">Redis</span><div class="tr" title="Redis 28.0%"><div class="br" style="--v:43.1"></div><span class="vl" style="--v:43.1">28.0%</span></div>
+        <span class="nm">MongoDB</span><div class="tr" title="MongoDB 24.0%"><div class="br" style="--v:36.9"></div><span class="vl" style="--v:36.9">24.0%</span></div>
+        <span class="nm">MariaDB</span><div class="tr" title="MariaDB 22.5%"><div class="br" style="--v:34.6"></div><span class="vl" style="--v:34.6">22.5%</span></div>
+        <span class="nm">Elasticsearch</span><div class="tr" title="Elasticsearch 16.7%"><div class="br" style="--v:25.7"></div><span class="vl" style="--v:25.7">16.7%</span></div>
+        <span class="nm">Oracle</span><div class="tr" title="Oracle 10.6%"><div class="br" style="--v:16.3"></div><span class="vl" style="--v:16.3">10.6%</span></div>
+        <span class="nm">DynamoDB</span><div class="tr" title="DynamoDB 9.8%"><div class="br" style="--v:15.1"></div><span class="vl" style="--v:15.1">9.8%</span></div>
+      </div>
+      <p class="src">Source: Stack Overflow Developer Survey 2025, all respondents (26,083 answers to this question).</p>
+    </div>
+    <div>
+      <p class="rowlbl">DB-Engines popularity ranking · July 2026</p>
+      <ol class="rank">
+        <li>Oracle <span>relational</span></li>
+        <li class="me">MySQL <span>relational</span></li>
+        <li>Microsoft SQL Server <span>relational</span></li>
+        <li>PostgreSQL <span>relational</span></li>
+        <li>MongoDB <span>document</span></li>
+        <li>Snowflake <span>warehouse</span></li>
+        <li>Databricks <span>lakehouse</span></li>
+        <li>Redis <span>key-value</span></li>
+        <li>IBM Db2 <span>relational</span></li>
+        <li>Apache Cassandra <span>wide-column</span></li>
+      </ol>
+      <div class="callout tip mt0" style="font-size:15px"><span class="lbl">🎯 Takeaway</span><b>7 of the top 10 are queried with SQL.</b> Learn it once on MySQL; reuse it on PostgreSQL, Oracle, SQL Server and Snowflake.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>1.5 min.</b> Two different measures: Stack Overflow asks developers what they use; DB-Engines measures mentions, job ads, searches and so on. PostgreSQL leads among developers and grew fastest in H1 2026; Oracle still leads overall because of enterprise and banking. MySQL is #2 on both, which is why we use it.</aside>
+</section>
+
+<!-- 36 · BIG DATA SIZE -->
+<section data-part="4">
+  <div class="toprow"><span class="kicker">Big data</span></div>
+  <h2>How big is "big"? 📏</h2>
+  <div class="split">
+    <div class="ladder">
+      <div class="st"><span class="u">1 KB</span><div class="b" style="width:46%">a short paragraph of text</div></div>
+      <div class="st"><span class="u">1 MB</span><div class="b" style="width:54%">a 1-minute MP3 song</div></div>
+      <div class="st"><span class="u">1 GB</span><div class="b" style="width:64%">an hour of standard-quality video</div></div>
+      <div class="st"><span class="u">1 TB</span><div class="b" style="width:72%">your whole laptop SSD</div></div>
+      <div class="st"><span class="u">1 PB</span><div class="b" style="width:80%">1,000 TB · <span>a big company's data warehouse</span></div></div>
+      <div class="st"><span class="u">1 EB</span><div class="b" style="width:90%">1,000 PB · <span>every word humans ever spoke ≈ 5 EB*</span></div></div>
+      <div class="st"><span class="u">1 ZB</span><div class="b" style="width:100%">1,000 EB · <span>the world created <b>≈ 181 ZB in 2025</b>**</span></div></div>
+      <p class="src">* UC Berkeley "How Much Information?" (2003) · ** IDC forecast via Statista</p>
+    </div>
+    <div>
+      <p class="rowlbl">Every 60 seconds on the internet</p>
+      <div class="g2">
+        <div class="kpi"><div class="v"><span data-to="251.1" data-dec="1">0</span><small>M</small></div><div class="l">emails sent</div></div>
+        <div class="kpi"><div class="v"><span data-to="138.9" data-dec="1">0</span><small>M</small></div><div class="l">Reels played on Facebook &amp; Instagram</div></div>
+        <div class="kpi"><div class="v"><span data-to="362" data-dec="0">0</span><small>K</small></div><div class="l">hours of Netflix streamed</div></div>
+        <div class="kpi"><div class="v"><span data-to="3.4" data-dec="1">0</span><small>M</small></div><div class="l">YouTube videos viewed</div></div>
+      </div>
+      <p class="src">Source: Domo, Data Never Sleeps 12.0</p>
+      <div class="callout tip"><span class="lbl">📌 Definition</span><b>Big data</b> = data too big, too fast or too messy for one traditional database server to store and analyse in time.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>2 min.</b> Let the counters run. Then do the maths out loud: 138.9 million Reels a minute ≈ 200 billion a day, and every play is a row someone logs. No single MySQL server can hold that, which is why we need the tools on the next slide.</aside>
+</section>
+
+<!-- 37 · 5 V's -->
+<section data-part="4">
+  <div class="toprow"><span class="kicker">Big data</span></div>
+  <h2>The 5 V's, with examples from home 🇳🇵</h2>
+  <div class="g5">
+    <div class="icard pc"><span class="ic">📦</span><h4>Volume</h4><p>How much. Telecoms log every call, SMS and data session for tens of millions of subscribers: billions of rows a year.</p></div>
+    <div class="icard pc"><span class="ic">⚡</span><h4>Velocity</h4><p>How fast. Pathao GPS pings every few seconds; QR payments must clear in seconds.</p></div>
+    <div class="icard pc"><span class="ic">🧩</span><h4>Variety</h4><p>What shape. Tables + JSON app events + KYC photos + call-centre voice.</p></div>
+    <div class="icard pc"><span class="ic">🕵️</span><h4>Veracity</h4><p>How trustworthy. Fake reviews, bot followers, GPS jumps in Thamel's narrow lanes.</p></div>
+    <div class="icard pc"><span class="ic">💎</span><h4>Value</h4><p>Why bother. Fraud alerts, surge pricing, "you may also like", traffic planning.</p></div>
+  </div>
+  <p class="rowlbl mt2">The big data pipeline</p>
+  <div class="pipe">
+    <div class="pn"><div class="ic">📱</div><b>Sources</b><span>apps · IoT · logs · clicks</span></div><div class="ar">→</div>
+    <div class="pn"><div class="ic">🚰</div><b>Ingest</b><span>Apache Kafka streams</span></div><div class="ar">→</div>
+    <div class="pn hl"><div class="ic">🏞️</div><b>Data lake</b><span>HDFS · Amazon S3 · Iceberg / Delta</span></div><div class="ar">→</div>
+    <div class="pn"><div class="ic">⚙️</div><b>Process</b><span>Apache Spark · Hadoop MapReduce</span></div><div class="ar">→</div>
+    <div class="pn hl"><div class="ic">🏭</div><b>Warehouse</b><span>Snowflake · BigQuery · Redshift</span></div><div class="ar">→</div>
+    <div class="pn"><div class="ic">📊</div><b>Use</b><span>dashboards · ML / AI models</span></div>
+  </div>
+  <p class="src">The original "3 V's" (volume, velocity, variety) come from Doug Laney (META Group, 2001); veracity and value were added later. Unit 4 covers warehousing and big data.</p>
+  <aside class="notes"><b>1.5 min.</b> Quick tour of the V's, then one sentence on the pipeline: "Your MySQL from today sits at the far left as a source; the rest of the pipeline is how companies analyse years of it."</aside>
+</section>
+
+<!-- 38 · SOCIAL GIANTS -->
+<section data-part="4">
+  <div class="toprow"><span class="kicker">How the giants keep their data</span></div>
+  <h2>Inside the social media giants 🏢</h2>
+  <div class="g4">
+    <div class="gcard"><div class="hd"><span class="e">👥</span><b>Facebook</b></div><span class="pill2">MySQL</span><span class="pill2">MyRocks</span><span class="pill2">TAO</span><p>Your friend graph lives in sharded <b>MySQL</b>, fronted by <b>TAO</b>, a graph cache serving <b>~1 billion reads per second</b>.</p></div>
+    <div class="gcard"><div class="hd"><span class="e">📸</span><b>Instagram</b></div><span class="pill2">PostgreSQL</span><span class="pill2">Cassandra</span><p>Users and posts in <b>PostgreSQL</b>, split into thousands of logical shards. Feeds and activity in <b>Cassandra</b>. IDs even encode the time.</p></div>
+    <div class="gcard"><div class="hd"><span class="e">💬</span><b>WhatsApp</b></div><span class="pill2">Erlang</span><span class="pill2">Mnesia</span><span class="pill2">SQLite</span><p>Messages wait on the server <b>only until delivered</b>, then they're deleted. Your chat history lives on <b>your phone</b>, in an SQLite file.</p></div>
+    <div class="gcard"><div class="hd"><span class="e">▶️</span><b>YouTube</b></div><span class="pill2">MySQL</span><span class="pill2">Vitess</span><p>Built <b>Vitess</b> in 2010 to shard MySQL across thousands of servers. Now open source and used by Slack and others.</p></div>
+    <div class="gcard"><div class="hd"><span class="e">🐦</span><b>X (Twitter)</b></div><span class="pill2">Manhattan</span><span class="pill2">Redis</span><span class="pill2">MySQL</span><p>Its own key-value store <b>Manhattan</b>, <b>Redis</b> for timelines, and "Snowflake" IDs: 64-bit numbers that sort by time.</p></div>
+    <div class="gcard"><div class="hd"><span class="e">🎮</span><b>Discord</b></div><span class="pill2">MongoDB</span><span class="pill2">Cassandra</span><span class="pill2 hot">ScyllaDB</span><p><b>Trillions</b> of messages. MongoDB → Cassandra → <b>ScyllaDB</b>: 177 nodes became 72, and p99 reads fell from 40–125 ms to 15 ms.</p></div>
+    <div class="gcard"><div class="hd"><span class="e">💼</span><b>LinkedIn</b></div><span class="pill2">Espresso</span><span class="pill2">Kafka</span><p>Built <b>Espresso</b>, its own document store, and invented <b>Apache Kafka</b> (2011) to stream events between systems.</p></div>
+    <div class="gcard"><div class="hd"><span class="e">🎵</span><b>TikTok</b></div><span class="pill2">ByteGraph</span><p>ByteDance built <b>ByteGraph</b>, a distributed graph DB holding <b>tens of billions of vertices and trillions of edges</b>: follows, likes, comments.</p></div>
+  </div>
+  <div class="callout tip mt1"><span class="lbl">🔁 The patterns they share</span><b>Polyglot persistence</b> (many DB types) · <b>sharding</b> (split data across servers) · <b>replication</b> (copies for safety and reads) · <b>caching</b> · photos and videos in <b>object storage</b>, only metadata in the DB.</div>
+  <p class="src">Sources: Meta "TAO" (USENIX ATC 2013) · Instagram Engineering "Sharding &amp; IDs at Instagram" · WhatsApp FAQ · vitess.io · Discord "How Discord Stores Trillions of Messages" (2023) · ByteGraph (VLDB 2022)</p>
+  <aside class="notes"><b>3 min.</b> Ask each row to guess before revealing the card in their mind: "Why would WhatsApp delete messages after delivery?" (privacy and end-to-end encryption, plus storage cost). "Why did Discord leave Cassandra?" (Java garbage-collection pauses, hot partitions). The common thread: none of them use one database.</aside>
+</section>
+
+<!-- 39 · INSTAGRAM POST -->
+<section data-part="4">
+  <div class="toprow"><span class="kicker">Deep dive</span><span class="tag ill">illustrative · simplified from Instagram/Meta engineering posts</span></div>
+  <h2>What happens when you post one photo on Instagram 📸</h2>
+  <div class="split">
+    <ol class="flow">
+      <li><b>Photo bytes</b> → <b>object storage</b> (not the database!) → resized copies → a <b>CDN</b> server near Kathmandu.</li>
+      <li><b>Metadata row</b> → <b>PostgreSQL</b> shard: <code>post_id, user_id, caption, location, created_at, photo_url</code></li>
+      <li><b>Fan-out</b> → your followers' feeds are updated (Cassandra + caches).</li>
+      <li><b>Likes &amp; comments</b> → a storm of tiny writes and counters, cached in memory.</li>
+      <li><b>Hashtags &amp; caption</b> → a <b>search index</b> so #momo finds it.</li>
+      <li><b>AI</b> → image + caption turned into <b>embeddings</b> → vector search for Explore recommendations and harmful-content checks.</li>
+    </ol>
+    <div class="dlist">
+      <div class="kpi"><div class="v">5+</div><div class="l">different data stores touched by one post</div></div>
+      <div class="callout tip mt0"><span class="lbl">💡 Notice step 1</span>Big files (photos, videos, PDFs) go to object storage like Amazon S3. The database stores <b>only the URL</b> plus the facts about the file. You'll use the same pattern in your own projects.</div>
+      <div class="callout discuss mt0"><span class="lbl">🗣 Your turn (30 s)</span>Which steps need <b>strong consistency</b>, and which can be a few seconds late? <span class="fragment">(The post row and privacy settings must be correct. The like count can lag.)</span></div>
+    </div>
+  </div>
+  <aside class="notes"><b>2 min.</b> This slide ties Parts 2, 3, 4 and 5 together: tiers, storage, many database types, and the AI step that leads into Part 5. Exact internals change over time; the pattern is what matters.</aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     PART 5 · DATABASES × AI · 01:15–01:25
+     ═══════════════════════════════════════════════════════════ -->
+
+<!-- 40 · DIVIDER P5 -->
+<section class="pdiv" data-part="5" data-label="Part 5 · Databases × AI" data-t="01:15" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(56,189,248,.16), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">05</div>
+    <div>
+      <p class="kicker">Part 5 · 10 min</p>
+      <p class="big">Databases <span class="pg">× AI</span></p>
+      <p class="dsub">No data, no AI: where databases sit in the AI lifecycle, and the new kind of database built for it</p>
+      <div class="pchips"><span>🔄 AI lifecycle</span><span>🗣 text-to-SQL</span><span>🧭 embeddings</span><span>🗂 vector DBs</span><span>📚 RAG</span></div>
+    </div>
+  </div>
+  <aside class="notes">01:15–01:25. Hook: "ChatGPT runs on the same kind of database you installed today."</aside>
+</section>
+
+<!-- 41 · DB IN AI -->
+<section data-part="5">
+  <div class="toprow"><span class="kicker">Role of databases in AI</span></div>
+  <h2>AI eats data, and databases serve it 🍽️</h2>
+  <div class="split l">
+    <div class="pipe" style="flex-wrap:wrap;row-gap:10px">
+      <div class="pn" style="flex:0 0 28%"><div class="ic">📥</div><b>1 · Collect</b><span>app databases, logs, sensors</span></div><div class="ar">→</div>
+      <div class="pn" style="flex:0 0 28%"><div class="ic">🏞️</div><b>2 · Store</b><span>data lake / warehouse</span></div><div class="ar">→</div>
+      <div class="pn" style="flex:0 0 28%"><div class="ic">🧹</div><b>3 · Prepare</b><span>clean, label, feature store</span></div>
+      <div class="pn" style="flex:0 0 28%"><div class="ic">🏋️</div><b>4 · Train</b><span>datasets → model</span></div><div class="ar">→</div>
+      <div class="pn hl" style="flex:0 0 28%"><div class="ic">🚀</div><b>5 · Serve</b><span>feature lookups, vector DB, chat history</span></div><div class="ar">→</div>
+      <div class="pn" style="flex:0 0 28%"><div class="ic">📡</div><b>6 · Monitor</b><span>predictions + feedback logged back to 1</span></div>
+      <div class="callout tip" style="flex:0 0 100%;margin-top:4px"><span class="lbl">🗑️ Garbage in, garbage out</span>A model is only as good as the data its databases collected, cleaned and kept. Step 6 feeds back into step 1: the loop never stops.</div>
+    </div>
+    <div class="dlist">
+      <div class="kpi"><div class="v">800<small>M users</small></div><div class="l"><b>ChatGPT</b> relies on <b>PostgreSQL</b>: one primary server plus ~50 read replicas worldwide, handling millions of queries per second.</div></div>
+      <p class="src" style="margin-top:0">OpenAI Engineering, "Scaling PostgreSQL to power 800 million ChatGPT users" (Jan 2026)</p>
+      <div class="icard"><span class="ic">🤖</span><h4>AI is moving <i>into</i> databases</h4><p>Vector search in <b>PostgreSQL (pgvector)</b>, <b>MariaDB 11.7+</b>, <b>Oracle 23ai</b>, <b>MongoDB Atlas</b>, <b>MySQL HeatWave</b>; AI-assisted query tuning; natural-language → SQL.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><b>2 min.</b> The ChatGPT fact lands well: the most famous AI product depends on a classic relational database, the same family as today's lab. OpenAI scaled it without sharding, using read replicas, connection pooling and caching. Recommendation systems (Netflix, TikTok) are the same loop: every view is logged, used for training, and the next recommendation is served from a database.</aside>
+</section>
+
+<!-- 42 · TEXT TO SQL -->
+<section data-part="5">
+  <div class="toprow"><span class="kicker">AI writes SQL, you review it</span></div>
+  <h2>🗣 Text-to-SQL: great assistant, dangerous boss</h2>
+  <div class="split">
+    <div>
+      <div class="callout discuss mt0"><span class="lbl">You ask an AI assistant</span>"Show the 3 richest wallets in Kathmandu."</div>
+      <div class="sqlwin">
+        <div class="bar"><i></i><i></i><i></i><span>AI-generated SQL · review before running</span></div>
+<pre><code class="language-sql">SELECT owner, balance
+FROM wallet
+WHERE city = 'Kathmandu'
+ORDER BY balance DESC
+LIMIT 3;</code></pre>
+      </div>
+      <div class="callout tip"><span class="lbl">✅ Pro tip</span>Paste your <b>CREATE TABLE</b> statements into the prompt. With the real schema, AI stops guessing column names.</div>
+    </div>
+    <div>
+      <p class="rowlbl">Mistakes AI makes that <b>you</b> must catch</p>
+      <div class="dlist">
+        <div class="icard"><span class="ic">👻</span><h4>Invented columns</h4><p><code>wallet.name</code> doesn't exist; it's <code>owner</code>.</p></div>
+        <div class="icard"><span class="ic">✖️</span><h4>Wrong JOIN</h4><p>Rows silently multiply; totals come out 3× too big.</p></div>
+        <div class="icard"><span class="ic">💀</span><h4>UPDATE / DELETE without WHERE</h4><p>Remember the most expensive line in SQL?</p></div>
+        <div class="icard"><span class="ic">🔀</span><h4>Wrong dialect</h4><p><code>TOP 3</code> (SQL Server) instead of <code>LIMIT 3</code> (MySQL).</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><b>1.5 min.</b> Be honest: they will use ChatGPT/Claude for SQL. That's fine. But they're the reviewer who signs off, and reviewing SQL requires knowing SQL. That's the whole point of this module.</aside>
+</section>
+
+<!-- 43 · EMBEDDINGS (VECTOR MAP) -->
+<section data-part="5">
+  <div class="toprow"><span class="kicker">Embeddings · interactive</span><span class="tag demo">▶ click a question</span></div>
+  <h2>🧭 Embeddings: turning meaning into numbers</h2>
+  <div class="split r">
+    <div class="dlist">
+      <div class="icard pc"><span class="ic">🔢</span><h4>What is an embedding?</h4><p>An AI model turns text (or an image) into a <b>vector</b>: a list of numbers. <span class="mono">"momo" → [0.90, 0.10, 0.15, 0.05, …]</span></p></div>
+      <div class="icard pc"><span class="ic">📍</span><h4>Similar meaning = nearby</h4><p>Words with similar meaning get similar numbers, so they land close together, even if they share no letters.</p></div>
+      <div class="icard pc"><span class="ic">📐</span><h4>Cosine similarity</h4><p>Compares the direction of two vectors: <b>1.00</b> = same meaning, <b>0</b> = unrelated.</p></div>
+      <p class="src">Real models use 384–3,072 numbers per item. This map is a toy with 4 dimensions (food, ride, money, study), flattened to 2-D.</p>
+    </div>
+    <div class="vmap" data-widget="vmap">
+      <div class="qchips"></div>
+      <svg viewBox="0 0 560 360" role="img" aria-label="Map of 16 words in four clusters: food, rides, money and study"></svg>
+      <div class="vout">Click a question above: watch keyword search fail and vector search find the meaning.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>2.5 min.</b> Click "I'm hungry": keyword search finds 0 rows, vector search finds momo, dal bhat and chowmein. Then "Send money to mom": keyword search finds… "momo" (because "mom" is inside "momo") 😂, while vector search finds eSewa, Khalti, salary. Finish with "Pay for my bike ride": blended meaning pulls Pathao bike AND Khalti.</aside>
+</section>
+
+<!-- 44 · VECTOR DATABASES -->
+<section data-part="5">
+  <div class="toprow"><span class="kicker">Vector databases</span></div>
+  <h2>🗂️ Vector databases: search by meaning, at scale</h2>
+  <div class="split">
+    <div>
+      <table class="cmp">
+        <tr><th>Search for</th><th>"cheap ride to the airport"</th></tr>
+        <tr><td>Keyword (SQL LIKE)</td><td>❌ misses <i>"Budget taxi to TIA"</i>: no shared words</td></tr>
+        <tr><td>Vector (semantic)</td><td>✅ finds it: same meaning, different words</td></tr>
+      </table>
+      <p class="rowlbl mt2">How it works</p>
+      <ol class="flow">
+        <li><b>Embed</b> each document, product or image with an AI model.</li>
+        <li><b>Store</b> the vector + metadata (id, title, price…).</li>
+        <li><b>Index</b> with ANN (approximate nearest neighbour), e.g. an <b>HNSW</b> graph, so you don't compare against every row.</li>
+        <li><b>Query</b>: embed the question → return the top-k nearest by cosine, Euclidean or dot product.</li>
+      </ol>
+    </div>
+    <div class="dlist">
+      <div class="icard pc"><span class="ic">🏗️</span><h4>Dedicated vector DBs</h4><p>Pinecone · Milvus · Qdrant · Weaviate · Chroma</p></div>
+      <div class="icard pc"><span class="ic">🧩</span><h4>Vector search inside DBs you know</h4><p>PostgreSQL + <b>pgvector</b> · MariaDB 11.7+ · Oracle 23ai · MongoDB Atlas · Redis · Elasticsearch · MySQL HeatWave. (MySQL Community 9.x stores a <span class="mono">VECTOR</span> type but has no distance search.)</p></div>
+      <div class="sqlwin">
+        <div class="bar"><i></i><i></i><i></i><span>PostgreSQL + pgvector</span></div>
+<pre><code class="language-sql">CREATE TABLE doc (id serial PRIMARY KEY,
+                  body text, embedding vector(384));
+
+SELECT body FROM doc
+ORDER BY embedding &lt;=&gt; :question_vector   -- cosine distance
+LIMIT 5;</code></pre>
+      </div>
+      <div class="callout tip mt0" style="font-size:15px"><span class="lbl">🎯 Used for</span>semantic search · chatbots (RAG) · recommendations · image and face search · duplicate detection</div>
+    </div>
+  </div>
+  <aside class="notes"><b>2 min.</b> Exact nearest-neighbour search over 100 million vectors is too slow; ANN indexes like HNSW trade a tiny bit of accuracy for huge speed (same idea as the B+tree: don't look at everything). The pgvector operators: &lt;-&gt; Euclidean, &lt;#&gt; negative inner product, &lt;=&gt; cosine distance.</aside>
+</section>
+
+<!-- 45 · RAG -->
+<section data-part="5">
+  <div class="toprow"><span class="kicker">RAG · retrieval-augmented generation</span></div>
+  <h2>📚 How a chatbot answers from <i>your</i> documents</h2>
+  <p class="rowlbl">Once, ahead of time · indexing</p>
+  <div class="pipe">
+    <div class="pn"><div class="ic">📄</div><b>Student handbook</b><span>PDFs, notices, FAQs</span></div><div class="ar">→</div>
+    <div class="pn"><div class="ic">✂️</div><b>Chunk</b><span>split into paragraphs</span></div><div class="ar">→</div>
+    <div class="pn"><div class="ic">🔢</div><b>Embed</b><span>each chunk → vector</span></div><div class="ar">→</div>
+    <div class="pn hl"><div class="ic">🗂️</div><b>Vector DB</b><span>vectors + text + page no.</span></div>
+  </div>
+  <p class="rowlbl mt2">Every question · answering</p>
+  <div class="pipe">
+    <div class="pn"><div class="ic">❓</div><b>"What's the attendance rule for exams?"</b><span>a student asks</span></div><div class="ar">→</div>
+    <div class="pn"><div class="ic">🔢</div><b>Embed the question</b><span>same model as above</span></div><div class="ar">→</div>
+    <div class="pn hl"><div class="ic">🧭</div><b>Top-3 nearest chunks</b><span>from the vector DB</span></div><div class="ar">→</div>
+    <div class="pn"><div class="ic">🤖</div><b>LLM writes the answer</b><span>using those chunks + cites the page</span></div>
+  </div>
+  <div class="g2 mt2">
+    <div class="callout tip mt0"><span class="lbl">💡 Why RAG?</span>An LLM doesn't know your college's private or latest rules. RAG lets it <b>look them up</b> instead of guessing, so it hallucinates less and can cite sources.</div>
+    <div class="callout discuss mt0"><span class="lbl">🏦 Where you'll see it</span>bank and telecom help-bots · legal and policy search · code assistants · "chat with your PDF" apps · your final-year project?</div>
+  </div>
+  <aside class="notes"><b>2 min.</b> Great final-year project idea: a RAG chatbot over the TBC handbook using PostgreSQL + pgvector. It combines everything from today: a relational DB, embeddings, vector search and an app tier.</aside>
+</section>
+
+<!-- 46 · LAB D VECTOR -->
+<section data-part="lab">
+  <div class="toprow"><span class="kicker">Lab D · stretch / homework</span><span class="tag try">🛠 Try it</span><span class="tag min">2 min demo</span></div>
+  <h2>🎬 Build a mini "vector search" in plain MySQL</h2>
+  <div class="split">
+    <div class="sqlwin xs">
+      <div class="bar"><i></i><i></i><i></i><span>khalti_lite · lab D</span></div>
+<pre><code class="language-sql">CREATE TABLE movie (
+  title  VARCHAR(60) PRIMARY KEY,
+  action DECIMAL(3,2), comedy DECIMAL(3,2),
+  romance DECIMAL(3,2), horror DECIMAL(3,2)
+);
+INSERT INTO movie VALUES
+ ('Kabaddi Kabaddi',   0.10, 0.85, 0.50, 0.00),
+ ('Chhakka Panja',     0.10, 0.95, 0.30, 0.00),
+ ('3 Idiots',          0.05, 0.85, 0.40, 0.00),
+ ('Loot',              0.75, 0.35, 0.10, 0.05),
+ ('Avengers: Endgame', 0.95, 0.40, 0.10, 0.05),
+ ('RRR',               0.95, 0.20, 0.25, 0.00),
+ ('Titanic',           0.20, 0.05, 0.95, 0.00),
+ ('The Conjuring',     0.15, 0.00, 0.05, 0.95);
+
+SET @a = 0.9, @c = 0.8, @r = 0.1, @h = 0.0;  -- my taste
+
+SELECT title, ROUND(
+  (action*@a + comedy*@c + romance*@r + horror*@h) /
+  ( SQRT(action*action + comedy*comedy + romance*romance + horror*horror)
+  * SQRT(@a*@a + @c*@c + @r*@r + @h*@h) ), 3) AS similarity
+FROM movie ORDER BY similarity DESC LIMIT 3;</code></pre>
+    </div>
+    <div class="dlist">
+      <div class="sqlwin">
+        <div class="rtab"><b>Action + comedy</b><span>@a=0.9 @c=0.8</span></div>
+        <table class="grid"><tr><th>title</th><th class="n">similarity</th></tr>
+          <tr class="hit"><td>Loot</td><td class="n">0.956</td></tr><tr><td>Avengers: Endgame</td><td class="n">0.946</td></tr><tr><td>RRR</td><td class="n">0.859</td></tr></table>
+      </div>
+      <div class="g2">
+        <div class="sqlwin">
+          <div class="rtab"><b>Date night</b><span>@c=0.6 @r=0.9</span></div>
+          <table class="grid"><tr><th>title</th><th class="n">sim</th></tr>
+            <tr><td>Kabaddi Kabaddi</td><td class="n">0.895</td></tr><tr><td>3 Idiots</td><td class="n">0.855</td></tr><tr><td>Titanic</td><td class="n">0.842</td></tr></table>
+        </div>
+        <div class="sqlwin">
+          <div class="rtab"><b>Scare me</b><span>@a=0.2 @h=0.9</span></div>
+          <table class="grid"><tr><th>title</th><th class="n">sim</th></tr>
+            <tr><td>The Conjuring</td><td class="n">0.997</td></tr><tr><td>Loot</td><td class="n">0.253</td></tr><tr><td>Avengers</td><td class="n">0.246</td></tr></table>
+        </div>
+      </div>
+      <div class="callout tip mt0"><span class="lbl">💡 That's the whole idea</span>A vector DB does exactly this, over millions of 1,536-number vectors, with an ANN index so it never computes every row.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>2 min demo, rest is homework.</b> The 4 numbers per movie are a hand-made "embedding". Ask: "What would you change to get Chhakka Panja on top?" (raise @c, lower @a). Results above are real output from MySQL 9.6.</aside>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     WRAP-UP · 01:25–01:30
+     ═══════════════════════════════════════════════════════════ -->
+
+<!-- 47 · RECAP -->
+<section data-part="lab" data-label="Wrap-up" data-t="01:25">
+  <div class="toprow"><span class="kicker">Recap · your 12 answers</span></div>
+  <h2>If someone asks you tomorrow… 🧠</h2>
+  <div class="recap">
+    <div data-n="1"><b>What is a database?</b> Organised, related data. The <b>DBMS</b> is the software that stores, protects and queries it.</div>
+    <div data-n="2"><b>Which DBMSs?</b> Oracle, MySQL, SQL Server, PostgreSQL (SQL) · MongoDB, Redis, Cassandra, Neo4j (NoSQL) · Snowflake (analytics) · pgvector, Pinecone (vector).</div>
+    <div data-n="3"><b>Role in apps?</b> App = UI + logic + <b>data</b>. Lose the data and the business is gone.</div>
+    <div data-n="4"><b>How do apps talk to it?</b> App → HTTPS/JSON → <b>API server</b> → SQL → DBMS. Never phone → DB directly.</div>
+    <div data-n="5"><b>Stored &amp; retrieved how?</b> 16 KB pages in files on disk, cached in RAM; the optimiser picks a <b>scan</b> or an <b>index</b>.</div>
+    <div data-n="6"><b>Benefits?</b> Less redundancy, integrity, concurrency, security, backup &amp; recovery, fast queries.</div>
+    <div data-n="7"><b>Big data?</b> Volume · Velocity · Variety · Veracity · Value. Needs Kafka, lakes, Spark, warehouses.</div>
+    <div data-n="8"><b>Social giants?</b> Many DBs each: MySQL + TAO, PostgreSQL + Cassandra, ScyllaDB, Vitess, ByteGraph.</div>
+    <div data-n="9"><b>DB in AI?</b> Collects, stores and serves the data AI learns from. ChatGPT runs on PostgreSQL.</div>
+    <div data-n="10"><b>Vector DB?</b> Stores embeddings and finds the <b>nearest meaning</b> (cosine): semantic search and RAG.</div>
+    <div data-n="11"><b>Install?</b> MySQL 9.7 LTS + SQLyog (Windows) or Workbench / Sequel Ace / DBeaver (Mac). Online fallback exists.</div>
+    <div data-n="12"><b>SQL basics?</b> CREATE · INSERT · SELECT · UPDATE · DELETE, and START TRANSACTION … COMMIT / ROLLBACK.</div>
+  </div>
+  <aside class="notes"><b>1 min.</b> Don't read it: give them 40 seconds to photograph it. This slide maps 1:1 onto the twelve goals from the mission board.</aside>
+</section>
+
+<!-- 48 · QUIZ -->
+<section data-part="lab">
+  <div class="toprow"><span class="kicker">Quick quiz · 6 questions</span><span class="tag demo">▶ click an answer</span><span class="tag min">score <b data-score style="margin-left:4px">0 / 6</b></span></div>
+  <div class="quiz" data-widget="quiz">
+    <div class="qcard" data-answer="1"><p class="qn">Question 1 of 6</p><p class="qt">Khalti shows your balance. Who actually sends the SQL query to the database?</p>
+      <div class="opts"><button><i>A</i>The app on your phone</button><button><i>B</i>The API server</button><button><i>C</i>The database itself</button><button><i>D</i>Your mobile network</button></div>
+      <p class="why"><b>B.</b> The phone talks HTTPS/JSON to the API; only the API server holds DB credentials and sends SQL.</p></div>
+    <div class="qcard" data-answer="2"><p class="qn">Question 2 of 6</p><p class="qt">Which makes "pay Rs 500" all-or-nothing?</p>
+      <div class="opts"><button><i>A</i>SELECT … FOR FUN</button><button><i>B</i>CREATE INDEX</button><button><i>C</i>START TRANSACTION … COMMIT</button><button><i>D</i>DELETE FROM wallet</button></div>
+      <p class="why"><b>C.</b> Both UPDATEs and the INSERT commit together, or ROLLBACK undoes them all.</p></div>
+    <div class="qcard" data-answer="1"><p class="qn">Question 3 of 6</p><p class="qt">EXPLAIN says "Table scan on wallet (rows=100005)". The usual fix for a slow lookup by owner?</p>
+      <div class="opts"><button><i>A</i>Buy more RAM</button><button><i>B</i>CREATE INDEX on owner</button><button><i>C</i>Restart MySQL</button><button><i>D</i>Use FLOAT instead</button></div>
+      <p class="why"><b>B.</b> An index turns a full scan into a 3–4 page B+tree lookup. You measured it in Lab C.</p></div>
+    <div class="qcard" data-answer="1"><p class="qn">Question 4 of 6</p><p class="qt">Where does Discord keep its trillions of messages today?</p>
+      <div class="opts"><button><i>A</i>Excel on a big server</button><button><i>B</i>ScyllaDB (wide-column)</button><button><i>C</i>SQLite</button><button><i>D</i>Neo4j</button></div>
+      <p class="why"><b>B.</b> MongoDB → Cassandra → ScyllaDB: 177 nodes became 72, with much steadier latency.</p></div>
+    <div class="qcard" data-answer="1"><p class="qn">Question 5 of 6</p><p class="qt">A vector database returns results ranked by…</p>
+      <div class="opts"><button><i>A</i>Exact keyword match</button><button><i>B</i>Nearest meaning (similar embeddings)</button><button><i>C</i>Alphabetical order</button><button><i>D</i>Newest first</button></div>
+      <p class="why"><b>B.</b> Text becomes vectors; cosine similarity finds the closest meaning. Remember "send money to mom" ≠ "momo".</p></div>
+    <div class="qcard" data-answer="3"><p class="qn">Question 6 of 6</p><p class="qt">Which one is <u>not</u> one of the V's of big data?</p>
+      <div class="opts"><button><i>A</i>Volume</button><button><i>B</i>Velocity</button><button><i>C</i>Variety</button><button><i>D</i>Visibility</button></div>
+      <p class="why"><b>D.</b> Volume, Velocity, Variety, Veracity, Value.</p></div>
+    <div class="qnav"><button class="btn" data-q="prev">← Back</button><div class="qdots"></div><button class="btn ok" data-q="next">Next →</button></div>
+  </div>
+  <aside class="notes"><b>3 min.</b> Read the question, count to five, let the room shout A/B/C/D, then click. Use the ← → buttons on the slide (the keyboard arrows still move between slides).</aside>
+</section>
+
+<!-- 49 · EXIT & HOMEWORK -->
+<section data-part="lab">
+  <div class="toprow"><span class="kicker">Before you leave</span></div>
+  <h2>Exit ticket, homework and what's next 🚀</h2>
+  <div class="g3">
+    <div class="icard pc"><span class="ic">🎟️</span><h4>Exit ticket (1 min)</h4><p>① My biggest "aha" today…<br>② Still fuzzy for me…<br>③ One app I use, and the database types I think it runs on.</p><span class="meta">Sticky note or class forum. Anonymous is fine.</span></div>
+    <div class="icard pc"><span class="ic">📋</span><h4>Homework</h4><p>① Finish Labs B–D. Screenshot <span class="mono">SELECT * FROM txn;</span><br>② Write 3 queries of your own on <span class="mono">khalti_lite</span> (e.g. all wallets in Pokhara with more than Rs 1,000).<br>③ Install not working? Fix it before Day 2.</p></div>
+    <div class="icard pc"><span class="ic">🔮</span><h4>Next class · Day 2</h4><p>Designing databases properly: <b>ER diagrams → tables</b>, data types, and constraints that reject bad data, like <span class="mono">CHECK (balance &gt;= 0)</span>.</p><span class="meta">Bring your laptop with MySQL working.</span></div>
+  </div>
+  <div class="callout tip mt2"><span class="lbl">📚 Free practice (optional)</span><b>Harvard CS50 SQL</b>, lecture 0 "Querying" (cs50.harvard.edu/sql) · <b>CMU 15-445</b> intro lectures (YouTube) for storage and indexes · Silberschatz <i>Database System Concepts</i>, chapter 1.</div>
+  <aside class="notes"><b>1 min.</b> Collect exit tickets at the door. Read them before Day 2: the "still fuzzy" answers decide Day 2's opening recap.</aside>
+</section>
+
+<!-- 50 · REFERENCES -->
+<section data-part="lab">
+  <div class="toprow"><span class="kicker">References &amp; further learning</span></div>
+  <h2>Where today's material comes from 📖</h2>
+  <div class="g3">
+    <div class="icard"><span class="ic">📘</span><h4>Textbooks</h4><p>Silberschatz, Korth &amp; Sudarshan, <i>Database System Concepts</i> (7th ed.)<br>Elmasri &amp; Navathe, <i>Fundamentals of Database Systems</i> (7th ed.)<br>Connolly &amp; Begg, <i>Database Systems</i> (6th ed.)</p></div>
+    <div class="icard"><span class="ic">🎓</span><h4>University courses (free online)</h4><p>CMU 15-445/645 <i>Intro to Database Systems</i> (Andy Pavlo)<br>Harvard <i>CS50's Introduction to Databases with SQL</i><br>Stanford <i>Databases</i> (Jennifer Widom)<br>UC Berkeley CS186</p></div>
+    <div class="icard"><span class="ic">🏭</span><h4>Industry &amp; data</h4><p>OpenAI: Scaling PostgreSQL (2026) · Discord: Trillions of Messages (2023) · Meta: TAO (USENIX ATC '13) · Instagram: Sharding &amp; IDs · vitess.io · ByteGraph (VLDB '22) · Stack Overflow Survey 2025 · DB-Engines (Jul 2026) · Domo Data Never Sleeps 12.0 · MySQL 9.7 Reference Manual</p></div>
+  </div>
+  <p class="src">Khalti, Pathao and mobile-banking flows are simplified teaching models built from standard industry patterns. They are not those companies' internal designs.</p>
+  <aside class="notes">Reference slide; no need to present it. Leave it up while students fill in exit tickets.</aside>
+</section>
+
+<!-- 51 · THANK YOU -->
+<section class="pdiv" data-part="1" data-background-gradient="radial-gradient(800px 560px at 50% 45%, rgba(34,211,238,.14), transparent 70%)">
+  <div style="text-align:center">
+    <p class="big" style="font-size:64px">That's a wrap: <span class="grad">Day 1</span> ✅</p>
+    <p class="dsub">You now know where every app keeps its memory, and you've built one yourself.</p>
+    <p class="dsub">Questions? Find me after class, or <em>gautamrabinraj@gmail.com</em></p>
+    <p class="dsub mt2"><kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>Esc</kbd> overview · <kbd>F</kbd> fullscreen · <kbd>S</kbd> speaker view</p>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <span><span class="f-name">Er. Rabin Raj Gautam</span> · <span class="f-mail">gautamrabinraj@gmail.com</span></span>
+  <span class="f-day">Advanced Databases · Day 1 · <span class="f-part">Welcome</span></span>
+</footer>
+</div>
+
+<script src="lib/reveal/reveal.js"></script>
+<script src="lib/hljs/highlight.min.js"></script>
+<script src="lib/hljs/sql.min.js"></script>
+<script src="assets/deck.js"></script>
+<script src="assets/day1.js"></script>
+</body>
+</html>

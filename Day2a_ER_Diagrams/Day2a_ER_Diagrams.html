@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advanced Databases — Day 2a · ER Diagrams: Draw the Database Before You Build It</title>
+<link rel="stylesheet" href="lib/reveal/reveal.css">
+<link rel="stylesheet" href="assets/theme.css">
+<link rel="stylesheet" href="assets/day1.css">
+<link rel="stylesheet" href="assets/er.css">
+</head>
+<body>
+<div class="reveal">
+<div class="slides">
+
+<section data-part="1" data-label="Welcome" data-t="00:00" data-background-gradient="radial-gradient(900px 640px at 78% 45%, rgba(34,211,238,.13), transparent 70%)">
+  <div class="hero">
+    <div>
+      <p class="brand">UFCFU3-15-3 · Level 6 · Advanced Databases</p>
+      <h1><span class="grad">ER Diagrams</span><br>Draw the database before you build it</h1>
+      <p class="sub">What an entity-relationship diagram is, who invented it, every symbol you need (boxes, ellipses, diamonds and arrows), how to draw one in draw.io, and a real design problem: Nepal's electronic election.</p>
+      <div class="who-row"><span class="avatar">RG</span><p class="who"><strong>Er. Rabin Raj Gautam</strong><br>gautamrabinraj@gmail.com</p></div>
+      <div class="meta"><span>⏱ 1.5 hours</span><span>✏️ <b>draw as we go</b></span><span>💻 draw.io open</span></div>
+    </div>
+    <div class="hero-art"><svg class="ersvg hero" viewBox="0 0 520 500" role="img" aria-label="ER diagram: STUDENT enrolls in COURSE with attributes"><path class="l flow-dash" d="M60.0,215.0 L110.0,298.0"/><path class="l flow-dash" d="M165.0,165.0 L110.0,298.0"/><path class="l flow-dash" d="M355.0,190.0 L410.0,298.0"/><path class="l flow-dash" d="M470.0,150.0 L410.0,298.0"/><path class="l flow-dash" d="M260.0,440.0 L260.0,354.0"/><path class="l flow-dash" d="M110.0,450.0 L110.0,342.0"/><path class="l flow-dash" d="M180.0,320.0 L260.0,320.0"/><path class="l flow-dash" d="M260.0,320.0 L340.0,320.0"/><rect class="e " x="40.0" y="298.0" width="140" height="44" rx="5"/><text class="te" x="110.0" y="320.0" text-anchor="middle" dominant-baseline="central" >STUDENT</text><rect class="e " x="340.0" y="298.0" width="140" height="44" rx="5"/><text class="te" x="410.0" y="320.0" text-anchor="middle" dominant-baseline="central" >COURSE</text><polygon class="r" points="260,287.0 322.0,320 260,353.0 198.0,320"/><text class="tr" x="260.0" y="313.0" text-anchor="middle" dominant-baseline="central" >enrolls</text><text class="tr" x="260.0" y="327.0" text-anchor="middle" dominant-baseline="central" >in</text><ellipse class="a" cx="60.0" cy="215.0" rx="50.8" ry="16.0"/><text class="ta" x="60.0" y="215.0" text-anchor="middle" dominant-baseline="central" >student_id</text><line class="ul" x1="25.0" x2="95.0" y1="223.0" y2="223.0"/><ellipse class="a" cx="165.0" cy="165.0" rx="32.0" ry="16.0"/><text class="ta" x="165.0" y="165.0" text-anchor="middle" dominant-baseline="central" >name</text><ellipse class="a" cx="355.0" cy="190.0" rx="39.0" ry="16.0"/><text class="ta" x="355.0" y="190.0" text-anchor="middle" dominant-baseline="central" >code</text><line class="ul" x1="341.0" x2="369.0" y1="198.0" y2="198.0"/><ellipse class="a" cx="470.0" cy="150.0" rx="32.9" ry="16.0"/><text class="ta" x="470.0" y="150.0" text-anchor="middle" dominant-baseline="central" >title</text><ellipse class="a" cx="260.0" cy="440.0" rx="42.0" ry="16.0"/><text class="ta" x="260.0" y="440.0" text-anchor="middle" dominant-baseline="central" >grade</text><ellipse class="a" cx="110.0" cy="450.0" rx="52.0" ry="16.0"/><ellipse class="a2" cx="110.0" cy="450.0" rx="47.0" ry="11.0"/><text class="ta" x="110.0" y="450.0" text-anchor="middle" dominant-baseline="central" >phone_no</text><text class="tc" x="189.0" y="298.0" text-anchor="middle" dominant-baseline="central" >M</text><text class="tc" x="331.0" y="298.0" text-anchor="middle" dominant-baseline="central" >N</text></svg></div>
+  </div>
+  <aside class="notes"><b>1 min.</b> Day 2 prequel. Day 1 ended with "designing databases properly". Today is the drawing half; the SQL half (ER → tables) is the main Day 2 deck. Tell students to open <b>app.diagrams.net</b> in a tab now; they will need it from slide 27.</aside>
+</section>
+<section data-part="1" data-label="Roadmap" data-t="00:01">
+<div class="toprow"><span class="kicker">Roadmap</span><span class="tag min">90 min</span></div>
+  <h2>Today's six stops</h2>
+  <div class="g3">
+<div class="icard pc"><span class="ic">🧭</span><h4>1 · What, who, why</h4><p>Definition, Peter Chen (1976), where ER fits in database design.</p><span class="meta">10 min</span></div><div class="icard pc"><span class="ic">🔷</span><h4>2 · Chen building blocks</h4><p>Entity, attribute (5 kinds), keys, relationship, degree.</p><span class="meta">20 min</span></div><div class="icard pc"><span class="ic">➡️</span><h4>3 · Cardinality &amp; arrows</h4><p>1:1 · 1:N · M:N, total vs partial, weak entities, arrow notation.</p><span class="meta">20 min</span></div><div class="icard pc"><span class="ic">🔀</span><h4>4 · Other notations</h4><p>Crow's foot, UML, Mermaid / DBML, and which one to pick.</p><span class="meta">10 min</span></div><div class="icard pc"><span class="ic">🛠️</span><h4>5 · Hands-on: draw.io</h4><p>Build your first ER diagram, step by step, in the free browser tool.</p><span class="meta">20 min · laptops</span></div><div class="icard pc"><span class="ic">🗳️</span><h4>6 · Case: Nepal e-Election</h4><p>Requirements → entities → relationships → full diagram → tables.</p><span class="meta">10 min</span></div>
+  </div>
+  <div class="callout tip mt2"><span class="lbl">🎯 By the end you can</span>read any ER diagram aloud as plain sentences, draw one from a written requirement, convert it to tables, and say <em>why</em> every shape is there.<br><span style="font-size:15px;color:var(--ink-dim)">★ slides come from the Chapter 2 course notes (data models, EER, record-based models, exam questions). Teach them if time allows; otherwise they are reading.</span></div>
+  <aside class="notes"><b>1 min.</b> Timings add to 90. If you run long, compress stop 4 (it is reference material) and keep draw.io + the case study.</aside>
+</section>
+<section class="pdiv" data-part="1" data-label="Part 1 · What & why" data-t="00:03" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(34,211,238,.17), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">01</div>
+    <div>
+      <p class="kicker">Part 1 · 10 min</p>
+      <p class="big">What is an <span class="pg">ER diagram</span>?</p>
+      <p class="dsub">Definition, inventor, uses, and where it sits in database design</p>
+      <div class="pchips"><span>🧭 Definition</span><span>👤 Peter Chen, 1976</span><span>✅ Why it matters</span><span>🏗️ Design pipeline</span></div>
+    </div>
+  </div>
+  <aside class="notes">Part 1 runs 00:03–00:13.</aside>
+</section>
+<section data-part="1">
+<div class="toprow"><span class="kicker">Definition</span></div>
+  <h2>An ER diagram is a blueprint for your data</h2>
+  <div class="split">
+    <div class="dlist">
+      <div class="icard pc"><span class="ic">📐</span><h4>ER model</h4><p>A <b>high-level, conceptual data model</b>: describe the world as <span class="nt">entities</span> (things), <span class="at">attributes</span> (facts about them) and <span class="vb">relationships</span> (how they connect).</p></div>
+      <div class="icard pc"><span class="ic">🖼️</span><h4>ER diagram (ERD)</h4><p>The <b>picture</b> of that model: boxes, ellipses, diamonds and lines that anyone, technical or not, can read.</p></div>
+      <div class="icard pc"><span class="ic">🧱</span><h4>Independent of any DBMS</h4><p>It says <i>what</i> data exists, not <i>how</i> MySQL stores it. The same ERD works for MySQL, PostgreSQL or Oracle.</p></div>
+      <div class="callout tip mt0" style="font-size:15px"><span class="lbl">🏠 Analogy</span>Nobody builds a house without a floor plan. An ER diagram is the floor plan; the tables you create later are the bricks.</div>
+    </div>
+    <div>
+      <div class="diag "><svg class="ersvg " viewBox="0 0 560 100" role="img" aria-label="VOTER registered at POLLING STATION" style="max-width:560px"><path class="l" d="M77.0,50.0 L265.0,50.0"/><path class="l" d="M265.0,50.0 L453.0,50.0"/><rect class="e " x="12.0" y="28.0" width="130" height="44" rx="5"/><text class="te" x="77.0" y="50.0" text-anchor="middle" dominant-baseline="central" >VOTER</text><rect class="e " x="358.0" y="28.0" width="190" height="44" rx="5"/><text class="te" x="453.0" y="50.0" text-anchor="middle" dominant-baseline="central" >POLLING STATION</text><polygon class="r" points="265.0,17.0 333.0,50.0 265.0,83.0 197.0,50.0"/><text class="tr" x="265.0" y="43.0" text-anchor="middle" dominant-baseline="central" >registered</text><text class="tr" x="265.0" y="57.0" text-anchor="middle" dominant-baseline="central" >at</text><text class="tc" x="158.0" y="35.0" text-anchor="middle" dominant-baseline="central" >N</text><text class="tc" x="342.0" y="35.0" text-anchor="middle" dominant-baseline="central" >1</text></svg><p class="cap">One sentence becomes one picture.</p></div>
+      <div class="g3 mt2" style="gap:8px">
+        <div class="icard" style="border-color:rgba(34,211,238,.45)"><h4 class="nt">Noun → box</h4><p>"A <b>voter</b>…" is an <span class="nt">entity</span>.</p></div>
+        <div class="icard" style="border-color:rgba(244,114,182,.45)"><h4 class="vb">Verb → diamond</h4><p>"…is <b>registered at</b>…" is a <span class="vb">relationship</span>.</p></div>
+        <div class="icard" style="border-color:rgba(52,211,153,.45)"><h4 class="at">Detail → ellipse</h4><p>"…has a <b>name</b>" is an <span class="at">attribute</span>.</p></div>
+      </div>
+      <p class="lead mt2" style="font-size:18px"><strong>"A voter is registered at exactly one polling station, and a station registers many voters."</strong> That sentence <em>is</em> the diagram.</p>
+    </div>
+  </div>
+  <aside class="notes"><b>2.5 min.</b> Stress: ER is <b>conceptual</b>. Students confuse it with a table diagram. Do the noun/verb trick live: read the sentence aloud and point at each shape. Textbook definitions: Elmasri &amp; Navathe ch. 3; Silberschatz ch. 6/7.</aside>
+</section>
+<section data-part="1">
+<div class="toprow"><span class="kicker">The inventor</span></div>
+  <h2>Who created it? Peter Chen, 1976</h2>
+  <div class="split l">
+    <div>
+      <div class="icard pc" style="padding:18px 20px">
+        <span class="ic">👨‍🏫</span><h4 style="font-size:23px">Dr. Peter Pin-Shan Chen</h4>
+        <p style="font-size:16.5px;line-height:1.55">Taiwanese-American computer scientist. While at the <b>MIT Sloan School of Management</b> he published <i>"The Entity-Relationship Model: Toward a Unified View of Data"</i> in <b>ACM Transactions on Database Systems, vol. 1 no. 1, March 1976</b>, one of the most-cited papers in computer science.</p>
+        <p style="font-size:16.5px;line-height:1.55;margin-top:8px">His idea: people and systems already think in <span class="nt">things</span> and <span class="vb">connections</span>. Draw those first; pick the DBMS later. The paper unified the competing network, relational and entity-set views of data.</p>
+      </div>
+      <div class="callout  mt0" style="font-size:14px;margin-top:10px"><span class="lbl">📖 Citation</span>Chen, P. P.-S. (1976). The Entity-Relationship Model: Toward a Unified View of Data. <i>ACM TODS</i> 1(1), 9–36.</div>
+    </div>
+    <div>
+      <div class="tl" style="grid-template-columns:1fr;gap:6px">
+        <div class="tn" style="padding:0 0 10px 34px"><b style="font-size:17px">1970 · Codd</b><span>Relational model: data lives in tables.</span></div>
+        <div class="tn me" style="padding:0 0 10px 34px"><b style="font-size:17px">1976 · Chen</b><span>ER model + the box / diamond / ellipse diagram.</span></div>
+        <div class="tn" style="padding:0 0 10px 34px"><b style="font-size:17px">1980s · Crow's foot</b><span>Information Engineering style (Finkelstein, Martin): tool-friendly lines.</span></div>
+        <div class="tn" style="padding:0 0 10px 34px"><b style="font-size:17px">1990s · UML</b><span>Class diagrams reused for data modelling.</span></div>
+        <div class="tn" style="padding:0 0 4px 34px"><b style="font-size:17px">Today</b><span>draw.io, MySQL Workbench, Mermaid, dbdiagram.io.</span></div>
+      </div>
+    </div>
+  </div>
+  <style>.reveal .tl .tn::before{left:0} .reveal .tl::before{display:none}</style>
+  <aside class="notes"><b>2 min.</b> Facts to be confident about: published 1976 in ACM TODS vol. 1 issue 1; Chen was at MIT Sloan then (later LSU and Carnegie Mellon). Crow's foot is attributed to the Information Engineering school of the 1980s; do not attribute it to Chen. Ask: "Why does a 1976 diagram still survive?" Because it models <i>meaning</i>, which does not go out of date.</aside>
+</section>
+<section data-part="1">
+<div class="toprow"><span class="kicker">Why bother?</span></div>
+  <h2>Why ER diagrams matter: fix it on paper</h2>
+  <div class="split">
+    <div class="g2" style="gap:10px">
+      <div class="icard pc"><span class="ic">💬</span><h4>Communicate</h4><p>Client, analyst, developer and DBA read the same picture.</p></div>
+      <div class="icard pc"><span class="ic">🔍</span><h4>Catch mistakes early</h4><p>A missing relationship is one eraser stroke now, a schema migration later.</p></div>
+      <div class="icard pc"><span class="ic">🧱</span><h4>Blueprint for tables</h4><p>Entities → tables, attributes → columns, relationships → foreign keys.</p></div>
+      <div class="icard pc"><span class="ic">📚</span><h4>Documentation</h4><p>New team members understand the system in 10 minutes, not 10 days.</p></div>
+      <div class="icard pc"><span class="ic">✅</span><h4>Validate requirements</h4><p>Walk the client through it: "Can a voter have two stations?" Settle it before coding.</p></div>
+      <div class="icard pc"><span class="ic">🧭</span><h4>Impact analysis</h4><p>Before changing a table, see everything connected to it.</p></div>
+    </div>
+    <div>
+      <p class="rowlbl" style="font-family:var(--sans);font-size:12.5px;letter-spacing:.06em;color:var(--ink-faint);text-transform:uppercase;margin:0 0 10px">Relative cost of fixing a design mistake <span style="text-transform:none;letter-spacing:0">(illustrative)</span></p>
+      <div class="cbars">
+        <span class="nm">On the ER diagram</span><div class="tr"><div class="br" style="--v:5">1×</div></div>
+        <span class="nm">During table design</span><div class="tr"><div class="br" style="--v:14">~5×</div></div>
+        <span class="nm">While coding</span><div class="tr"><div class="br" style="--v:30">~10×</div></div>
+        <span class="nm">In testing</span><div class="tr"><div class="br" style="--v:56">~25×</div></div>
+        <span class="nm">After go-live</span><div class="tr"><div class="br hot" style="--v:100">~100×</div></div>
+      </div>
+      <p class="src">Shape of the classic software-engineering cost-of-change curve (Boehm). Ratios vary by project; the trend is the point.</p>
+      <div class="callout warn mt2" style="font-size:15.5px"><span class="lbl">🗳️ Nepal angle</span>An election database that must be reworked <b>after</b> millions of records exist is a national headache. One hour with an ER diagram avoids it.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>2 min.</b> The bars are illustrative: say so out loud. The Boehm curve is a widely cited trend, not a law. Ask the room for a time they changed something late (a form field, a payment rule) and what it cost.</aside>
+</section>
+<section data-part="1">
+<div class="toprow"><span class="kicker">Chapter 2 notes</span><span class="tag min">★ from the course notes</span></div>
+  <h2>Seven advantages of the E-R model</h2>
+  <div class="g4">
+    <div class="icard pc"><span class="ic">🧭</span><h4>1 · Straightforward</h4><p>Relations between things are easier to see in an ER diagram than in other models.</p></div>
+    <div class="icard pc"><span class="ic">🔁</span><h4>2 · Maps to relational</h4><p>Entities → tables, attributes → columns. The conversion is almost mechanical.</p></div>
+    <div class="icard pc"><span class="ic">💬</span><h4>3 · Communication tool</h4><p>Needs very little training; designers use it to confirm the design with end users.</p></div>
+    <div class="icard pc"><span class="ic">📐</span><h4>4 · Design tool</h4><p>A plan the developer follows when implementing in a specific DBMS.</p></div>
+    <div class="icard pc"><span class="ic">🔀</span><h4>5 · Converts to other models</h4><p>Can also be turned into a network or hierarchical model.</p></div>
+    <div class="icard pc"><span class="ic">🖼️</span><h4>6 · Graphical</h4><p>Entities, attributes and relationships are all visible on one page.</p></div>
+    <div class="icard pc"><span class="ic">✏️</span><h4>7 · Easy to modify</h4><p>Changing the diagram later is easier than changing most other models.</p></div>
+    <div class="callout warn mt0" style="font-size:14.5px;height:100%;margin:0"><span class="lbl">⚠️ Honest limits</span>ER shows <b>structure</b>, not behaviour or performance, and it gets crowded past ~15 entities: split into sub-diagrams.</div>
+  </div>
+  <aside class="notes"><b>1.5 min.</b> Straight from Chapter 2 §2.3.1.1. Ask students which two matter most for a project (usually 2 and 3). The last card is my addition: no model is perfect.</aside>
+</section>
+<section data-part="1">
+<div class="toprow"><span class="kicker">Chapter 2 notes</span><span class="tag min">★ from the course notes</span></div>
+  <h2>Where ER sits among data models and design levels</h2>
+  <div class="split">
+    <div>
+      <p class="rowlbl" style="font-family:var(--sans);font-size:12.5px;letter-spacing:.06em;color:var(--ink-faint);text-transform:uppercase;margin:0 0 8px">A data model = tools for describing data, relationships, meaning and constraints</p>
+      <div class="dlist">
+        <div class="icard pc"><span class="ic">🧩</span><h4>Object-based logical models</h4><p>Entities, attributes, relationships. <b>ER model</b> · functional · object-oriented · semantic.</p></div>
+        <div class="icard pc"><span class="ic">📋</span><h4>Record-based logical models</h4><p>Fixed-format records. <b>Relational</b> · hierarchical · network (compared in the appendix).</p></div>
+        <div class="icard pc"><span class="ic">💽</span><h4>Physical models</h4><p>How data sits on disk: record structure, ordering, access paths.</p></div>
+      </div>
+    </div>
+    <div>
+      <p class="rowlbl" style="font-family:var(--sans);font-size:12.5px;letter-spacing:.06em;color:var(--ink-faint);text-transform:uppercase;margin:0 0 8px">Three perspectives on one design</p>
+      <table class="tb sm">
+        <tr><th>Level</th><th>Shows</th><th>Audience</th></tr>
+        <tr class="hi"><td>Conceptual</td><td>Entities and relationships only. No attributes, no keys.</td><td>Business people</td></tr>
+        <tr><td>Logical</td><td>Adds attributes, keys, degree of relationships; tables and columns.</td><td>Analysts, designers</td></tr>
+        <tr><td>Physical</td><td>Table names, column types, constraints, PK/FK as the DBMS will build them.</td><td>DBAs, developers</td></tr>
+      </table>
+      <div class="callout tip mt2" style="font-size:14.5px"><span class="lbl">📌 A note on today's diagrams</span>The notes call the <i>conceptual</i> model attribute-free. In practice (and in Chen's paper) ER diagrams <b>do</b> show attributes, and we draw them. Treat "conceptual, with attributes" as the usual working style.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>2 min.</b> From Chapter 2 §2.1–2.2. The strict textbook line is: conceptual = entities + relationships, logical adds attributes and keys, physical = tables. Most real ER diagrams blend conceptual and logical, so say that clearly to avoid exam confusion: if the exam asks for the "conceptual model" give boxes and diamonds only.</aside>
+</section>
+<section data-part="1">
+<div class="toprow"><span class="kicker">Where it fits</span></div>
+  <h2>ER diagrams live in the middle of the design pipeline</h2>
+  <div class="prow">
+    <div class="pb"><p class="n">Step 1</p><h4>📝 Requirements</h4><p>Interviews, forms, rules in plain language.<br><i>"Every voter belongs to one station."</i></p><span class="tg">output: sentences</span></div>
+    <div class="pa">→</div>
+    <div class="pb me"><p class="n">Step 2 · today</p><h4>🔷 Conceptual: ER</h4><p>Entities, attributes, relationships, cardinality. No tables yet.</p><span class="tg">output: ER diagram</span></div>
+    <div class="pa">→</div>
+    <div class="pb"><p class="n">Step 3</p><h4>🗂️ Logical</h4><p>Map ER to tables, keys; normalise to remove redundancy.</p><span class="tg">Day 2 · Day 4</span></div>
+    <div class="pa">→</div>
+    <div class="pb"><p class="n">Step 4</p><h4>💾 Physical</h4><p>CREATE TABLE, data types, indexes, constraints in MySQL.</p><span class="tg">Day 2 · Day 5</span></div>
+  </div>
+  <div class="g3 mt2">
+    <div class="icard pc"><span class="ic">⬅️</span><h4>Left of ER: ask people</h4><p>Underline nouns and verbs in the requirement text. Nouns become entity candidates, verbs relationship candidates.</p></div><div class="icard pc"><span class="ic">🔷</span><h4>ER: decide the structure</h4><p>What exists? What identifies it? How many on each side? Which links are mandatory?</p></div><div class="icard pc"><span class="ic">➡️</span><h4>Right of ER: mechanical</h4><p>Mapping rules turn a good ERD into tables almost automatically. A bad ERD gives bad tables.</p></div>
+  </div>
+  <aside class="notes"><b>1.5 min.</b> Tie to the course: Day 2 main deck = ER → SQL DDL; Day 4 = normalisation (checks the tables); Day 5 = indexes/optimisation. "Garbage in the ERD, garbage in the tables."</aside>
+</section>
+<section class="pdiv" data-part="2" data-label="Part 2 · Chen building blocks" data-t="00:13" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(167,139,250,.17), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">02</div>
+    <div>
+      <p class="kicker">Part 2 · 20 min</p>
+      <p class="big">The traditional <span class="pg">Chen</span> notation</p>
+      <p class="dsub">Rectangles, ellipses, diamonds, and the lines between them</p>
+      <div class="pchips"><span>▭ Entity</span><span>⬭ Attribute</span><span>◇ Relationship</span><span>🔑 Keys</span><span>⇆ Degree</span></div>
+    </div>
+  </div>
+  <aside class="notes">Part 2 runs 00:13–00:33.</aside>
+</section>
+<section data-part="2">
+<div class="toprow"><span class="kicker">The whole alphabet</span></div>
+  <h2>Chen notation on one page: 12 symbols</h2>
+  <div class="g6" style="margin-top:6px"><div class="sym"><svg class="ersvg " viewBox="0 0 150 66" role="img" aria-label=""><rect class="e " x="20.0" y="14.0" width="110" height="38" rx="5"/><text class="te" x="75.0" y="33.0" text-anchor="middle" dominant-baseline="central" >ENTITY</text></svg><h4>Entity</h4><p>A thing we store data about</p></div><div class="sym"><svg class="ersvg " viewBox="0 0 150 66" role="img" aria-label=""><rect class="e w " x="20.0" y="13.0" width="110" height="40" rx="5"/><rect class="e2 w" x="25.0" y="18.0" width="100" height="30" rx="3"/><text class="te" x="75.0" y="33.0" text-anchor="middle" dominant-baseline="central" >WEAK</text></svg><h4>Weak entity</h4><p>Cannot be identified alone</p></div><div class="sym"><svg class="ersvg " viewBox="0 0 150 66" role="img" aria-label=""><ellipse class="a" cx="75.0" cy="33.0" rx="53.0" ry="18.0"/><text class="ta" x="75.0" y="33.0" text-anchor="middle" dominant-baseline="central" >attribute</text></svg><h4>Attribute</h4><p>A fact about an entity</p></div><div class="sym"><svg class="ersvg " viewBox="0 0 150 66" role="img" aria-label=""><ellipse class="a" cx="75.0" cy="33.0" rx="53.0" ry="18.0"/><text class="ta" x="75.0" y="33.0" text-anchor="middle" dominant-baseline="central" >key_attr</text><line class="ul" x1="47.0" x2="103.0" y1="41.0" y2="41.0"/></svg><h4>Key attribute</h4><p>Underlined: identifies each instance</p></div><div class="sym"><svg class="ersvg " viewBox="0 0 150 66" role="img" aria-label=""><ellipse class="a" cx="75.0" cy="33.0" rx="60.0" ry="18.0"/><text class="ta" x="75.0" y="33.0" text-anchor="middle" dominant-baseline="central" >partial_key</text><line class="ul dashed" x1="36.5" x2="113.5" y1="41.0" y2="41.0"/></svg><h4>Partial key</h4><p>Dashed underline: weak entity only</p></div><div class="sym"><svg class="ersvg " viewBox="0 0 150 66" role="img" aria-label=""><ellipse class="a" cx="75.0" cy="33.0" rx="53.0" ry="19.0"/><ellipse class="a2" cx="75.0" cy="33.0" rx="48.0" ry="14.0"/><text class="ta" x="75.0" y="33.0" text-anchor="middle" dominant-baseline="central" >multi</text></svg><h4>Multivalued</h4><p>Several values at once</p></div><div class="sym"><svg class="ersvg " viewBox="0 0 150 66" role="img" aria-label=""><ellipse class="a dash" cx="75.0" cy="33.0" rx="53.0" ry="18.0"/><text class="ta dim" x="75.0" y="33.0" text-anchor="middle" dominant-baseline="central" >derived</text></svg><h4>Derived</h4><p>Calculated from another attribute</p></div><div class="sym"><svg class="ersvg " viewBox="0 0 150 66" role="img" aria-label=""><polygon class="r" points="75,6.0 130.0,33 75,60.0 20.0,33"/><text class="tr" x="75.0" y="33.0" text-anchor="middle" dominant-baseline="central" >relates</text></svg><h4>Relationship</h4><p>A verb linking entities</p></div><div class="sym"><svg class="ersvg " viewBox="0 0 150 66" role="img" aria-label=""><polygon class="r" points="75,4.0 134.0,33 75,62.0 16.0,33"/><polygon class="r2" points="75,9.799999999999997 122.2,33 75,56.2 27.799999999999997,33"/><text class="tr" x="75.0" y="33.0" text-anchor="middle" dominant-baseline="central" >identifies</text></svg><h4>Identifying rel.</h4><p>Links a weak entity to its owner</p></div><div class="sym"><svg class="ersvg " viewBox="0 0 150 66" role="img" aria-label=""><path class="l dbl" d="M14.0,33.0 L136.0,33.0"/><path class="lbg" d="M14.0,33.0 L136.0,33.0"/><rect class="e " x="11.0" y="20.0" width="26" height="26" rx="5"/><text class="te" x="24.0" y="33.0" text-anchor="middle" dominant-baseline="central" ></text><polygon class="r" points="126,20.0 139.0,33 126,46.0 113.0,33"/><text class="tr" x="126.0" y="33.0" text-anchor="middle" dominant-baseline="central" ></text></svg><h4>Total participation</h4><p>Double line: every instance takes part</p></div><div class="sym"><svg class="ersvg " viewBox="0 0 150 66" role="img" aria-label=""><path class="l" d="M14.0,40.0 L136.0,40.0"/><text class="tc" x="34.0" y="22.0" text-anchor="middle" dominant-baseline="central" >1</text><text class="tc" x="116.0" y="22.0" text-anchor="middle" dominant-baseline="central" >N</text><rect class="e " x="4.0" y="30.0" width="20" height="20" rx="5"/><text class="te" x="14.0" y="40.0" text-anchor="middle" dominant-baseline="central" ></text><polygon class="r" points="136,30.0 146.0,40 136,50.0 126.0,40"/><text class="tr" x="136.0" y="40.0" text-anchor="middle" dominant-baseline="central" ></text></svg><h4>Cardinality</h4><p>1 · N · M beside each line</p></div><div class="sym"><svg class="ersvg " viewBox="0 0 150 66" role="img" aria-label=""><polygon class="tri" points="75,12 107,52 43,52"/><text class="tn b" x="75.0" y="40.0" text-anchor="middle" dominant-baseline="central" >ISA</text></svg><h4>ISA</h4><p>Sub-type of a general entity</p></div></div>
+  <div class="g3 mt2">
+    <div class="callout mt0" style="font-size:15px"><span class="lbl" style="color:var(--p1)">▭ Rectangle</span>things: <b>nouns</b>. Name them in singular, UPPERCASE: VOTER.</div>
+    <div class="callout mt0" style="font-size:15px"><span class="lbl" style="color:var(--lab)">⬭ Ellipse</span>facts: <b>properties</b>. lower_case: date_of_birth.</div>
+    <div class="callout mt0" style="font-size:15px"><span class="lbl" style="color:var(--accent-3)">◇ Diamond</span>links: <b>verbs</b>. A short verb phrase: registered at.</div>
+  </div>
+  <p class="src">Photograph this slide: it is the legend for every diagram that follows. Mnemonic: <b>double = special</b> (weak entity, multivalued, identifying relationship, total participation).</p>
+  <aside class="notes"><b>2 min.</b> Do not explain each symbol yet: next slides do. Give them the mnemonic <b>"double = special"</b>: double rectangle (weak), double ellipse (many values), double diamond (identifying), double line (must participate). Dashed = derived / partial.</aside>
+</section>
+<section data-part="2">
+<div class="toprow"><span class="kicker">Building block 1</span></div>
+  <h2>Entity: the "things" we keep data about</h2>
+  <div class="split">
+    <div class="dlist">
+      <div class="icard pc"><span class="ic">🧍</span><h4>Entity</h4><p>Any <b>real or abstract object</b> that can be told apart from others and that the system must remember.</p><span class="meta">person · place · object · event · concept</span></div>
+      <div class="icard pc"><span class="ic">🗂️</span><h4>Entity type / entity set</h4><p>The <b>blueprint</b> (the box): VOTER. It is the <i>schema</i> side.</p></div>
+      <div class="icard pc"><span class="ic">🧾</span><h4>Entity instance</h4><p>One actual member: <b>Aarav Shrestha, voter 101</b>. It is the <i>data</i> side (a row later).</p></div>
+      <div class="icard pc"><span class="ic">⚖️</span><h4>Strong vs weak</h4><p>A <b>strong</b> entity has its own key. A <b>weak</b> one (double box) needs its owner to be identified. More in Part 3.</p></div>
+    </div>
+    <div>
+      <div class="diag pad"><svg class="ersvg " viewBox="0 0 560 70" role="img" aria-label="VOTER entity type"><rect class="e " x="195.0" y="12.0" width="170" height="46" rx="5"/><text class="te" x="280.0" y="35.0" text-anchor="middle" dominant-baseline="central" >VOTER</text></svg><p class="cap"><b>Entity type</b>: one box in the diagram</p></div>
+      <p style="text-align:center;font-size:26px;margin:2px 0;color:var(--ink-faint)">⇣ many instances ⇣</p>
+      <div class="sqlwin"><table class="grid lg">
+        <tr><th style="color:#fcd34d">voter_id</th><th>name</th><th>date_of_birth</th></tr>
+        <tr><td>101</td><td>Aarav Shrestha</td><td>2001-04-12</td></tr>
+        <tr><td>102</td><td>Bina Rai</td><td>1988-11-30</td></tr>
+        <tr><td>103</td><td>Chandra Gurung</td><td>1975-02-02</td></tr>
+      </table></div>
+      <div class="g3 mt2" style="gap:8px">
+        <div class="icard"><p><b class="nt">VOTER</b><br>person</p></div>
+        <div class="icard"><p><b class="nt">ELECTION</b><br>event</p></div>
+        <div class="icard"><p><b class="nt">PARTY</b><br>organisation / concept</p></div>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><b>2 min.</b> Naming rule: <b>singular noun</b> (VOTER, not VOTERS). A box is a <i>type</i>; each row later is an <i>instance</i>. Ask: is "Election Day" an entity? Yes, an event: ELECTION. Is "age" an entity? No: a property of a person.</aside>
+</section>
+<section data-part="2">
+<div class="toprow"><span class="kicker">Building block 2</span></div>
+  <h2>Attributes: five kinds, five shapes</h2>
+  <div class="split l">
+    <div class="diag "><svg class="ersvg " viewBox="0 0 750 450" role="img" aria-label="VOTER entity with key, composite, simple, derived and multivalued attributes"><path class="l" d="M95.0,280.0 L375.0,280.0"/><path class="l" d="M375.0,150.0 L375.0,280.0"/><path class="l" d="M270.0,60.0 L375.0,150.0"/><path class="l" d="M480.0,60.0 L375.0,150.0"/><path class="l" d="M645.0,215.0 L375.0,280.0"/><path class="l dash" d="M655.0,345.0 L375.0,280.0"/><path class="l" d="M375.0,395.0 L375.0,280.0"/><rect class="e " x="300.0" y="257.0" width="150" height="46" rx="5"/><text class="te" x="375.0" y="280.0" text-anchor="middle" dominant-baseline="central" >VOTER</text><ellipse class="a" cx="95.0" cy="280.0" rx="55.0" ry="16.0"/><text class="ta" x="95.0" y="280.0" text-anchor="middle" dominant-baseline="central" >voter_id</text><line class="ul" x1="67.0" x2="123.0" y1="288.0" y2="288.0"/><ellipse class="a" cx="375.0" cy="150.0" rx="48.0" ry="16.0"/><text class="ta" x="375.0" y="150.0" text-anchor="middle" dominant-baseline="central" >name</text><ellipse class="a" cx="270.0" cy="60.0" rx="54.0" ry="16.0"/><text class="ta" x="270.0" y="60.0" text-anchor="middle" dominant-baseline="central" >first_name</text><ellipse class="a" cx="480.0" cy="60.0" rx="54.0" ry="16.0"/><text class="ta" x="480.0" y="60.0" text-anchor="middle" dominant-baseline="central" >last_name</text><ellipse class="a" cx="645.0" cy="215.0" rx="66.0" ry="16.0"/><text class="ta" x="645.0" y="215.0" text-anchor="middle" dominant-baseline="central" >date_of_birth</text><ellipse class="a dash" cx="655.0" cy="345.0" rx="42.0" ry="16.0"/><text class="ta dim" x="655.0" y="345.0" text-anchor="middle" dominant-baseline="central" >age</text><ellipse class="a" cx="375.0" cy="395.0" rx="58.0" ry="18.0"/><ellipse class="a2" cx="375.0" cy="395.0" rx="53.0" ry="13.0"/><text class="ta" x="375.0" y="395.0" text-anchor="middle" dominant-baseline="central" >phone_no</text><text class="tn b" x="95.0" y="318.0" text-anchor="middle" dominant-baseline="central" >key</text><text class="tn b" x="375.0" y="100.0" text-anchor="middle" dominant-baseline="central" >composite</text><text class="tn b" x="655.0" y="378.0" text-anchor="middle" dominant-baseline="central" >derived</text><text class="tn b" x="375.0" y="434.0" text-anchor="middle" dominant-baseline="central" >multivalued</text><text class="tn b" x="645.0" y="250.0" text-anchor="middle" dominant-baseline="central" >simple</text></svg><p class="cap">Chen notation for VOTER: one entity showing every attribute kind.</p></div>
+    <div class="dlist">
+      <div class="icard pc"><span class="ic">⬭</span><h4>Simple (atomic)</h4><p>Cannot be split further: <span class="ac">date_of_birth</span></p></div>
+      <div class="icard pc"><span class="ic">🧩</span><h4>Composite</h4><p>Splits into parts: <span class="ac comp">name</span> → first_name + last_name. Draw the parts as ellipses hanging off it.</p></div>
+      <div class="icard pc"><span class="ic">🔑</span><h4>Key</h4><p>Unique per instance, <u class="k">underlined</u>: <span class="ac key">voter_id</span></p></div>
+      <div class="icard pc"><span class="ic">📚</span><h4>Multivalued</h4><p>Many values at once, <b>double ellipse</b>: <span class="ac multi">phone_no</span> (a voter may list two numbers).</p></div>
+      <div class="icard pc"><span class="ic">🧮</span><h4>Derived</h4><p>Calculated, <b>dashed ellipse</b>: <span class="ac der">age</span> comes from date_of_birth; never store it.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><b>3 min.</b> Walk the picture clockwise. Key question for composite: "will anyone ever search by first name alone?" If yes, split it. Derived: age changes every year, so storing it guarantees stale data. Multivalued becomes its own table when mapped (Day 2).</aside>
+</section>
+<section data-part="2">
+<div class="toprow"><span class="kicker">Keys</span></div>
+  <h2>Keys: how we tell instances apart</h2>
+  <div class="split l">
+    <table class="tb sm">
+      <tr><th>Term</th><th>Meaning</th><th>Example on VOTER</th></tr>
+      <tr><td>Super key</td><td>Any set of attributes that is unique</td><td class="mono">{voter_id, name}</td></tr>
+      <tr><td>Candidate key</td><td>A <i>minimal</i> super key</td><td class="mono">voter_id · (issue_district, citizenship_no)</td></tr>
+      <tr><td>Primary key</td><td>The candidate we pick; underlined in the ERD; never NULL</td><td class="mono">voter_id</td></tr>
+      <tr><td>Alternate key</td><td>Candidates not chosen</td><td class="mono">(issue_district, citizenship_no)</td></tr>
+      <tr><td>Composite key</td><td>A key made of 2+ attributes</td><td class="mono">(issue_district, citizenship_no)</td></tr>
+      <tr><td>Surrogate key</td><td>Made-up id with no real-world meaning</td><td class="mono">voter_id = 101</td></tr>
+      <tr><td>Foreign key</td><td>Copy of another entity's key that links rows; <b>not drawn in Chen</b>, appears when mapping to tables</td><td class="mono">station_id → POLLING_STATION</td></tr>
+    </table>
+    <div>
+      <div class="sqlwin"><div class="bar"><i></i><i></i><i></i><span>VOTER (sample, made-up data)</span></div><table class="grid lg">
+        <tr><th style="color:#fcd34d">voter_id 🔑</th><th style="color:#67e8f9">citizenship_no</th><th style="color:#67e8f9">issue_district</th><th>name</th></tr>
+        <tr><td>101</td><td>4521</td><td>Kathmandu</td><td>Aarav Shrestha</td></tr>
+        <tr class="hit"><td>102</td><td>4521</td><td>Morang</td><td>Bina Rai</td></tr>
+        <tr><td>103</td><td>0377</td><td>Kaski</td><td>Chandra Gurung</td></tr>
+      </table></div>
+      <div class="callout warn mt2" style="font-size:15px"><span class="lbl">🇳🇵 Why not use citizenship_no alone?</span>Citizenship certificates are issued by district offices, so the <b>same number can appear in two districts</b> (rows 101 and 102). Only the pair is unique. A plain <span class="mono">voter_id</span> is simpler and safer.</div>
+      <div class="callout tip mt0" style="font-size:15px"><span class="lbl">💡 Rule of thumb</span>Prefer a short, stable, meaningless key. Real-world values change (phone, name), and sometimes repeat.</div>
+    </div>
+  </div>
+  <p class="src">Citizenship numbers shown are invented. The district-wise issuing point is why the example is realistic; always confirm the real format with the system's owner.</p>
+  <aside class="notes"><b>3 min.</b> Walk super → candidate → primary. Super key {voter_id, name} is unique but not minimal. The Nepal twist is a good discussion: ask "what if a National ID number existed for everyone?" Then it would be a strong natural candidate key, but still add voter_id for stability. Be careful to say the citizenship example is illustrative.</aside>
+</section>
+<section data-part="2">
+<div class="toprow"><span class="kicker">Building block 3</span></div>
+  <h2>Relationships: the verbs that connect entities</h2>
+  <div class="split">
+    <div class="diag pad">
+      <p class="cap" style="margin:0 0 4px"><b>Unary</b> (degree 1, recursive): one entity set linked to itself</p><svg class="ersvg " viewBox="0 0 460 175" role="img" aria-label="Unary (recursive) relationship: OFFICER supervises OFFICER"><path class="l" d="M162.0,48.0 L162.0,119.0"/><path class="l" d="M298.0,48.0 L298.0,119.0"/><rect class="e " x="140.0" y="119.0" width="180" height="42" rx="5"/><text class="te" x="230.0" y="140.0" text-anchor="middle" dominant-baseline="central" >OFFICER</text><polygon class="r" points="230,15.0 296.0,46 230,77.0 164.0,46"/><text class="tr" x="230.0" y="46.0" text-anchor="middle" dominant-baseline="central" >supervises</text><text class="tn b" x="100.0" y="83.0" text-anchor="middle" dominant-baseline="central" >role: supervisor</text><text class="tn b" x="360.0" y="83.0" text-anchor="middle" dominant-baseline="central" >role: supervisee</text><text class="tc sm" x="148.0" y="100.0" text-anchor="middle" dominant-baseline="central" >1</text><text class="tc sm" x="312.0" y="100.0" text-anchor="middle" dominant-baseline="central" >N</text></svg>
+      <p class="cap" style="margin:8px 0 4px"><b>Binary</b> (degree 2): by far the most common</p><svg class="ersvg " viewBox="0 0 560 96" role="img" aria-label="Binary relationship" style="max-width:560px"><path class="l" d="M77.0,48.0 L265.0,48.0"/><path class="l" d="M265.0,48.0 L453.0,48.0"/><rect class="e " x="12.0" y="26.0" width="130" height="44" rx="5"/><text class="te" x="77.0" y="48.0" text-anchor="middle" dominant-baseline="central" >VOTER</text><rect class="e " x="358.0" y="26.0" width="190" height="44" rx="5"/><text class="te" x="453.0" y="48.0" text-anchor="middle" dominant-baseline="central" >POLLING STATION</text><polygon class="r" points="265.0,15.0 333.0,48.0 265.0,81.0 197.0,48.0"/><text class="tr" x="265.0" y="41.0" text-anchor="middle" dominant-baseline="central" >registered</text><text class="tr" x="265.0" y="55.0" text-anchor="middle" dominant-baseline="central" >at</text><text class="tc" x="158.0" y="33.0" text-anchor="middle" dominant-baseline="central" >N</text><text class="tc" x="342.0" y="33.0" text-anchor="middle" dominant-baseline="central" >1</text></svg>
+      <p class="cap" style="margin:8px 0 4px"><b>Ternary</b> (degree 3): three entities in one fact</p><svg class="ersvg " viewBox="0 0 600 118" role="img" aria-label="Ternary relationship: OFFICER deployed at POLLING STATION for ELECTION"><path class="l" d="M110.0,85.0 L210.0,85.0"/><path class="l" d="M350.0,85.0 L450.0,85.0"/><path class="l" d="M280.0,52.0 L280.0,30.0"/><rect class="e " x="12.0" y="64.0" width="116" height="42" rx="5"/><text class="te" x="70.0" y="85.0" text-anchor="middle" dominant-baseline="central" >OFFICER</text><rect class="e " x="440.0" y="64.0" width="160" height="42" rx="5"/><text class="te" x="520.0" y="85.0" text-anchor="middle" dominant-baseline="central" >POLLING STATION</text><rect class="e " x="215.0" y="3.0" width="130" height="34" rx="5"/><text class="te" x="280.0" y="20.0" text-anchor="middle" dominant-baseline="central" >ELECTION</text><polygon class="r" points="280,52.0 350.0,85 280,118.0 210.0,85"/><text class="tr" x="280.0" y="78.0" text-anchor="middle" dominant-baseline="central" >deployed</text><text class="tr" x="280.0" y="92.0" text-anchor="middle" dominant-baseline="central" >at</text></svg>
+    </div>
+    <div class="dlist">
+      <div class="icard pc"><span class="ic">◇</span><h4>Relationship</h4><p>An <b>association</b> among entities, drawn as a diamond named with a verb phrase: <i>registered at</i>, <i>contests in</i>.</p></div>
+      <div class="icard pc"><span class="ic">🔢</span><h4>Degree</h4><p>How many entity sets take part: unary, binary, ternary. Rarely more than 3.</p></div>
+      <div class="icard pc"><span class="ic">🎭</span><h4>Role names</h4><p>Needed when an entity plays two parts (OFFICER is both supervisor and supervisee).</p></div>
+      <div class="icard pc"><span class="ic">📎</span><h4>Relationship attribute</h4><p>A fact about the <b>link</b>, not either side: <span class="ac">voted_at</span> belongs to VOTER-votes-in-ELECTION, not to VOTER alone.</p></div>
+      <div class="callout tip mt0" style="font-size:15px"><span class="lbl">🗣️ Read it aloud</span>"A <span class="nt">VOTER</span> is <span class="vb">registered at</span> one <span class="nt">POLLING STATION</span>." If the sentence sounds wrong, the diagram is wrong.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>3 min.</b> Ternary: "an officer is deployed at a station for an election": remove any one entity and the fact changes meaning, so it cannot be split into two binaries without losing information. Name relationships with verbs and read left→right, top→down.</aside>
+</section>
+<section class="pdiv" data-part="3" data-label="Part 3 · Cardinality & arrows" data-t="00:33" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(251,191,36,.17), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">03</div>
+    <div>
+      <p class="kicker">Part 3 · 20 min</p>
+      <p class="big">Cardinality, participation <span class="pg">&amp; arrows</span></p>
+      <p class="dsub">"How many?" and "must it?": the two questions every line answers</p>
+      <div class="pchips"><span>1:1 · 1:N · M:N</span><span>═ Total vs partial</span><span>▭▭ Weak entities</span><span>△ ISA</span><span>→ Arrow notation</span></div>
+    </div>
+  </div>
+  <aside class="notes">Part 3 runs 00:33–00:53.</aside>
+</section>
+<section data-part="3">
+<div class="toprow"><span class="kicker">How many?</span></div>
+  <h2>Cardinality ratio: 1:1, 1:N and M:N</h2>
+  <div class="g3">
+    <div class="diag pad" style="text-align:center"><span class="pillr">one-to-one · 1:1</span><svg class="ersvg " viewBox="0 0 320 168" role="img" aria-label="CITIZEN to NID_CARD instances"><rect class="box" x="30" y="22" width="80" height="136" rx="40"/><rect class="box" x="210" y="22" width="80" height="136" rx="40"/><path class="l" d="M70.0,48.0 L250.0,48.0"/><path class="l" d="M70.0,90.0 L250.0,90.0"/><path class="l" d="M70.0,132.0 L250.0,132.0"/><circle class="dot" cx="70" cy="48" r="7"/><circle class="dot" cx="70" cy="90" r="7"/><circle class="dot" cx="70" cy="132" r="7"/><circle class="dot b" cx="250" cy="48" r="7"/><circle class="dot b" cx="250" cy="90" r="7"/><circle class="dot b" cx="250" cy="132" r="7"/><text class="tn b" x="70.0" y="10.0" text-anchor="middle" dominant-baseline="central" >CITIZEN</text><text class="tn b" x="250.0" y="10.0" text-anchor="middle" dominant-baseline="central" >NID_CARD</text></svg><svg class="ersvg " viewBox="0 0 440 70" role="img" aria-label="CITIZEN holds NID_CARD" style="max-width:420px"><path class="l" d="M70.0,35.0 L218.0,35.0"/><path class="l" d="M218.0,35.0 L366.0,35.0"/><rect class="e " x="12.0" y="13.0" width="116" height="44" rx="5"/><text class="te" x="70.0" y="35.0" text-anchor="middle" dominant-baseline="central" >CITIZEN</text><rect class="e " x="304.0" y="13.0" width="124" height="44" rx="5"/><text class="te" x="366.0" y="35.0" text-anchor="middle" dominant-baseline="central" >NID_CARD</text><polygon class="r" points="218.0,2.0 286.0,35.0 218.0,68.0 150.0,35.0"/><text class="tr" x="218.0" y="35.0" text-anchor="middle" dominant-baseline="central" >holds</text><text class="tc" x="144.0" y="20.0" text-anchor="middle" dominant-baseline="central" >1</text><text class="tc" x="288.0" y="20.0" text-anchor="middle" dominant-baseline="central" >1</text></svg>
+      <p class="cap"><b>Each citizen holds at most one</b> national ID card, and each card belongs to one citizen.</p></div>
+    <div class="diag pad" style="text-align:center"><span class="pillr">one-to-many · 1:N</span><svg class="ersvg " viewBox="0 0 320 168" role="img" aria-label="STATION to VOTER instances"><rect class="box" x="30" y="22" width="80" height="136" rx="40"/><rect class="box" x="210" y="22" width="80" height="136" rx="40"/><path class="l" d="M70.0,48.0 L250.0,48.0"/><path class="l" d="M70.0,48.0 L250.0,76.0"/><path class="l" d="M70.0,132.0 L250.0,104.0"/><path class="l" d="M70.0,132.0 L250.0,132.0"/><circle class="dot" cx="70" cy="48" r="7"/><circle class="dot" cx="70" cy="132" r="7"/><circle class="dot b" cx="250" cy="48" r="7"/><circle class="dot b" cx="250" cy="76" r="7"/><circle class="dot b" cx="250" cy="104" r="7"/><circle class="dot b" cx="250" cy="132" r="7"/><text class="tn b" x="70.0" y="10.0" text-anchor="middle" dominant-baseline="central" >STATION</text><text class="tn b" x="250.0" y="10.0" text-anchor="middle" dominant-baseline="central" >VOTER</text></svg><svg class="ersvg " viewBox="0 0 440 70" role="img" aria-label="STATION registers VOTER" style="max-width:420px"><path class="l" d="M70.0,35.0 L218.0,35.0"/><path class="l" d="M218.0,35.0 L366.0,35.0"/><rect class="e " x="12.0" y="13.0" width="116" height="44" rx="5"/><text class="te" x="70.0" y="35.0" text-anchor="middle" dominant-baseline="central" >STATION</text><rect class="e " x="304.0" y="13.0" width="124" height="44" rx="5"/><text class="te" x="366.0" y="35.0" text-anchor="middle" dominant-baseline="central" >VOTER</text><polygon class="r" points="218.0,2.0 286.0,35.0 218.0,68.0 150.0,35.0"/><text class="tr" x="218.0" y="35.0" text-anchor="middle" dominant-baseline="central" >registers</text><text class="tc" x="144.0" y="20.0" text-anchor="middle" dominant-baseline="central" >1</text><text class="tc" x="288.0" y="20.0" text-anchor="middle" dominant-baseline="central" >N</text></svg>
+      <p class="cap"><b>One station registers many voters;</b> each voter belongs to one station. The most common kind.</p></div>
+    <div class="diag pad" style="text-align:center"><span class="pillr">many-to-many · M:N</span><svg class="ersvg " viewBox="0 0 320 168" role="img" aria-label="VOTER to ELECTION instances"><rect class="box" x="30" y="22" width="80" height="136" rx="40"/><rect class="box" x="210" y="22" width="80" height="136" rx="40"/><path class="l" d="M70.0,48.0 L250.0,48.0"/><path class="l" d="M70.0,48.0 L250.0,90.0"/><path class="l" d="M70.0,90.0 L250.0,90.0"/><path class="l" d="M70.0,90.0 L250.0,132.0"/><path class="l" d="M70.0,132.0 L250.0,48.0"/><path class="l" d="M70.0,132.0 L250.0,132.0"/><circle class="dot" cx="70" cy="48" r="7"/><circle class="dot" cx="70" cy="90" r="7"/><circle class="dot" cx="70" cy="132" r="7"/><circle class="dot b" cx="250" cy="48" r="7"/><circle class="dot b" cx="250" cy="90" r="7"/><circle class="dot b" cx="250" cy="132" r="7"/><text class="tn b" x="70.0" y="10.0" text-anchor="middle" dominant-baseline="central" >VOTER</text><text class="tn b" x="250.0" y="10.0" text-anchor="middle" dominant-baseline="central" >ELECTION</text></svg><svg class="ersvg " viewBox="0 0 440 70" role="img" aria-label="VOTER votes in ELECTION" style="max-width:420px"><path class="l" d="M70.0,35.0 L218.0,35.0"/><path class="l" d="M218.0,35.0 L366.0,35.0"/><rect class="e " x="12.0" y="13.0" width="116" height="44" rx="5"/><text class="te" x="70.0" y="35.0" text-anchor="middle" dominant-baseline="central" >VOTER</text><rect class="e " x="304.0" y="13.0" width="124" height="44" rx="5"/><text class="te" x="366.0" y="35.0" text-anchor="middle" dominant-baseline="central" >ELECTION</text><polygon class="r" points="218.0,2.0 286.0,35.0 218.0,68.0 150.0,35.0"/><text class="tr" x="218.0" y="35.0" text-anchor="middle" dominant-baseline="central" >votes in</text><text class="tc" x="144.0" y="20.0" text-anchor="middle" dominant-baseline="central" >M</text><text class="tc" x="288.0" y="20.0" text-anchor="middle" dominant-baseline="central" >N</text></svg>
+      <p class="cap"><b>A voter votes in many elections;</b> an election has many voters. Needs a junction table later.</p></div>
+  </div>
+  <div class="callout tip mt2" style="font-size:15.5px"><span class="lbl">✋ Test to apply on every line</span>Pick one instance on the left: <i>how many</i> on the right can it link to (one or many)? Then flip it and ask again. Two answers give you the ratio: "one, many" = 1:N.</div>
+  <aside class="notes"><b>3 min.</b> The dot maps are the instances. Ask students to trace a dot in the 1:N picture: a station dot has several lines, a voter dot has exactly one. For M:N point out the crossing lines. Common error: calling VOTER–ELECTION 1:N because "each vote is in one election". That is a vote, not the voter; the entity here is the voter.</aside>
+</section>
+<section data-part="3">
+<div class="toprow"><span class="kicker">Must it?</span></div>
+  <h2>Participation: total (double line) vs partial (single line)</h2>
+  <div class="split">
+    <div>
+      <div class="diag "><svg class="ersvg " viewBox="0 0 640 110" role="img" aria-label="Total participation of VOTER (double line), partial for POLLING STATION"><path class="l dbl" d="M77.0,55.0 L305.0,55.0"/><path class="lbg" d="M77.0,55.0 L305.0,55.0"/><path class="l" d="M305.0,55.0 L533.0,55.0"/><rect class="e " x="12.0" y="33.0" width="130" height="44" rx="5"/><text class="te" x="77.0" y="55.0" text-anchor="middle" dominant-baseline="central" >VOTER</text><rect class="e " x="438.0" y="33.0" width="190" height="44" rx="5"/><text class="te" x="533.0" y="55.0" text-anchor="middle" dominant-baseline="central" >POLLING STATION</text><polygon class="r" points="305.0,22.0 373.0,55.0 305.0,88.0 237.0,55.0"/><text class="tr" x="305.0" y="48.0" text-anchor="middle" dominant-baseline="central" >registered</text><text class="tr" x="305.0" y="62.0" text-anchor="middle" dominant-baseline="central" >at</text><text class="tc" x="158.0" y="40.0" text-anchor="middle" dominant-baseline="central" >N</text><text class="tc" x="422.0" y="40.0" text-anchor="middle" dominant-baseline="central" >1</text></svg><p class="cap"><b>VOTER ═ registered at ─ STATION.</b> Every voter must be registered at a station (<b>total</b>); a station may exist with no voters yet (<b>partial</b>).</p></div>
+      <div style="height:10px"></div>
+      <div class="diag "><svg class="ersvg " viewBox="0 0 640 110" role="img" aria-label="Partial participation: independent candidates have no party"><path class="l" d="M87.0,55.0 L325.0,55.0"/><path class="l" d="M325.0,55.0 L563.0,55.0"/><rect class="e " x="12.0" y="33.0" width="150" height="44" rx="5"/><text class="te" x="87.0" y="55.0" text-anchor="middle" dominant-baseline="central" >CANDIDATE</text><rect class="e " x="498.0" y="33.0" width="130" height="44" rx="5"/><text class="te" x="563.0" y="55.0" text-anchor="middle" dominant-baseline="central" >PARTY</text><polygon class="r" points="325.0,22.0 393.0,55.0 325.0,88.0 257.0,55.0"/><text class="tr" x="325.0" y="55.0" text-anchor="middle" dominant-baseline="central" >represents</text><text class="tc" x="178.0" y="40.0" text-anchor="middle" dominant-baseline="central" >N</text><text class="tc" x="482.0" y="40.0" text-anchor="middle" dominant-baseline="central" >1</text></svg><p class="cap"><b>CANDIDATE ─ represents ─ PARTY.</b> Both single lines: <b>partial</b> on both sides, because independent candidates have no party and a new party may have none yet.</p></div>
+    </div>
+    <div>
+      <table class="tb">
+        <tr><th>Style</th><th>Meaning</th><th>min</th></tr>
+        <tr><td>═ double line</td><td><b>Total</b> / mandatory: every instance takes part</td><td><span class="pillr">1</span></td></tr>
+        <tr><td>─ single line</td><td><b>Partial</b> / optional: some may not</td><td><span class="pillr">0</span></td></tr>
+      </table>
+      <p class="rowlbl" style="font-family:var(--sans);font-size:12.5px;letter-spacing:.06em;color:var(--ink-faint);text-transform:uppercase;margin:16px 0 8px">Same idea with numbers: (min, max)</p>
+      <table class="tb sm">
+        <tr><th>(min,max)</th><th>Reads as</th><th>Example</th></tr>
+        <tr><td><span class="pillr">(0,1)</span></td><td>optional, at most one</td><td>candidate → party</td></tr>
+        <tr><td><span class="pillr">(1,1)</span></td><td>exactly one</td><td>voter → station</td></tr>
+        <tr><td><span class="pillr">(0,N)</span></td><td>zero or more</td><td>station → voters</td></tr>
+        <tr><td><span class="pillr">(1,N)</span></td><td>one or more</td><td>district → constituencies</td></tr>
+      </table>
+      <div class="callout tip mt2" style="font-size:15px"><span class="lbl">🧠 Cardinality vs participation</span><b>Cardinality</b> = the <i>maximum</i> (one or many). <b>Participation</b> = the <i>minimum</i> (zero or at least one). Together they are the (min, max) pair.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>3 min.</b> The (min,max) notation is Elmasri &amp; Navathe style (look-here: numbers written beside the entity). Show that "total" is just min = 1. The independent-candidate case is realistic for Nepal and shows why partial matters: a mandatory party would reject independent candidates.</aside>
+</section>
+<section data-part="3">
+<div class="toprow"><span class="kicker">Special case</span></div>
+  <h2>Weak entity: cannot exist (or be named) without an owner</h2>
+  <div class="diag "><svg class="ersvg " viewBox="0 0 720 230" role="img" aria-label="Weak entity CONSTITUENCY identified through DISTRICT" style="max-width:800px"><path class="l dbl" d="M165.0,150.0 L330.0,150.0"/><path class="lbg" d="M165.0,150.0 L330.0,150.0"/><path class="l dbl" d="M330.0,150.0 L495.0,150.0"/><path class="lbg" d="M330.0,150.0 L495.0,150.0"/><path class="l" d="M45.0,50.0 L95.0,150.0"/><path class="l" d="M160.0,40.0 L95.0,150.0"/><path class="l" d="M470.0,50.0 L565.0,150.0"/><path class="l" d="M600.0,40.0 L565.0,150.0"/><path class="l" d="M655.0,100.0 L565.0,150.0"/><rect class="e " x="25.0" y="127.0" width="140" height="46" rx="5"/><text class="te" x="95.0" y="150.0" text-anchor="middle" dominant-baseline="central" >DISTRICT</text><rect class="e w " x="480.0" y="125.0" width="170" height="50" rx="5"/><rect class="e2 w" x="485.0" y="130.0" width="160" height="40" rx="3"/><text class="te" x="565.0" y="150.0" text-anchor="middle" dominant-baseline="central" >CONSTITUENCY</text><polygon class="r" points="330,112.0 405.0,150 330,188.0 255.0,150"/><polygon class="r2" points="330,119.6 390.0,150 330,180.4 270.0,150"/><text class="tr" x="330.0" y="143.0" text-anchor="middle" dominant-baseline="central" >divided</text><text class="tr" x="330.0" y="157.0" text-anchor="middle" dominant-baseline="central" >into</text><text class="tc" x="185.0" y="134.0" text-anchor="middle" dominant-baseline="central" >1</text><text class="tc" x="472.0" y="134.0" text-anchor="middle" dominant-baseline="central" >N</text><ellipse class="a" cx="45.0" cy="50.0" rx="56.0" ry="16.0"/><text class="ta" x="45.0" y="50.0" text-anchor="middle" dominant-baseline="central" >district_id</text><line class="ul" x1="6.5" x2="83.5" y1="58.0" y2="58.0"/><ellipse class="a" cx="160.0" cy="40.0" rx="40.0" ry="16.0"/><text class="ta" x="160.0" y="40.0" text-anchor="middle" dominant-baseline="central" >name</text><ellipse class="a" cx="470.0" cy="50.0" rx="50.0" ry="16.0"/><text class="ta" x="470.0" y="50.0" text-anchor="middle" dominant-baseline="central" >const_no</text><line class="ul dashed" x1="442.0" x2="498.0" y1="58.0" y2="58.0"/><ellipse class="a" cx="600.0" cy="40.0" rx="48.0" ry="16.0"/><text class="ta" x="600.0" y="40.0" text-anchor="middle" dominant-baseline="central" >area_km2</text><ellipse class="a dash" cx="655.0" cy="100.0" rx="45.0" ry="16.0"/><text class="ta dim" x="655.0" y="100.0" text-anchor="middle" dominant-baseline="central" >voters</text><text class="tn b" x="330.0" y="214.0" text-anchor="middle" dominant-baseline="central" >identifying relationship</text><text class="tn b" x="570.0" y="205.0" text-anchor="middle" dominant-baseline="central" >weak entity</text><text class="tn b" x="470.0" y="20.0" text-anchor="middle" dominant-baseline="central" >partial key (dashed line)</text></svg><p class="cap">CONSTITUENCY is identified by <b>district + number</b>: "Kathmandu-3". Double rectangle, double diamond, double lines, dashed-underlined partial key.</p></div>
+  <div class="g3 mt1">
+    <div class="icard pc"><span class="ic">🔢</span><h4>Why weak?</h4><p>Constituency number 3 exists in <b>many districts</b>: Kathmandu-3, Lalitpur-3, Morang-3. The number alone is not unique.</p></div>
+    <div class="icard pc"><span class="ic">📜</span><h4>Rules</h4><p>① Has only a <b>partial key</b> (dashed underline). ② <b>Total</b> participation in the identifying relationship. ③ Identified by <b>owner key + partial key</b>.</p></div>
+    <div class="icard pc"><span class="ic">🗂️</span><h4>Becomes in SQL</h4><p>Composite primary key: <span class="mono">PRIMARY KEY (district_id, const_no)</span>, with a foreign key back to DISTRICT.</p></div>
+  </div>
+  <aside class="notes"><b>3 min.</b> Great Nepal example because everyone knows "Kathmandu-3". Other classic weak entities: dependent of employee, room of building, ward of municipality (ward 4 exists in every municipality). Not every dependent thing is weak: if it has its own globally unique id it is a strong entity.</aside>
+</section>
+<section data-part="3">
+<div class="toprow"><span class="kicker">Chapter 2 notes</span><span class="tag min">★ from the course notes</span></div>
+  <h2>Strong vs weak entity, with a second example</h2>
+  <div class="split">
+    <div>
+      <div class="diag "><svg class="ersvg " viewBox="0 0 640 160" role="img" aria-label="Weak entity APARTMENT identified through BUILDING" style="max-width:640px"><path class="l" d="M87.0,80.0 L315.0,80.0"/><path class="l dbl" d="M315.0,80.0 L543.0,80.0"/><path class="lbg" d="M315.0,80.0 L543.0,80.0"/><path class="l" d="M37.0,30.0 L87.0,58.0"/><path class="l" d="M137.0,30.0 L87.0,58.0"/><path class="l" d="M493.0,30.0 L543.0,58.0"/><path class="l" d="M593.0,30.0 L543.0,58.0"/><rect class="e " x="12.0" y="58.0" width="150" height="44" rx="5"/><text class="te" x="87.0" y="80.0" text-anchor="middle" dominant-baseline="central" >BUILDING</text><rect class="e w " x="458.0" y="58.0" width="170" height="44" rx="5"/><rect class="e2 w" x="463.0" y="63.0" width="160" height="34" rx="3"/><text class="te" x="543.0" y="80.0" text-anchor="middle" dominant-baseline="central" >APARTMENT</text><polygon class="r" points="315.0,47.0 383.0,80.0 315.0,113.0 247.0,80.0"/><polygon class="r2" points="315.0,53.599999999999994 369.4,80.0 315.0,106.4 260.6,80.0"/><text class="tr" x="315.0" y="80.0" text-anchor="middle" dominant-baseline="central" >has</text><text class="tc" x="178.0" y="65.0" text-anchor="middle" dominant-baseline="central" >1</text><text class="tc" x="442.0" y="65.0" text-anchor="middle" dominant-baseline="central" >N</text><ellipse class="a" cx="37.0" cy="30.0" rx="54.3" ry="16.0"/><text class="ta" x="37.0" y="30.0" text-anchor="middle" dominant-baseline="central" >building_no</text><line class="ul" x1="-1.5" x2="75.5" y1="38.0" y2="38.0"/><ellipse class="a" cx="137.0" cy="30.0" rx="40.0" ry="16.0"/><text class="ta" x="137.0" y="30.0" text-anchor="middle" dominant-baseline="central" >address</text><ellipse class="a" cx="493.0" cy="30.0" rx="40.0" ry="16.0"/><text class="ta" x="493.0" y="30.0" text-anchor="middle" dominant-baseline="central" >door_no</text><line class="ul dashed" x1="468.5" x2="517.5" y1="38.0" y2="38.0"/><ellipse class="a" cx="593.0" cy="30.0" rx="32.9" ry="16.0"/><text class="ta" x="593.0" y="30.0" text-anchor="middle" dominant-baseline="central" >floor</text></svg><p class="cap"><b>BUILDING ─ has ═ APARTMENT.</b> door_no is the <b>discriminator</b> (partial key): door 3 exists in many buildings. Key of APARTMENT = building_no + door_no.</p></div>
+      <div class="callout tip mt1" style="font-size:14.5px"><span class="lbl">🔑 Discriminator</span>The attribute that tells apart the weak entities <i>of the same owner</i>. Drawn with a <b>dashed underline</b>.</div>
+    </div>
+    <table class="tb sm">
+      <tr><th>Strong entity</th><th>Weak entity</th></tr>
+      <tr><td>Always has a primary key</td><td>Has only a partial key (discriminator)</td></tr>
+      <tr><td>Independent of other entities</td><td>Depends on a strong (owner) entity</td></tr>
+      <tr><td>Single rectangle</td><td>Double rectangle</td></tr>
+      <tr><td>Linked by a single diamond</td><td>Linked to its owner by a <b>double diamond</b> (identifying relationship)</td></tr>
+      <tr><td>Participation may be total or partial</td><td>Participation is <b>always total</b></td></tr>
+      <tr><td>Members: dominant entities</td><td>Members: subordinate entities</td></tr>
+    </table>
+  </div>
+  <aside class="notes"><b>2.5 min.</b> Chapter 2 §2.3.1.2.1 (Figure 2, Building/Apartment). Pair this with the Kathmandu-3 constituency example from the previous slide. Note the textbook phrasing "each apartment must be present in at least one building": it really means exactly one owner building.</aside>
+</section>
+<section data-part="3">
+<div class="toprow"><span class="kicker">Going further</span></div>
+  <h2>ISA, and other terms you will meet</h2>
+  <div class="split">
+    <div class="diag "><svg class="ersvg " viewBox="0 0 620 322" role="img" aria-label="Specialisation: PERSON is a VOTER, CANDIDATE or ELECTION OFFICER"><path class="l" d="M300.0,62.0 L300.0,112.0"/><path class="l" d="M260.0,150.0 L130.0,205.0"/><path class="l" d="M300.0,150.0 L300.0,205.0"/><path class="l" d="M340.0,150.0 L470.0,205.0"/><path class="l" d="M95.0,290.0 L130.0,249.0"/><path class="l" d="M300.0,290.0 L300.0,249.0"/><path class="l" d="M480.0,290.0 L470.0,249.0"/><path class="l" d="M165.0,40.0 L225.0,40.0"/><path class="l" d="M438.0,40.0 L375.0,40.0"/><rect class="e " x="225.0" y="18.0" width="150" height="44" rx="5"/><text class="te" x="300.0" y="40.0" text-anchor="middle" dominant-baseline="central" >PERSON</text><polygon class="tri" points="300,112 330,152 270,152"/><text class="tn b" x="300.0" y="142.0" text-anchor="middle" dominant-baseline="central" >ISA</text><rect class="e " x="65.0" y="207.0" width="130" height="42" rx="5"/><text class="te" x="130.0" y="228.0" text-anchor="middle" dominant-baseline="central" >VOTER</text><rect class="e " x="230.0" y="207.0" width="140" height="42" rx="5"/><text class="te" x="300.0" y="228.0" text-anchor="middle" dominant-baseline="central" >CANDIDATE</text><rect class="e " x="385.0" y="207.0" width="170" height="42" rx="5"/><text class="te" x="470.0" y="228.0" text-anchor="middle" dominant-baseline="central" >ELECTION OFFICER</text><ellipse class="a" cx="95.0" cy="290.0" rx="50.0" ry="16.0"/><text class="ta" x="95.0" y="290.0" text-anchor="middle" dominant-baseline="central" >voter_id</text><line class="ul" x1="67.0" x2="123.0" y1="298.0" y2="298.0"/><ellipse class="a" cx="300.0" cy="290.0" rx="62.0" ry="16.0"/><text class="ta" x="300.0" y="290.0" text-anchor="middle" dominant-baseline="central" >party_symbol</text><ellipse class="a" cx="480.0" cy="290.0" rx="50.0" ry="16.0"/><text class="ta" x="480.0" y="290.0" text-anchor="middle" dominant-baseline="central" >staff_no</text><line class="ul" x1="452.0" x2="508.0" y1="298.0" y2="298.0"/><ellipse class="a" cx="95.0" cy="40.0" rx="70.0" ry="16.0"/><text class="ta" x="95.0" y="40.0" text-anchor="middle" dominant-baseline="central" >citizenship_no</text><line class="ul" x1="46.0" x2="144.0" y1="48.0" y2="48.0"/><ellipse class="a" cx="480.0" cy="40.0" rx="42.0" ry="16.0"/><text class="ta" x="480.0" y="40.0" text-anchor="middle" dominant-baseline="central" >name</text><circle class="r2" cx="372" cy="132" r="13"/><text class="tn b" x="372.0" y="132.0" text-anchor="middle" dominant-baseline="central" >o</text><text class="tn b" x="392.0" y="132.0" text-anchor="start" dominant-baseline="central" >overlapping</text></svg><p class="cap"><b>Specialisation</b> (top-down) / <b>generalisation</b> (bottom-up). The triangle points to the general entity; <b>o</b> = overlapping (a person can be voter <i>and</i> candidate), <b>d</b> = disjoint.</p></div>
+    <div class="dlist">
+      <div class="icard pc"><span class="ic">△</span><h4>ISA (is-a)</h4><p>A sub-entity <b>inherits</b> all attributes and relationships of its super-entity, and adds its own. Part of the <b>Enhanced ER (EER)</b> model.</p></div>
+      <div class="icard pc"><span class="ic">⚖️</span><h4>Disjoint vs overlapping</h4><p>Disjoint: one sub-type only. Overlapping: several allowed.</p></div>
+      <div class="icard pc"><span class="ic">📦</span><h4>Total vs partial specialisation</h4><p>Total: every PERSON must be at least one sub-type. Partial: some are just PERSON.</p></div>
+      <div class="icard pc"><span class="ic">🔗</span><h4>Aggregation</h4><p>Treat a relationship as an entity so it can be linked to something else.</p></div>
+      <div class="icard pc"><span class="ic">🧱</span><h4>Associative entity</h4><p>An M:N relationship upgraded to a box because it has its own attributes or links (e.g. ENROLMENT).</p></div>
+    </div>
+  </div>
+  <aside class="notes"><b>2 min.</b> Do not go deep: Day 2 main deck maps ISA to tables. Key message: ISA is "is a" (a candidate <i>is a</i> person), not "has a". If students ask about aggregation, say it is rare in practice; associative entities are far more common.</aside>
+</section>
+<section data-part="3">
+<div class="toprow"><span class="kicker">EER · Chapter 2 notes</span><span class="tag min">★ from the course notes</span></div>
+  <h2>Specialization (top-down) vs generalization (bottom-up)</h2>
+  <div class="split">
+    <div class="diag "><svg class="ersvg " viewBox="0 0 420 294" role="img" aria-label="Specialization: EMPLOYEE into TECHNICIAN, ENGINEER, ACCOUNTANT" style="max-width:440px"><path class="l" d="M200.0,62.0 L200.0,100.0"/><path class="l" d="M172.0,132.0 L90.0,190.0"/><path class="l" d="M200.0,136.0 L200.0,190.0"/><path class="l" d="M228.0,132.0 L310.0,190.0"/><path class="l" d="M60.0,268.0 L90.0,232.0"/><path class="l" d="M200.0,268.0 L200.0,232.0"/><path class="l" d="M340.0,268.0 L318.0,232.0"/><path class="l" d="M60.0,40.0 L125.0,40.0"/><path class="l" d="M275.0,40.0 L340.0,40.0"/><rect class="e " x="125.0" y="19.0" width="150" height="42" rx="5"/><text class="te" x="200.0" y="40.0" text-anchor="middle" dominant-baseline="central" >EMPLOYEE</text><polygon class="tri" points="200,100 226,134 174,134"/><text class="tn b" x="200.0" y="124.0" text-anchor="middle" dominant-baseline="central" >ISA</text><rect class="e " x="25.0" y="192.0" width="130" height="40" rx="5"/><text class="te" x="90.0" y="212.0" text-anchor="middle" dominant-baseline="central" >TECHNICIAN</text><rect class="e " x="145.0" y="192.0" width="110" height="40" rx="5"/><text class="te" x="200.0" y="212.0" text-anchor="middle" dominant-baseline="central" >ENGINEER</text><rect class="e " x="253.0" y="192.0" width="130" height="40" rx="5"/><text class="te" x="318.0" y="212.0" text-anchor="middle" dominant-baseline="central" >ACCOUNTANT</text><ellipse class="a" cx="60.0" cy="268.0" rx="42.0" ry="16.0"/><text class="ta" x="60.0" y="268.0" text-anchor="middle" dominant-baseline="central" >service</text><ellipse class="a" cx="200.0" cy="268.0" rx="42.0" ry="16.0"/><text class="ta" x="200.0" y="268.0" text-anchor="middle" dominant-baseline="central" >project</text><ellipse class="a" cx="340.0" cy="268.0" rx="56.9" ry="16.0"/><text class="ta" x="340.0" y="268.0" text-anchor="middle" dominant-baseline="central" >credit_debit</text><ellipse class="a" cx="60.0" cy="40.0" rx="38.0" ry="16.0"/><text class="ta" x="60.0" y="40.0" text-anchor="middle" dominant-baseline="central" >name</text><ellipse class="a" cx="340.0" cy="40.0" rx="40.0" ry="16.0"/><text class="ta" x="340.0" y="40.0" text-anchor="middle" dominant-baseline="central" >salary</text></svg><p class="cap"><b>Specialization.</b> EMPLOYEE (name, salary) splits into TECHNICIAN, ENGINEER, ACCOUNTANT; each keeps its own extra attribute. EMPLOYEE is the <b>superclass</b>, the others are <b>subclasses</b>.</p></div>
+    <div class="diag "><svg class="ersvg " viewBox="0 0 660 276" role="img" aria-label="Generalization: STUDENT and TEACHER combined into PERSON"><defs><marker id="ah32" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#cbd5ff" stroke-width="2"/></marker></defs><path class="l" d="M125.0,62.0 L140.0,62.0"/><path class="l" d="M125.0,160.0 L140.0,160.0"/><path class="l" d="M500.0,56.0 L500.0,100.0"/><path class="l" d="M486.0,134.0 L435.0,175.0"/><path class="l" d="M514.0,134.0 L565.0,175.0"/><path class="l" d="M432.0,36.0 L435.0,36.0"/><path class="l" d="M567.0,36.0 L565.0,36.0"/><path class="l" d="M435.0,250.0 L435.0,214.0"/><path class="l" d="M565.0,250.0 L565.0,214.0"/><text class="th" x="100.0" y="4.0" text-anchor="middle" dominant-baseline="central" >BEFORE</text><rect class="e " x="15.0" y="43.0" width="110" height="38" rx="5"/><text class="te" x="70.0" y="62.0" text-anchor="middle" dominant-baseline="central" >STUDENT</text><rect class="e " x="15.0" y="141.0" width="110" height="38" rx="5"/><text class="te" x="70.0" y="160.0" text-anchor="middle" dominant-baseline="central" >TEACHER</text><ellipse class="a" cx="215.0" cy="62.0" rx="75.0" ry="14.0"/><text class="ta" x="215.0" y="62.0" text-anchor="middle" dominant-baseline="central" >name, address, grade</text><ellipse class="a" cx="215.0" cy="160.0" rx="75.0" ry="14.0"/><text class="ta" x="215.0" y="160.0" text-anchor="middle" dominant-baseline="central" >name, address, salary</text><text class="th" x="500.0" y="4.0" text-anchor="middle" dominant-baseline="central" >AFTER</text><rect class="e " x="435.0" y="16.0" width="130" height="40" rx="5"/><text class="te" x="500.0" y="36.0" text-anchor="middle" dominant-baseline="central" >PERSON</text><ellipse class="a" cx="400.0" cy="36.0" rx="32.0" ry="13.0"/><text class="ta" x="400.0" y="36.0" text-anchor="middle" dominant-baseline="central" >name</text><ellipse class="a" cx="605.0" cy="36.0" rx="38.0" ry="13.0"/><text class="ta" x="605.0" y="36.0" text-anchor="middle" dominant-baseline="central" >address</text><polygon class="tri" points="500,100 526,134 474,134"/><text class="tn b" x="500.0" y="124.0" text-anchor="middle" dominant-baseline="central" >ISA</text><rect class="e " x="385.0" y="178.0" width="100" height="36" rx="5"/><text class="te" x="435.0" y="196.0" text-anchor="middle" dominant-baseline="central" >STUDENT</text><rect class="e " x="515.0" y="178.0" width="100" height="36" rx="5"/><text class="te" x="565.0" y="196.0" text-anchor="middle" dominant-baseline="central" >TEACHER</text><ellipse class="a" cx="435.0" cy="250.0" rx="35.0" ry="13.0"/><text class="ta" x="435.0" y="250.0" text-anchor="middle" dominant-baseline="central" >grade</text><ellipse class="a" cx="565.0" cy="250.0" rx="35.0" ry="13.0"/><text class="ta" x="565.0" y="250.0" text-anchor="middle" dominant-baseline="central" >salary</text><line x1="300" y1="110" x2="340" y2="110" class="l" marker-end="url(#ah32)"/></svg><p class="cap"><b>Generalization.</b> STUDENT and TEACHER share name and address, so pull them up into a new PERSON; they keep only grade and salary.</p></div>
+  </div>
+  <table class="tb sm mt2">
+    <tr><th></th><th>Generalization</th><th>Specialization</th></tr>
+    <tr><td>Direction</td><td>Bottom-up: combine entities with common attributes</td><td>Top-down: split one entity into sub-types</td></tr>
+    <tr><td>Effect on schema</td><td>Reduces its size</td><td>Increases its size</td></tr>
+    <tr><td>Applied to</td><td>A group of entities</td><td>A single entity</td></tr>
+  </table>
+  <aside class="notes"><b>3 min.</b> Chapter 2 §2.3.1.4. The ISA triangle is the same for both; only the direction of thinking differs. Superclass/subclass is a 1:1 relationship between the super entity and each member of a subclass. Extra example from the notes: CAR, TRUCK and TWO-WHEELER generalize to VEHICLE (common: registration_no, model, price, max_speed; CAR adds no_of_passengers, TRUCK adds capacity).</aside>
+</section>
+<section data-part="3">
+<div class="toprow"><span class="kicker">EER · Chapter 2 notes</span><span class="tag min">★ from the course notes</span></div>
+  <h2>ISA constraints and attribute inheritance</h2>
+  <div class="g4">
+    <div class="diag pad" style="text-align:center"><span class="pillr">disjoint · total</span><svg class="ersvg " viewBox="0 0 160 148" role="img" aria-label="ISA d total"><path class="l dbl" d="M80.0,36.0 L80.0,62.0"/><path class="lbg" d="M80.0,36.0 L80.0,62.0"/><path class="l" d="M80.0,82.0 L35.0,108.0"/><path class="l" d="M80.0,82.0 L125.0,108.0"/><rect class="e " x="38.0" y="4.0" width="84" height="32" rx="5"/><text class="te" x="80.0" y="20.0" text-anchor="middle" dominant-baseline="central" >SUPER</text><circle class="r2" cx="80" cy="72" r="12"/><text class="tn b" x="80.0" y="72.0" text-anchor="middle" dominant-baseline="central" >d</text><rect class="e " x="8.0" y="110.0" width="54" height="28" rx="5"/><text class="te" x="35.0" y="124.0" text-anchor="middle" dominant-baseline="central" >A</text><rect class="e " x="98.0" y="110.0" width="54" height="28" rx="5"/><text class="te" x="125.0" y="124.0" text-anchor="middle" dominant-baseline="central" >B</text></svg><p class="cap">Every employee is <b>exactly one</b> of the sub-types.</p></div>
+    <div class="diag pad" style="text-align:center"><span class="pillr">disjoint · partial</span><svg class="ersvg " viewBox="0 0 160 148" role="img" aria-label="ISA d partial"><path class="l" d="M80.0,36.0 L80.0,62.0"/><path class="l" d="M80.0,82.0 L35.0,108.0"/><path class="l" d="M80.0,82.0 L125.0,108.0"/><rect class="e " x="38.0" y="4.0" width="84" height="32" rx="5"/><text class="te" x="80.0" y="20.0" text-anchor="middle" dominant-baseline="central" >SUPER</text><circle class="r2" cx="80" cy="72" r="12"/><text class="tn b" x="80.0" y="72.0" text-anchor="middle" dominant-baseline="central" >d</text><rect class="e " x="8.0" y="110.0" width="54" height="28" rx="5"/><text class="te" x="35.0" y="124.0" text-anchor="middle" dominant-baseline="central" >A</text><rect class="e " x="98.0" y="110.0" width="54" height="28" rx="5"/><text class="te" x="125.0" y="124.0" text-anchor="middle" dominant-baseline="central" >B</text></svg><p class="cap">At most one sub-type; some are only EMPLOYEE.</p></div>
+    <div class="diag pad" style="text-align:center"><span class="pillr">overlapping · total</span><svg class="ersvg " viewBox="0 0 160 148" role="img" aria-label="ISA o total"><path class="l dbl" d="M80.0,36.0 L80.0,62.0"/><path class="lbg" d="M80.0,36.0 L80.0,62.0"/><path class="l" d="M80.0,82.0 L35.0,108.0"/><path class="l" d="M80.0,82.0 L125.0,108.0"/><rect class="e " x="38.0" y="4.0" width="84" height="32" rx="5"/><text class="te" x="80.0" y="20.0" text-anchor="middle" dominant-baseline="central" >SUPER</text><circle class="r2" cx="80" cy="72" r="12"/><text class="tn b" x="80.0" y="72.0" text-anchor="middle" dominant-baseline="central" >o</text><rect class="e " x="8.0" y="110.0" width="54" height="28" rx="5"/><text class="te" x="35.0" y="124.0" text-anchor="middle" dominant-baseline="central" >A</text><rect class="e " x="98.0" y="110.0" width="54" height="28" rx="5"/><text class="te" x="125.0" y="124.0" text-anchor="middle" dominant-baseline="central" >B</text></svg><p class="cap">One <b>or more</b> sub-types, never none.</p></div>
+    <div class="diag pad" style="text-align:center"><span class="pillr">overlapping · partial</span><svg class="ersvg " viewBox="0 0 160 148" role="img" aria-label="ISA o partial"><path class="l" d="M80.0,36.0 L80.0,62.0"/><path class="l" d="M80.0,82.0 L35.0,108.0"/><path class="l" d="M80.0,82.0 L125.0,108.0"/><rect class="e " x="38.0" y="4.0" width="84" height="32" rx="5"/><text class="te" x="80.0" y="20.0" text-anchor="middle" dominant-baseline="central" >SUPER</text><circle class="r2" cx="80" cy="72" r="12"/><text class="tn b" x="80.0" y="72.0" text-anchor="middle" dominant-baseline="central" >o</text><rect class="e " x="8.0" y="110.0" width="54" height="28" rx="5"/><text class="te" x="35.0" y="124.0" text-anchor="middle" dominant-baseline="central" >A</text><rect class="e " x="98.0" y="110.0" width="54" height="28" rx="5"/><text class="te" x="125.0" y="124.0" text-anchor="middle" dominant-baseline="central" >B</text></svg><p class="cap">Any number of sub-types, including none.</p></div>
+  </div>
+  <div class="g3 mt2">
+    <div class="icard pc"><span class="ic">⚖️</span><h4>Disjoint vs overlapping</h4><p><b>d:</b> a member belongs to only one subclass (a full-time <i>or</i> part-time employee). <b>o:</b> may belong to several (a cake made with nuts, fruit, or both).</p></div>
+    <div class="icard pc"><span class="ic">📦</span><h4>Completeness</h4><p><b>Total</b> (double line out of the superclass): every superclass member is in a subclass. <b>Partial</b> (single line): some are not. Independent of d / o, hence 4 combinations.</p></div>
+    <div class="icard pc"><span class="ic">🧬</span><h4>Inheritance &amp; lattices</h4><p>Subclasses <b>inherit</b> all attributes and relationships of the superclass (PERSON: id, name, address, age → EMPLOYEE, CUSTOMER). A subclass with several superclasses (Engineer_Manager) is a <b>specialization lattice</b> = multiple inheritance.</p></div>
+  </div>
+  <aside class="notes"><b>3 min.</b> Chapter 2 §2.3.1.5–2.3.1.6. The two choices are independent, so students must give <b>two words</b>: e.g. "disjoint, total". Link back to the VOTER / CANDIDATE / OFFICER slide: that one is overlapping and partial.</aside>
+</section>
+<section data-part="3">
+<div class="toprow"><span class="kicker">EER · Chapter 2 notes</span><span class="tag min">★ from the course notes</span></div>
+  <h2>Aggregation: treat a relationship as an entity</h2>
+  <div class="split">
+    <div class="diag "><svg class="ersvg " viewBox="0 0 450 336" role="img" aria-label="Aggregation: the works-on relationship treated as an entity and linked to MANAGER"><path class="l" d="M100.0,100.0 L165.0,100.0"/><path class="l" d="M255.0,100.0 L320.0,100.0"/><path class="l" d="M210.0,66.0 L210.0,48.0"/><path class="l" d="M210.0,172.0 L210.0,215.0"/><path class="l" d="M210.0,262.0 L210.0,290.0"/><rect x="10" y="22" width="430" height="150" rx="12" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="7 5"/><rect class="e " x="12.0" y="81.0" width="116" height="38" rx="5"/><text class="te" x="70.0" y="100.0" text-anchor="middle" dominant-baseline="central" >EMPLOYEE</text><rect class="e " x="320.0" y="81.0" width="100" height="38" rx="5"/><text class="te" x="370.0" y="100.0" text-anchor="middle" dominant-baseline="central" >BRANCH</text><rect class="e " x="165.0" y="23.0" width="90" height="34" rx="5"/><text class="te" x="210.0" y="40.0" text-anchor="middle" dominant-baseline="central" >JOB</text><polygon class="r" points="210,71.0 268.0,100 210,129.0 152.0,100"/><text class="tr" x="210.0" y="100.0" text-anchor="middle" dominant-baseline="central" >works on</text><polygon class="r" points="210,209.0 268.0,238 210,267.0 152.0,238"/><text class="tr" x="210.0" y="238.0" text-anchor="middle" dominant-baseline="central" >manages</text><rect class="e " x="152.0" y="289.0" width="116" height="38" rx="5"/><text class="te" x="210.0" y="308.0" text-anchor="middle" dominant-baseline="central" >MANAGER</text><text class="tn b" x="430.0" y="186.0" text-anchor="end" dominant-baseline="central" >aggregate</text></svg><p class="cap">The dashed box makes the whole <b>works-on</b> relationship act as one higher-level entity, so MANAGER can be linked to it.</p></div>
+    <div class="dlist">
+      <div class="icard pc"><span class="ic">❓</span><h4>The problem</h4><p>EMPLOYEE works on a JOB at a BRANCH (ternary). We also want to record <b>who manages</b> each such assignment. Not every worker is a manager, so the managers cannot just be merged into works-on.</p></div>
+      <div class="icard pc"><span class="ic">📦</span><h4>The fix</h4><p><b>Aggregation</b>: wrap works-on in a box, then relate that box to MANAGER through <i>manages</i>.</p></div>
+      <div class="icard pc"><span class="ic">🧱</span><h4>Alternative</h4><p>Give the assignment its own entity (an <b>associative entity</b>, e.g. ASSIGNMENT) and relate MANAGER to it. Same meaning, more common in practice.</p></div>
+      <div class="callout tip mt0" style="font-size:14.5px"><span class="lbl">🎓 Remember</span>Aggregation = "relationship-as-entity" abstraction. It is part of EER, not basic ER.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>2 min.</b> Chapter 2 §2.3.1.4.3. Keep it light: this is rarely asked beyond a definition and a sketch. Draw the before (ternary works-on, no way to attach managers) and after (dashed box) on the board.</aside>
+</section>
+<section data-part="3">
+<div class="toprow"><span class="kicker">Cheat sheet</span><span class="tag min">reference</span></div>
+  <h2>24 ER terms in one place</h2>
+  <div class="gl"><div><b>Entity</b><span>A distinguishable thing we store data about.</span></div><div><b>Entity set / type</b><span>All entities of one kind; the box.</span></div><div><b>Instance</b><span>One concrete entity, a future row.</span></div><div><b>Attribute</b><span>A property of an entity or relationship.</span></div><div><b>Domain</b><span>Allowed values of an attribute, e.g. <i>M, F, O</i>.</span></div><div><b>Composite</b><span>Attribute built from parts (name).</span></div><div><b>Multivalued</b><span>Attribute with several values (phone_no).</span></div><div><b>Derived</b><span>Computed from other data (age).</span></div><div><b>Primary key</b><span>Chosen unique identifier; underlined.</span></div><div><b>Foreign key</b><span>Reference to another entity's key; not in Chen.</span></div><div><b>Relationship</b><span>Association between entities; the diamond.</span></div><div><b>Degree</b><span>How many entity sets in a relationship.</span></div><div><b>Role</b><span>The part an entity plays in a relationship.</span></div><div><b>Cardinality</b><span>Maximum participation: 1 or N.</span></div><div><b>Participation</b><span>Minimum: total (must) or partial (may).</span></div><div><b>(min,max)</b><span>Numeric form of both, beside the entity.</span></div><div><b>Weak entity</b><span>Needs an owner to be identified; double box.</span></div><div><b>Identifying rel.</b><span>Links weak entity to owner; double diamond.</span></div><div><b>Partial key / discriminator</b><span>Tells apart a weak entity's members under one owner; dashed underline.</span></div><div><b>ISA</b><span>Sub-type / super-type; the triangle.</span></div><div><b>Aggregation</b><span>A relationship treated as an entity.</span></div><div><b>Associative entity</b><span>M:N relationship promoted to a box.</span></div><div><b>EER</b><span>Enhanced ER: adds ISA, aggregation, etc.</span></div><div><b>Schema vs instance</b><span>Design (diagram) vs the data right now.</span></div></div>
+  <aside class="notes"><b>Reference slide.</b> Leave it up while students do the check-in question: "pick any term, explain it without looking." Not meant to be read out.</aside>
+</section>
+<section data-part="3">
+<div class="toprow"><span class="kicker">Arrow method</span></div>
+  <h2>Arrow notation: show cardinality with line ends</h2>
+  <div class="g3">
+    <div class="diag "><svg class="ersvg " viewBox="0 0 440 92" role="img" aria-label="CITIZEN holds NID_CARD"><defs><marker id="ah38" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#cbd5ff" stroke-width="2"/></marker></defs><path class="l" d="M154.0,46.0 L114.0,46.0" marker-end="url(#ah38)"/><path class="l" d="M286.0,46.0 L326.0,46.0" marker-end="url(#ah38)"/><rect class="e " x="10.0" y="26.0" width="104" height="40" rx="5"/><text class="te" x="62.0" y="46.0" text-anchor="middle" dominant-baseline="central" >CITIZEN</text><rect class="e " x="326.0" y="26.0" width="104" height="40" rx="5"/><text class="te" x="378.0" y="46.0" text-anchor="middle" dominant-baseline="central" >NID_CARD</text><polygon class="r" points="220,16.0 286.0,46 220,76.0 154.0,46"/><text class="tr" x="220.0" y="46.0" text-anchor="middle" dominant-baseline="central" >holds</text></svg><p class="cap"><b>1:1.</b> Arrows to <i>both</i> entities: each citizen has at most one card, each card at most one citizen.</p></div>
+    <div class="diag "><svg class="ersvg " viewBox="0 0 440 92" role="img" aria-label="STATION has VOTER"><defs><marker id="ah39" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#cbd5ff" stroke-width="2"/></marker></defs><path class="l" d="M154.0,46.0 L114.0,46.0" marker-end="url(#ah39)"/><path class="l" d="M286.0,46.0 L326.0,46.0"/><rect class="e " x="10.0" y="26.0" width="104" height="40" rx="5"/><text class="te" x="62.0" y="46.0" text-anchor="middle" dominant-baseline="central" >STATION</text><rect class="e " x="326.0" y="26.0" width="104" height="40" rx="5"/><text class="te" x="378.0" y="46.0" text-anchor="middle" dominant-baseline="central" >VOTER</text><polygon class="r" points="220,16.0 286.0,46 220,76.0 154.0,46"/><text class="tr" x="220.0" y="46.0" text-anchor="middle" dominant-baseline="central" >has</text></svg><p class="cap"><b>1:N (one station, many voters).</b> Arrow to STATION (the "one"), plain line to VOTER (the "many").</p></div>
+    <div class="diag "><svg class="ersvg " viewBox="0 0 440 92" role="img" aria-label="VOTER registered at STATION"><defs><marker id="ah40" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#cbd5ff" stroke-width="2"/></marker></defs><path class="l" d="M154.0,46.0 L114.0,46.0"/><path class="l" d="M286.0,46.0 L326.0,46.0" marker-end="url(#ah40)"/><rect class="e " x="10.0" y="26.0" width="104" height="40" rx="5"/><text class="te" x="62.0" y="46.0" text-anchor="middle" dominant-baseline="central" >VOTER</text><rect class="e " x="326.0" y="26.0" width="104" height="40" rx="5"/><text class="te" x="378.0" y="46.0" text-anchor="middle" dominant-baseline="central" >STATION</text><polygon class="r" points="220,16.0 286.0,46 220,76.0 154.0,46"/><text class="tr" x="220.0" y="39.0" text-anchor="middle" dominant-baseline="central" >registered</text><text class="tr" x="220.0" y="53.0" text-anchor="middle" dominant-baseline="central" >at</text></svg><p class="cap"><b>N:1</b> is the same fact flipped: arrow still points at the "one" side, STATION.</p></div>
+    <div class="diag "><svg class="ersvg " viewBox="0 0 440 92" role="img" aria-label="VOTER votes in ELECTION"><defs><marker id="ah41" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#cbd5ff" stroke-width="2"/></marker></defs><path class="l" d="M154.0,46.0 L114.0,46.0"/><path class="l" d="M286.0,46.0 L326.0,46.0"/><rect class="e " x="10.0" y="26.0" width="104" height="40" rx="5"/><text class="te" x="62.0" y="46.0" text-anchor="middle" dominant-baseline="central" >VOTER</text><rect class="e " x="326.0" y="26.0" width="104" height="40" rx="5"/><text class="te" x="378.0" y="46.0" text-anchor="middle" dominant-baseline="central" >ELECTION</text><polygon class="r" points="220,16.0 286.0,46 220,76.0 154.0,46"/><text class="tr" x="220.0" y="46.0" text-anchor="middle" dominant-baseline="central" >votes in</text></svg><p class="cap"><b>M:N.</b> No arrows: plain lines on both sides, many on each end.</p></div>
+    <div class="diag "><svg class="ersvg " viewBox="0 0 440 92" role="img" aria-label="VOTER registered at STATION"><defs><marker id="ah42" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#cbd5ff" stroke-width="2"/></marker></defs><path class="l dbl" d="M154.0,46.0 L114.0,46.0"/><path class="lbg" d="M154.0,46.0 L114.0,46.0"/><path class="l" d="M286.0,46.0 L326.0,46.0" marker-end="url(#ah42)"/><rect class="e " x="10.0" y="26.0" width="104" height="40" rx="5"/><text class="te" x="62.0" y="46.0" text-anchor="middle" dominant-baseline="central" >VOTER</text><rect class="e " x="326.0" y="26.0" width="104" height="40" rx="5"/><text class="te" x="378.0" y="46.0" text-anchor="middle" dominant-baseline="central" >STATION</text><polygon class="r" points="220,16.0 286.0,46 220,76.0 154.0,46"/><text class="tr" x="220.0" y="39.0" text-anchor="middle" dominant-baseline="central" >registered</text><text class="tr" x="220.0" y="53.0" text-anchor="middle" dominant-baseline="central" >at</text></svg><p class="cap"><b>Total + arrow.</b> Double line to VOTER = every voter must be registered; arrow to STATION = at most one station.</p></div>
+    <div class="callout tip mt0" style="font-size:15px;margin:0"><span class="lbl">🎯 The one rule</span><b>Arrow (→) = "one".</b> It points at the entity that an instance on the <i>other</i> side can link to <u>at most once</u>. Plain line (—) = "many allowed".<br><span style="color:var(--ink-dim);font-size:13.5px">Used in Silberschatz, <i>Database System Concepts</i>.</span></div>
+  </div>
+  <p class="src">Some books write the ratio in numbers instead (1, N, M) or as <span class="mono">l..h</span> next to the line (0..1, 1..*). Same information, different dress.</p>
+  <aside class="notes"><b>3 min.</b> This is the "arrow method" the textbook (Silberschatz) uses instead of writing 1 and N. Drill: cover the caption, show a panel, and let students say the ratio. The arrow points toward the <b>one</b> side. Double line still means total participation, and combines with arrows.</aside>
+</section>
+<section data-part="3">
+<div class="toprow"><span class="kicker">Practice</span></div>
+  <h2>Reading ER diagrams aloud, and 6 classic mistakes</h2>
+  <div class="split">
+    <div>
+      <div class="callout mt0" style="font-size:16.5px"><span class="lbl" style="color:var(--p3)">The sentence template</span>
+        <b>Each</b> <span class="nt">[ENTITY A]</span> <span class="vb">[verb]</span> <b>[one | zero or one | one or more | zero or more]</b> <span class="nt">[ENTITY B]</span>.<br>
+        <b>Each</b> <span class="nt">[ENTITY B]</span> <span class="vb">[reverse verb]</span> <b>[…]</b> <span class="nt">[ENTITY A]</span>.</div>
+      <p class="rowlbl" style="font-family:var(--sans);font-size:12.5px;letter-spacing:.06em;color:var(--ink-faint);text-transform:uppercase;margin:12px 0 6px">Example: DISTRICT ═ divided into ═ CONSTITUENCY (1:N)</p>
+      <div style="display:grid;gap:8px">
+        <div class="callout mt0" style="font-size:16px;border-color:rgba(34,211,238,.45);margin:0">Each <span class="nt">DISTRICT</span> is <span class="vb">divided into</span> <b>one or more</b> <span class="nt">CONSTITUENCIES</span>.</div>
+        <div class="callout mt0" style="font-size:16px;border-color:rgba(34,211,238,.45);margin:0">Each <span class="nt">CONSTITUENCY</span> <span class="vb">belongs to</span> <b>exactly one</b> <span class="nt">DISTRICT</span>.</div>
+      </div>
+      <div class="callout discuss mt2" style="font-size:15px"><span class="lbl">🧪 Try it</span>Read "CANDIDATE represents PARTY" (partial both sides, N:1) in both directions. Then read it with the independent-candidate rule.</div>
+    </div>
+    <div class="g2" style="gap:8px">
+      <div class="icard"><span class="ic">📦</span><h4>1 · Attribute that should be an entity</h4><p>Storing "party name" as text in CANDIDATE repeats it 1,000 times. Make PARTY a box.</p></div>
+      <div class="icard"><span class="ic">🧮</span><h4>2 · Storing derived data</h4><p>age, total_votes: calculate, don't store.</p></div>
+      <div class="icard"><span class="ic">🔗</span><h4>3 · Foreign keys in the ERD</h4><p>station_id inside VOTER is a table idea. In Chen, show the <i>diamond</i> instead.</p></div>
+      <div class="icard"><span class="ic">🏷️</span><h4>4 · Vague verbs</h4><p>"has", "relates to" tell nothing. Say <i>registered at</i>, <i>contests in</i>.</p></div>
+      <div class="icard"><span class="ic">🌐</span><h4>5 · M:N left unexamined</h4><p>Always ask: does the link itself carry data (voted_at)? If yes, it is an attribute of the relationship.</p></div>
+      <div class="icard"><span class="ic">🔑</span><h4>6 · No key</h4><p>Every strong entity needs an underlined key. Weak ones need a partial key.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><b>3 min.</b> Pair work, 60 seconds: each pair reads one relationship aloud both ways. Mistake 3 is the most common among students who already know SQL: they draw tables, not an ER diagram.</aside>
+</section>
+<section data-part="3">
+<div class="toprow"><span class="kicker">Method · Chapter 2 notes</span><span class="tag min">★ from the course notes</span></div>
+  <h2>Five steps to build any ER diagram</h2>
+  <div class="split">
+    <ol class="steps" style="font-size:16.5px">
+      <li><b>Entity identification</b>: usually the <span class="nt">nouns</span> in the requirement.</li>
+      <li><b>Relationship identification</b>: usually the <span class="vb">verbs</span>.</li>
+      <li><b>Cardinality identification</b>: 1:1, 1:N, M:N (and participation).</li>
+      <li><b>Attribute identification</b>: list <i>all</i> types: key, composite, multivalued, derived.</li>
+      <li><b>Create the ERD</b>: place the shapes, connect, label, tidy.</li>
+    </ol>
+    <div>
+      <div class="callout mt0" style="font-size:16px"><span class="lbl" style="color:var(--p3)">Worked example</span>"Make an ER diagram with two entity sets, <b>Customer</b> and <b>Item</b>. A customer can buy any number of items, and the same item can be bought by more than one customer."</div>
+      <div class="diag "><svg class="ersvg " viewBox="0 0 520 90" role="img" aria-label="Many-to-many: CUSTOMER buys ITEM" style="max-width:520px"><path class="l" d="M87.0,45.0 L265.0,45.0"/><path class="l" d="M265.0,45.0 L443.0,45.0"/><rect class="e " x="12.0" y="23.0" width="150" height="44" rx="5"/><text class="te" x="87.0" y="45.0" text-anchor="middle" dominant-baseline="central" >CUSTOMER</text><rect class="e " x="378.0" y="23.0" width="130" height="44" rx="5"/><text class="te" x="443.0" y="45.0" text-anchor="middle" dominant-baseline="central" >ITEM</text><polygon class="r" points="265.0,12.0 333.0,45.0 265.0,78.0 197.0,45.0"/><text class="tr" x="265.0" y="45.0" text-anchor="middle" dominant-baseline="central" >buys</text><text class="tc" x="178.0" y="30.0" text-anchor="middle" dominant-baseline="central" >M</text><text class="tc" x="362.0" y="30.0" text-anchor="middle" dominant-baseline="central" >N</text></svg><p class="cap">1 · nouns: Customer, Item &nbsp;2 · verb: buys &nbsp;3 · many items per customer and many customers per item → <b>M:N</b> &nbsp;4 · attributes: add customer_id, name…, item_id, price… &nbsp;5 · draw.</p></div>
+    </div>
+  </div>
+  <aside class="notes"><b>2 min.</b> Chapter 2 §2.5. This is exactly the method used for the election case later: say so. Let students attach attributes themselves to the Customer/Item diagram (customer_id, name, phone; item_id, name, price) and add <i>quantity</i> or <i>purchase_date</i> as relationship attributes.</aside>
+</section>
+<section data-part="3">
+<div class="toprow"><span class="kicker">Practice · Chapter 2 notes</span><span class="tag demo">worked solution</span></div>
+  <h2>Worked example: UPS shipment tracking</h2>
+  <div class="split l">
+    <div>
+      <div class="diag "><svg class="ersvg " viewBox="0 0 860 372" role="img" aria-label="UPS shipment tracking ER diagram"><path class="l dbl" d="M225.0,160.0 L330.0,112.0"/><path class="lbg" d="M225.0,160.0 L330.0,112.0"/><path class="l" d="M330.0,112.0 L475.0,62.0"/><path class="l dbl" d="M225.0,192.0 L330.0,240.0"/><path class="lbg" d="M225.0,192.0 L330.0,240.0"/><path class="l" d="M330.0,240.0 L475.0,285.0"/><path class="l" d="M50.0,80.0 L150.0,175.0"/><path class="l" d="M140.0,32.0 L150.0,175.0"/><path class="l" d="M245.0,48.0 L150.0,175.0"/><path class="l" d="M62.0,240.0 L150.0,175.0"/><path class="l" d="M110.0,300.0 L150.0,175.0"/><path class="l" d="M235.0,322.0 L150.0,175.0"/><path class="l" d="M720.0,24.0 L560.0,60.0"/><path class="l" d="M780.0,76.0 L560.0,60.0"/><path class="l" d="M700.0,112.0 L560.0,60.0"/><path class="l" d="M700.0,238.0 L560.0,290.0"/><path class="l" d="M790.0,300.0 L560.0,290.0"/><path class="l" d="M690.0,344.0 L560.0,290.0"/><rect class="e " x="75.0" y="153.0" width="150" height="44" rx="5"/><text class="te" x="150.0" y="175.0" text-anchor="middle" dominant-baseline="central" >SHIPPED_ITEM</text><ellipse class="a" cx="50.0" cy="80.0" rx="40.0" ry="16.0"/><text class="ta" x="50.0" y="80.0" text-anchor="middle" dominant-baseline="central" >item_no</text><line class="ul" x1="25.5" x2="74.5" y1="88.0" y2="88.0"/><ellipse class="a" cx="140.0" cy="32.0" rx="40.0" ry="16.0"/><text class="ta" x="140.0" y="32.0" text-anchor="middle" dominant-baseline="central" >weight</text><ellipse class="a" cx="245.0" cy="48.0" rx="49.8" ry="16.0"/><text class="ta" x="245.0" y="48.0" text-anchor="middle" dominant-baseline="central" >dimensions</text><ellipse class="a" cx="62.0" cy="240.0" rx="64.1" ry="16.0"/><text class="ta" x="62.0" y="240.0" text-anchor="middle" dominant-baseline="central" >final_delivery</text><ellipse class="a" cx="110.0" cy="300.0" rx="60.5" ry="16.0"/><text class="ta" x="110.0" y="300.0" text-anchor="middle" dominant-baseline="central" >insurance_amt</text><ellipse class="a" cx="235.0" cy="322.0" rx="53.3" ry="16.0"/><text class="ta" x="235.0" y="322.0" text-anchor="middle" dominant-baseline="central" >destination</text><rect class="e " x="485.0" y="38.0" width="150" height="44" rx="5"/><text class="te" x="560.0" y="60.0" text-anchor="middle" dominant-baseline="central" >RETAIL_CENTER</text><ellipse class="a" cx="720.0" cy="24.0" rx="46.2" ry="16.0"/><text class="ta" x="720.0" y="24.0" text-anchor="middle" dominant-baseline="central" >center_id</text><line class="ul" x1="688.5" x2="751.5" y1="32.0" y2="32.0"/><ellipse class="a" cx="780.0" cy="76.0" rx="35.0" ry="16.0"/><text class="ta" x="780.0" y="76.0" text-anchor="middle" dominant-baseline="central" >type</text><ellipse class="a" cx="700.0" cy="112.0" rx="39.0" ry="16.0"/><text class="ta" x="700.0" y="112.0" text-anchor="middle" dominant-baseline="central" >address</text><rect class="e " x="475.0" y="268.0" width="170" height="44" rx="5"/><text class="te" x="560.0" y="290.0" text-anchor="middle" dominant-baseline="central" >TRANSPORT_EVENT</text><ellipse class="a" cx="700.0" cy="238.0" rx="53.3" ry="16.0"/><text class="ta" x="700.0" y="238.0" text-anchor="middle" dominant-baseline="central" >schedule_no</text><line class="ul" x1="661.5" x2="738.5" y1="246.0" y2="246.0"/><ellipse class="a" cx="790.0" cy="300.0" rx="35.0" ry="16.0"/><text class="ta" x="790.0" y="300.0" text-anchor="middle" dominant-baseline="central" >type</text><ellipse class="a" cx="690.0" cy="344.0" rx="64.1" ry="16.0"/><text class="ta" x="690.0" y="344.0" text-anchor="middle" dominant-baseline="central" >delivery_route</text><polygon class="r" points="330,81.0 395.0,112 330,143.0 265.0,112"/><text class="tr" x="330.0" y="105.0" text-anchor="middle" dominant-baseline="central" >received</text><text class="tr" x="330.0" y="119.0" text-anchor="middle" dominant-baseline="central" >at</text><polygon class="r" points="330,209.0 395.0,240 330,271.0 265.0,240"/><text class="tr" x="330.0" y="233.0" text-anchor="middle" dominant-baseline="central" >travels</text><text class="tr" x="330.0" y="247.0" text-anchor="middle" dominant-baseline="central" >via</text><text class="tc" x="246.0" y="124.0" text-anchor="middle" dominant-baseline="central" >N</text><text class="tc" x="452.0" y="78.0" text-anchor="middle" dominant-baseline="central" >1</text><text class="tc" x="246.0" y="222.0" text-anchor="middle" dominant-baseline="central" >M</text><text class="tc" x="452.0" y="268.0" text-anchor="middle" dominant-baseline="central" >N</text></svg><p class="cap">Chen solution. Every item is received at one centre (total on SHIPPED_ITEM) and travels via one or more transport events (total again). Both underlined keys are unique ids from the requirement.</p></div>
+    </div>
+    <div>
+      <div class="callout mt0" style="font-size:14px"><span class="lbl" style="color:var(--p3)">Requirement (abridged)</span>
+        <b>Shipped items</b>: item number (unique), weight, dimensions, insurance amount, destination, final delivery date. Each is received into the system at a <b>single retail center</b> (type, unique ID, address). Items reach their destination via <b>one or more transportation events</b> (unique schedule number, type such as flight or truck, delivery route).</div>
+      <div class="icard pc"><span class="ic">🧪</span><h4>Apply the 5 steps</h4><p>Nouns → 3 entities · verbs "received at", "travels via" · ratios N:1 and M:N · attributes straight from the text.</p><span class="meta">Challenge: add an event timestamp. Where does it belong?</span></div>
+    </div>
+  </div>
+  <aside class="notes"><b>3 min.</b> The requirement is from the Chapter 2 notes. Answer to the challenge: the timestamp of an item being on an event is a <b>relationship attribute</b> of <i>travels via</i> (it describes the pairing, not the item or the event alone). Note the many-to-many relationship will need a junction table.</aside>
+</section>
+<section class="pdiv" data-part="4" data-label="Part 4 · Other notations" data-t="00:53" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(244,114,182,.17), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum">04</div>
+    <div>
+      <p class="kicker">Part 4 · 10 min</p>
+      <p class="big">Other ways to <span class="pg">draw it</span></p>
+      <p class="dsub">Crow's foot, UML, text-based diagrams, and tools that draw for you</p>
+      <div class="pchips"><span>🐦 Crow's foot</span><span>📦 UML class</span><span>⌨️ Mermaid · DBML</span><span>🧰 Tools</span></div>
+    </div>
+  </div>
+  <aside class="notes">Part 4 runs 00:53–01:03.</aside>
+</section>
+<section data-part="4">
+<div class="toprow"><span class="kicker">Same idea, different dress</span></div>
+  <h2>Notation families at a glance</h2>
+  <table class="tb">
+    <tr><th>Notation</th><th>One-to-many looks like…</th><th>Entities show</th><th>Best for</th><th>You will see it in</th></tr>
+    <tr><td>Chen <span class="muted" style="font-weight:400">(1976)</span></td><td><svg class="ersvg " viewBox="0 0 170 44" role="img" aria-label="Chen 1:N"><path class="l" d="M30.0,22.0 L150.0,22.0"/><rect class="e" x="4" y="10" width="30" height="24" rx="3"/><rect class="e" x="136" y="10" width="30" height="24" rx="3"/><polygon class="r" points="85,6 111,22 85,38 59,22"/><text class="tc sm" x="44.0" y="10.0" text-anchor="middle" dominant-baseline="central" >1</text><text class="tc sm" x="126.0" y="10.0" text-anchor="middle" dominant-baseline="central" >N</text></svg></td><td>name only; attributes are ellipses</td><td>Teaching, exams, conceptual design</td><td>Textbooks (Elmasri), ERDPlus, draw.io</td></tr>
+    <tr><td>Arrow</td><td><svg class="ersvg " viewBox="0 0 170 44" role="img" aria-label="Arrow 1:N"><defs><marker id="ah46" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L11,6 L1,11" fill="none" stroke="#cbd5ff" stroke-width="2"/></marker></defs><path class="l" d="M30.0,22.0 L59.0,22.0"/><path class="l" d="M111.0,22.0 L136.0,22.0" marker-end="url(#ah46)"/><rect class="e" x="4" y="10" width="30" height="24" rx="3"/><rect class="e" x="136" y="10" width="30" height="24" rx="3"/><polygon class="r" points="85,6 111,22 85,38 59,22"/></svg></td><td>same shapes; arrows give "one"</td><td>Compact textbook diagrams</td><td>Silberschatz <i>Database System Concepts</i></td></tr>
+    <tr class="hi"><td>Crow's foot <span class="muted" style="font-weight:400">(IE)</span></td><td><svg class="ersvg " viewBox="0 0 170 44" role="img" aria-label="Crow's foot 1:N"><path class="l" d="M34.0,22.0 L136.0,22.0"/><rect class="box" x="4" y="8" width="30" height="28" rx="3"/><rect class="box" x="136" y="8" width="30" height="28" rx="3"/><line class="cf" x1="44.0" y1="30.0" x2="44.0" y2="14.0"/><line class="cf" x1="51.0" y1="30.0" x2="51.0" y2="14.0"/><line class="cf" x1="121.0" y1="22.0" x2="136.0" y2="13.0"/><line class="cf" x1="121.0" y1="22.0" x2="136.0" y2="22.0"/><line class="cf" x1="121.0" y1="22.0" x2="136.0" y2="31.0"/><circle class="cfo" cx="110.0" cy="22.0" r="5.5"/></svg></td><td>name + attribute list with PK / FK</td><td>Real projects, logical design</td><td>MySQL Workbench, dbdiagram, Lucidchart</td></tr>
+    <tr><td>UML class</td><td><svg class="ersvg " viewBox="0 0 170 44" role="img" aria-label="UML 1:N"><path class="l" d="M34.0,22.0 L136.0,22.0"/><rect class="box" x="4" y="8" width="30" height="28" rx="2"/><line class="box" x1="4" x2="34" y1="17" y2="17"/><rect class="box" x="136" y="8" width="30" height="28" rx="2"/><line class="box" x1="136" x2="166" y1="17" y2="17"/><text class="mono" x="44.0" y="12.0" text-anchor="middle" dominant-baseline="central" >1</text><text class="mono" x="126.0" y="12.0" text-anchor="middle" dominant-baseline="central" >0..*</text></svg></td><td>name + attributes + methods</td><td>Object-oriented teams</td><td>Enterprise Architect, PlantUML, Mermaid</td></tr>
+    <tr><td>Also exist</td><td colspan="4">Barker (Oracle), IDEF1X (US government), Bachman, and (min,max) "look-here" style. Learn the concepts once; switching dress takes minutes.</td></tr>
+  </table>
+  <div class="callout tip mt2" style="font-size:15.5px"><span class="lbl">🎓 Exam vs industry</span>For this course and most exams: <b>Chen</b> (or the arrow variant). In job projects you will meet <b>crow's foot</b> far more often, because tools generate it from the database.</div>
+  <aside class="notes"><b>2 min.</b> The point is: the <i>concepts</i> (entity, attribute, relationship, cardinality, participation) are identical; only the glyphs differ. Zoom into the crow's foot symbols: bar = one, circle = zero, three prongs = many.</aside>
+</section>
+<section data-part="4">
+<div class="toprow"><span class="kicker">One model, three dresses</span></div>
+  <h2>VOTER registered at POLLING_STATION, drawn three ways</h2>
+  <div class="g3">
+    <div class="diag "><p class="cap" style="margin:0 0 4px;text-align:center"><b>Chen</b></p><svg class="ersvg " viewBox="0 0 360 290" role="img" aria-label="Chen notation"><path class="l dbl" d="M180.0,66.0 L180.0,120.0"/><path class="lbg" d="M180.0,66.0 L180.0,120.0"/><path class="l" d="M180.0,180.0 L180.0,232.0"/><path class="l" d="M118.0,44.0 L105.0,44.0"/><rect class="e " x="105.0" y="22.0" width="150" height="44" rx="5"/><text class="te" x="180.0" y="44.0" text-anchor="middle" dominant-baseline="central" >VOTER</text><polygon class="r" points="180,116.0 255.0,150 180,184.0 105.0,150"/><text class="tr" x="180.0" y="143.0" text-anchor="middle" dominant-baseline="central" >registered</text><text class="tr" x="180.0" y="157.0" text-anchor="middle" dominant-baseline="central" >at</text><rect class="e " x="85.0" y="234.0" width="190" height="44" rx="5"/><text class="te" x="180.0" y="256.0" text-anchor="middle" dominant-baseline="central" >POLLING_STATION</text><text class="tc" x="200.0" y="90.0" text-anchor="middle" dominant-baseline="central" >N</text><text class="tc" x="200.0" y="210.0" text-anchor="middle" dominant-baseline="central" >1</text><ellipse class="a" cx="70.0" cy="44.0" rx="48.0" ry="16.0"/><text class="ta" x="70.0" y="44.0" text-anchor="middle" dominant-baseline="central" >voter_id</text><line class="ul" x1="42.0" x2="98.0" y1="52.0" y2="52.0"/></svg><p class="cap">Diamond; N and 1 beside the lines; double line = total.</p></div>
+    <div class="diag "><p class="cap" style="margin:0 0 4px;text-align:center"><b>Crow's foot</b></p><svg class="ersvg " viewBox="0 0 360 262" role="img" aria-label="Crow's foot notation"><path class="l" d="M180.0,120.0 L180.0,176.0"/><rect class="box" x="95" y="20" width="170" height="92" rx="4"/><rect class="boxh" x="95" y="20" width="170" height="26" rx="4"/><text class="tn b" x="180.0" y="33.0" text-anchor="middle" dominant-baseline="central" >VOTER</text><text class="mono" x="105.0" y="57.0" text-anchor="start" dominant-baseline="central" >PK  voter_id</text><text class="mono" x="105.0" y="79.0" text-anchor="start" dominant-baseline="central" >    name</text><text class="mono" x="105.0" y="101.0" text-anchor="start" dominant-baseline="central" >FK  station_id</text><rect class="box" x="80" y="176" width="200" height="70" rx="4"/><rect class="boxh" x="80" y="176" width="200" height="26" rx="4"/><text class="tn b" x="180.0" y="189.0" text-anchor="middle" dominant-baseline="central" >POLLING_STATION</text><text class="mono" x="90.0" y="213.0" text-anchor="start" dominant-baseline="central" >PK  station_id</text><text class="mono" x="90.0" y="235.0" text-anchor="start" dominant-baseline="central" >    name</text><line class="cf" x1="188.0" y1="166.0" x2="172.0" y2="166.0"/><line class="cf" x1="188.0" y1="159.0" x2="172.0" y2="159.0"/><line class="cf" x1="180.0" y1="135.0" x2="171.0" y2="120.0"/><line class="cf" x1="180.0" y1="135.0" x2="180.0" y2="120.0"/><line class="cf" x1="180.0" y1="135.0" x2="189.0" y2="120.0"/><circle class="cfo" cx="180.0" cy="146.0" r="5.5"/><text class="tn" x="206.0" y="150.0" text-anchor="start" dominant-baseline="central" >registered at</text></svg><p class="cap">No diamond. Bar-bar = exactly one; circle + prongs = zero or many. Attributes listed inside the box.</p></div>
+    <div class="diag "><p class="cap" style="margin:0 0 4px;text-align:center"><b>UML class diagram</b></p><svg class="ersvg " viewBox="0 0 360 262" role="img" aria-label="UML class diagram notation"><path class="l" d="M180.0,120.0 L180.0,176.0"/><rect class="box" x="95" y="20" width="170" height="92" rx="4"/><rect class="boxh" x="95" y="20" width="170" height="26" rx="4"/><text class="tn b" x="180.0" y="33.0" text-anchor="middle" dominant-baseline="central" >VOTER</text><text class="mono" x="105.0" y="57.0" text-anchor="start" dominant-baseline="central" >- voter_id : int</text><text class="mono" x="105.0" y="79.0" text-anchor="start" dominant-baseline="central" >- name : string</text><text class="mono" x="105.0" y="101.0" text-anchor="start" dominant-baseline="central" >- age() : int</text><rect class="box" x="80" y="176" width="200" height="70" rx="4"/><rect class="boxh" x="80" y="176" width="200" height="26" rx="4"/><text class="tn b" x="180.0" y="189.0" text-anchor="middle" dominant-baseline="central" >PollingStation</text><text class="mono" x="90.0" y="213.0" text-anchor="start" dominant-baseline="central" >- station_id : int</text><text class="mono" x="90.0" y="235.0" text-anchor="start" dominant-baseline="central" >- name : string</text><text class="tc sm" x="194.0" y="134.0" text-anchor="start" dominant-baseline="central" >*</text><text class="tc sm" x="194.0" y="164.0" text-anchor="start" dominant-baseline="central" >1</text><text class="tn" x="226.0" y="148.0" text-anchor="start" dominant-baseline="central" >registered at</text></svg><p class="cap">Multiplicity text at each end: <b>1</b> and <b>*</b> (0..*). Boxes also list methods.</p></div>
+  </div>
+  <div class="callout tip mt2" style="font-size:15.5px"><span class="lbl">🔎 Read the crow's foot</span>Glyph <b>next to VOTER</b> = how many voters per station → <i>zero or many</i> (circle + prongs). Glyph <b>next to POLLING_STATION</b> = how many stations per voter → <i>exactly one</i> (two bars).</div>
+  <aside class="notes"><b>2 min.</b> The classic crow's-foot trap: the glyph sits at the end <b>near the entity it describes</b>, and describes how many of <i>that</i> entity relate to one of the other. Practice reading each end aloud.</aside>
+</section>
+<section data-part="4">
+<div class="toprow"><span class="kicker">Beyond the mouse</span></div>
+  <h2>Other ways to create an ER diagram</h2>
+  <div class="g4">
+    <div class="icard pc"><span class="ic">✏️</span><h4>Pen, paper, whiteboard</h4><p>Fastest for the first draft and for client meetings. Photograph and redraw later.</p></div>
+    <div class="icard pc"><span class="ic">🖱️</span><h4>Drag-and-drop tools</h4><p><b>draw.io</b> (free) · Lucidchart · ERDPlus · Visual Paradigm · Creately · Miro</p></div>
+    <div class="icard pc"><span class="ic">⌨️</span><h4>Diagram as code</h4><p><b>Mermaid</b> · <b>dbdiagram.io (DBML)</b> · PlantUML. Text lives in Git; diff and review it like code.</p></div>
+    <div class="icard pc"><span class="ic">🔄</span><h4>Reverse-engineer</h4><p>Generate it <b>from an existing database</b>: MySQL Workbench, DBeaver, SQLyog Schema Designer. Always check it.</p></div>
+  </div>
+  <div class="split mt2">
+    <div class="sqlwin sm"><div class="bar"><i></i><i></i><i></i><span>Mermaid · erDiagram (renders on GitHub, Notion, VS Code)</span></div><pre><code class="nohighlight plain">erDiagram
+    DISTRICT ||--|{ CONSTITUENCY : "divided into"
+    CONSTITUENCY ||--o{ POLLING_STATION : has
+    POLLING_STATION ||--o{ VOTER : "registered at"
+    VOTER }o--o{ ELECTION : "voted in"
+    VOTER {
+        int    voter_id PK
+        string name
+        date   date_of_birth
+    }</code></pre></div>
+    <div class="sqlwin sm"><div class="bar"><i></i><i></i><i></i><span>DBML · dbdiagram.io</span></div><pre><code class="nohighlight plain">Table voter {
+  voter_id   int  [pk]
+  name       varchar(80)
+  station_id int  [ref: &gt; polling_station.station_id]
+}
+Table polling_station {
+  station_id int [pk]
+  name       varchar(80)
+}
+// &gt; means many-to-one: many voters, one station</code></pre></div>
+  </div>
+  <p class="src">Mermaid cardinality marks: <span class="mono">||</span> exactly one · <span class="mono">o|</span> zero or one · <span class="mono">o{</span> zero or many · <span class="mono">|{</span> one or many. Both are crow's-foot dialects.</p>
+  <aside class="notes"><b>3 min.</b> Show that text-based tools are version-control friendly. In Mermaid the left marker describes the left entity: <span class="mono">DISTRICT ||--|{ CONSTITUENCY</span> reads "one district has one-or-many constituencies". If projector allows, paste the Mermaid text into mermaid.live to show it render.</aside>
+</section>
+<section class="pdiv" data-part="lab" data-label="Lab · draw.io" data-t="01:03" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(52,211,153,.17), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum ico">🛠️</div>
+    <div>
+      <p class="kicker">Hands-on · 20 min</p>
+      <p class="big">Your first ER diagram in <span class="pg">draw.io</span></p>
+      <p class="dsub">Free, runs in the browser, saves to your own device. No account needed.</p>
+      <div class="pchips"><span>🌐 app.diagrams.net</span><span>▭ Shapes</span><span>🔌 Connectors</span><span>🎨 Edit Style</span><span>💾 Export</span></div>
+    </div>
+  </div>
+  <aside class="notes">Lab runs 01:03–01:23. Laptops out. Circulate; most problems are connectors that do not "stick" to shapes.</aside>
+</section>
+<section data-part="lab">
+<div class="toprow"><span class="kicker">Lab · step 1</span><span class="tag try">▶ do it with me</span></div>
+  <h2>Open draw.io and switch on the ER shapes</h2>
+  <div class="split">
+    <ol class="steps">
+      <li><b>Open</b> <span class="mono">app.diagrams.net</span> in Chrome/Edge (or install the draw.io desktop app).</li>
+      <li>When asked <b>where to save</b>, choose <b>Device</b>. (Google Drive, OneDrive etc. also work.) No sign-up needed.</li>
+      <li><b>Create New Diagram → Blank Diagram</b>. Name it <span class="mono">voter_er.drawio</span>.</li>
+      <li>In the left panel click <b>+ More Shapes…</b> → under <i>General</i> tick <b>Entity Relation</b> → <b>Apply</b>. A new ER palette appears (entity, weak entity, attribute, relationship…).</li>
+      <li>Tip: <b>View → Grid</b> ✓ and <b>View → Page View</b> off. Shapes snap to the grid so the diagram looks tidy.</li>
+    </ol>
+    <div>
+      <div class="dio"><div class="tb1"><span class="lg"></span><span>voter_er.drawio</span><span class="dim">File</span><span class="dim">Edit</span><span class="dim">View</span><span class="dim">Arrange</span><span class="dim">Extras</span></div>
+        <div class="body"><div class="lib"><div class="sec">Search shapes</div>
+  <div class="row" style="background:#fff;border:1px solid #cfd4e6;border-radius:4px;padding:3px 6px;color:#9aa2c0;font-weight:500">🔍 rectangle…</div>
+  <div class="sec">General</div><div class="row"><i></i><i class="el"></i><i class="dm"></i><i></i><i class="el"></i><i class="dm"></i></div>
+  <div class="sec" style="color:#2b46c9">Entity Relation</div><div class="row"><i></i><i class="dr"></i><i class="el"></i><i class="dm"></i><i class="dm dr"></i></div>
+  <div class="more">+ More Shapes…</div></div><div class="canvas"><div style="position:absolute;inset:0;display:grid;place-items:center;color:#a2a9c4;font:600 13px Inter">blank canvas</div></div><div class="fmt"><div class="tabs"><b>Style</b><span>Text</span><span>Arrange</span></div>
+  <div class="f">Fill <em>■</em></div><div class="f">Line <em>■</em></div><div class="f">Pattern <em>solid</em></div><div class="f">Line end <em class="on">none</em></div><div class="f">Edit Style <em>⌘E</em></div></div></div></div>
+      <p class="cap">Simplified mock-up. Menu names can differ a little between draw.io versions.</p>
+      <div class="callout tip mt1" style="font-size:14.5px"><span class="lbl">⚡ Faster</span>Double-click an empty spot on the canvas, type <span class="mono">rectangle</span> and press Enter: the shape search drops one in. Press <span class="kk">Ctrl/⌘ + D</span> to duplicate a selected shape.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>3 min.</b> Do it live on the projector. Menu names verified for the current app.diagrams.net but they drift between versions: if "Entity Relation" is not where you expect, use the shape search box. The in-browser version works offline once loaded (it is a PWA).</aside>
+</section>
+<section data-part="lab">
+<div class="toprow"><span class="kicker">Lab · step 2</span><span class="tag try">▶ do it with me</span></div>
+  <h2>Draw: VOTER registered at POLLING_STATION</h2>
+  <div class="split l">
+    <ol class="steps" style="font-size:14px">
+      <li><b>Entities.</b> Drag two <b>rectangles</b>. Double-click each to type <span class="mono">VOTER</span> and <span class="mono">POLLING_STATION</span>.</li>
+      <li><b>Attributes.</b> Drag <b>ellipses</b>; type voter_id, name, dob… Select the key's text, press <span class="kk">Ctrl/⌘ + U</span> to <u>underline</u> it.</li>
+      <li><b>Relationship.</b> Drag a <b>diamond</b> between the entities; type <span class="mono">registered at</span>.</li>
+      <li><b>Connect.</b> Hover over a shape until blue arrows appear, then drag from an arrow onto the target shape. Its outline turns blue when it will <i>stick</i>. Repeat for every line.</li>
+      <li><b>Plain lines.</b> Select all connectors → Format panel → <b>Arrow</b> tab → set both line ends to <b>None</b>.</li>
+      <li><b>Cardinality.</b> Double-click a connector and type <span class="mono">N</span> or <span class="mono">1</span> near the right entity.</li>
+      <li><b>Total participation.</b> Select the VOTER connector → <span class="kk">Ctrl/⌘ + E</span> (Edit Style) → add <span class="mono">shape=link;</span> for a double line.</li>
+      <li><b>Save</b> <span class="kk">Ctrl/⌘ + S</span>, then <b>File → Export as → PNG</b> for your report.</li>
+    </ol>
+    <div>
+      <div class="dio"><div class="tb1"><span class="lg"></span><span>voter_er.drawio</span><span class="dim">saved to Device ✓</span></div>
+        <div class="body" style="grid-template-columns:1fr 150px"><div class="canvas" style="min-height:300px"><svg class="cv" viewBox="4 66 712 150" preserveAspectRatio="xMidYMid meet"><line x1="70" y1="118" x2="112" y2="142" stroke="#2b2f45" stroke-width="1.6" /><line x1="168" y1="108" x2="168" y2="128" stroke="#2b2f45" stroke-width="1.6" /><line x1="266" y1="118" x2="224" y2="142" stroke="#2b2f45" stroke-width="1.6" /><line x1="224" y1="160" x2="320" y2="160" stroke="#2b2f45" stroke-width="1.6" /><line x1="380" y1="160" x2="468" y2="160" stroke="#2b2f45" stroke-width="1.6" /><line x1="556" y1="118" x2="540" y2="140" stroke="#2b2f45" stroke-width="1.6" /><line x1="640" y1="118" x2="600" y2="140" stroke="#2b2f45" stroke-width="1.6" /><rect x="112" y="138" width="112" height="44" fill="#dae8fc" stroke="#6c8ebf" stroke-width="2"/><text x="168" y="160" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700">VOTER</text><rect x="468" y="138" width="172" height="44" fill="#dae8fc" stroke="#6c8ebf" stroke-width="2"/><text x="554" y="160" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="700">POLLING_STATION</text><polygon points="350,124 410,160 350,196 290,160" fill="#fff2cc" stroke="#d6b656" stroke-width="2"/><text x="350" y="153" text-anchor="middle" dominant-baseline="central" font-size="11.5">registered</text><text x="350" y="167" text-anchor="middle" dominant-baseline="central" font-size="11.5">at</text><ellipse cx="52" cy="100" rx="44" ry="18" fill="#d5e8d4" stroke="#82b366" stroke-width="2"/><text x="52" y="100" text-anchor="middle" dominant-baseline="central" font-size="12" text-decoration="underline">voter_id</text><ellipse cx="168" cy="90" rx="38" ry="18" fill="#d5e8d4" stroke="#82b366" stroke-width="2"/><text x="168" y="90" text-anchor="middle" dominant-baseline="central" font-size="12" >name</text><ellipse cx="286" cy="100" rx="38" ry="18" fill="#d5e8d4" stroke="#82b366" stroke-width="2"/><text x="286" y="100" text-anchor="middle" dominant-baseline="central" font-size="12" >dob</text><ellipse cx="550" cy="100" rx="44" ry="18" fill="#d5e8d4" stroke="#82b366" stroke-width="2"/><text x="550" y="100" text-anchor="middle" dominant-baseline="central" font-size="12" text-decoration="underline">station_id</text><ellipse cx="650" cy="100" rx="38" ry="18" fill="#d5e8d4" stroke="#82b366" stroke-width="2"/><text x="650" y="100" text-anchor="middle" dominant-baseline="central" font-size="12" >name</text><text x="240" y="148" font-size="15" font-weight="700" fill="#b85450">N</text><text x="446" y="148" font-size="15" font-weight="700" fill="#b85450">1</text><line x1="224" y1="156" x2="290" y2="156" stroke="#2b2f45" stroke-width="1.6"/><line x1="224" y1="164" x2="290" y2="164" stroke="#2b2f45" stroke-width="1.6"/></svg></div><div class="fmt"><div class="tabs"><b>Style</b><span>Text</span><span>Arrange</span></div>
+  <div class="f">Fill <em>■</em></div><div class="f">Line <em>■</em></div><div class="f">Pattern <em>solid</em></div><div class="f">Line end <em class="on">none</em></div><div class="f">Edit Style <em>⌘E</em></div></div></div></div>
+      <p class="cap"><b>Result.</b> Your diagram should look like this: one rectangle each, ellipses with the keys underlined, a diamond, N/1 labels, and a double line from VOTER (every voter must be registered).</p>
+    </div>
+  </div>
+  <aside class="notes"><b>6 min.</b> Give students 5 minutes, then check. Typical issues: (a) connector drawn but not attached (drag its end until the shape outline turns blue); (b) arrowheads left on (set to None); (c) forgot to type text before connecting. Underline shortcut is Ctrl/⌘+U while the text is selected.</aside>
+</section>
+<section data-part="lab">
+<div class="toprow"><span class="kicker">Lab · step 3</span><span class="tag demo">🎨 Edit Style cheat-sheet</span></div>
+  <h2>Special Chen shapes with one line of style</h2>
+  <p class="lead" style="font-size:19px">Select a shape or connector, press <span class="kk">Ctrl/⌘ + E</span> (<b>Edit Style</b>) and add the text. Or pick the matching shape from the <b>Entity Relation</b> palette.</p>
+  <table class="tb sm">
+    <tr><th>You want</th><th>Select</th><th>Add to style</th></tr>
+    <tr><td>Weak entity (double rectangle)</td><td>rectangle</td><td class="mono">shape=ext;double=1;margin=3;</td></tr>
+    <tr><td>Multivalued attribute (double ellipse)</td><td>ellipse</td><td class="mono">shape=doubleEllipse;</td></tr>
+    <tr><td>Derived attribute (dashed ellipse)</td><td>ellipse</td><td class="mono">dashed=1;</td></tr>
+    <tr><td>Identifying relationship (double diamond)</td><td>diamond</td><td class="mono">shape=rhombus;double=1;perimeter=rhombusPerimeter;</td></tr>
+    <tr><td>Total participation (double line)</td><td>connector</td><td class="mono">shape=link;</td></tr>
+    <tr><td>Key attribute (underlined text)</td><td>ellipse</td><td class="mono">fontStyle=4;  <span class="muted">(or Ctrl/⌘+U on the text)</span></td></tr>
+    <tr><td>Arrow notation (arrow to the "one" side)</td><td>connector</td><td class="mono">endArrow=open;endFill=0;</td></tr>
+    <tr><td>Plain line, no arrowheads</td><td>connector</td><td class="mono">startArrow=none;endArrow=none;</td></tr>
+  </table>
+  <div class="callout warn mt2" style="font-size:15px"><span class="lbl">⚠️ Partial key</span>draw.io has no dashed-underline text. Underline the text and add a note, or draw a short dashed line under it. Be consistent through the diagram.</div>
+  <aside class="notes"><b>3 min.</b> These are style strings from draw.io's own Entity Relation palette (shape=ext;double=1 and shape=rhombus;double=1) plus standard properties. If one does not behave in a student's version, tell them to use the palette shape instead. The partial-key limitation is real: be upfront.</aside>
+</section>
+<section data-part="lab">
+<div class="toprow"><span class="kicker">Lab · step 4</span><span class="tag demo">🐦 crow's foot</span></div>
+  <h2>Crow's foot in draw.io, plus shortcuts and export</h2>
+  <div class="g3">
+    <div class="icard pc"><span class="ic">🐦</span><h4>Crow's foot line ends</h4><p>Select a connector → Format panel → <b>Arrow</b> tab → open the <b>Line start / Line end</b> drop-down → scroll to the <b>ER</b> shapes at the bottom: ERone, ERmandOne, ERmany, ERoneToMany, ERzeroToOne, ERzeroToMany.</p><span class="meta mono">endArrow=ERzeroToMany;startArrow=ERmandOne;endSize=10;startSize=10;</span></div><div class="icard pc"><span class="ic">⌨️</span><h4>Shortcuts worth learning</h4><p><span class="kk">Ctrl/⌘+D</span> duplicate · <span class="kk">Ctrl/⌘+E</span> edit style · <span class="kk">Ctrl/⌘+U</span> underline · <span class="kk">Ctrl/⌘+Shift+E</span> select edges · <span class="kk">Ctrl/⌘+drag</span> copy · <span class="kk">Ctrl/⌘+Z</span> undo · <span class="kk">Shift+drag</span> constrain</p></div><div class="icard pc"><span class="ic">💾</span><h4>Save &amp; export</h4><p><b>Save</b> as <span class="mono">.drawio</span> (editable). <b>File → Export as</b> PNG (with <i>Include a copy of my diagram</i> ticked, so you can re-open it), SVG or PDF for reports.</p><span class="meta">Always keep the .drawio file: a plain PNG cannot be edited.</span></div>
+  </div>
+  <div class="g3 mt2">
+    <div class="icard pc"><span class="ic">🧰</span><h4>Table-style entities</h4><p>The ER palette includes <b>Entity</b> / <b>Table</b> shapes with rows, handy for crow's foot diagrams that list PK / FK columns.</p></div><div class="icard pc"><span class="ic">⌨️</span><h4>Text → diagram</h4><p>Menu <b>Arrange → Insert → Advanced</b> offers import from text, <b>Mermaid</b> and <b>PlantUML</b>, so the Mermaid code from the last slide can become shapes.</p><span class="meta">Menu wording varies slightly by version.</span></div><div class="icard pc"><span class="ic">🤝</span><h4>Share &amp; review</h4><p>Send the .drawio file, or save to Drive/OneDrive and share a link. Git-friendly too (it is XML).</p></div>
+  </div>
+  <aside class="notes"><b>2 min.</b> Crow's foot arrow names (ERone, ERmandOne, ERmany, ERoneToMany, ERzeroToOne, ERzeroToMany) are the standard draw.io edge arrows. Tell students to test on their own version. If time is short, skip this slide and post the deck.</aside>
+</section>
+<section data-part="lab">
+<div class="toprow"><span class="kicker">Your turn</span><span class="tag try">▶ 10 minutes</span></div>
+  <h2>Exercise: the TBC library</h2>
+  <div class="split">
+    <div>
+      <div class="callout mt0" style="font-size:17px"><span class="lbl" style="color:var(--lab)">Requirement</span>
+        TBC's library has <b>students</b> (student_id, name, <i>several</i> phone numbers). The library owns <b>books</b> (isbn, title, year). A student can <b>borrow</b> many books over time and a book can be borrowed by many students; each loan has an <b>issue date</b> and a <b>return date</b>. Every book has <b>one publisher</b> (name, city), and a publisher publishes many books.</div>
+      <ol class="steps mt2" style="font-size:15px">
+        <li>Underline nouns and verbs; list entity candidates.</li>
+        <li>Mark keys; spot the multivalued attribute.</li>
+        <li>Decide each ratio (1:1, 1:N, M:N) and each participation.</li>
+        <li>Draw it in draw.io in <b>Chen</b>, export a PNG.</li>
+      </ol>
+    </div>
+    <div class="dlist">
+      <div class="icard pc"><span class="ic">✅</span><h4>Checklist</h4><p>▢ every entity has an underlined key<br>▢ phone is a double ellipse<br>▢ issue / return dates sit on the <b>relationship</b>, not on STUDENT or BOOK<br>▢ N / M / 1 beside every line<br>▢ verbs, not "has", on the diamonds</p></div>
+      <div class="icard pc"><span class="ic">🏁</span><h4>Fast finishers</h4><p>Redraw the same model in <b>crow's foot</b> (ER line ends). Which entity do you need to add if a student may borrow the same book twice?</p></div>
+      <div class="callout warn mt0" style="font-size:14.5px"><span class="lbl">🔒 No peeking at slide 36!</span>The full election diagram is coming up. This library is a warm-up of the same skills.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>10 min.</b> Expected answer: STUDENT(student_id, name, phone_no multivalued), BOOK(isbn, title, year), PUBLISHER(publisher_id, name, city); STUDENT M:N BOOK via "borrows" with attributes issue_date, return_date; PUBLISHER 1:N BOOK via "publishes", BOOK total. Fast finisher: borrowing the same book twice means issue_date must be part of the key, so BORROWING becomes an associative entity.</aside>
+</section>
+<section class="pdiv" data-part="5" data-label="Part 5 · Case: e-Election" data-t="01:23" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(56,189,248,.17), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum ico">🗳️</div>
+    <div>
+      <p class="kicker">Case study · 10 min</p>
+      <p class="big">Nepal <span class="pg">e-Election</span></p>
+      <p class="dsub">From a written requirement to a full ER diagram, then to tables</p>
+      <div class="pchips"><span>📝 Requirements</span><span>🔎 Nouns &amp; verbs</span><span>🗺️ Full diagram</span><span>🔒 Secret ballot</span><span>➡️ To SQL</span></div>
+    </div>
+  </div>
+  <aside class="notes">Case runs 01:23–01:33. This is the synthesis of everything above.</aside>
+</section>
+<section data-part="5">
+<div class="toprow"><span class="kicker">The problem</span><span class="tag demo">teaching model</span></div>
+  <h2>Design the database for an electronic election</h2>
+  <div class="split">
+    <ul class="req">
+      <li>Nepal is split into <b>districts</b>; each district has <b>constituencies</b> numbered <i>within</i> the district (Kathmandu-3).</li>
+      <li>Each constituency has several <b>polling stations</b> (name, address).</li>
+      <li>Every <b>voter</b> (name, date of birth, phone numbers) is <b>registered at</b> exactly one station.</li>
+      <li>An <b>election</b> (type, date) is held. We record <i>that</i> a voter voted and when, but <b>never whom</b> they voted for.</li>
+      <li><b>Candidates</b> stand in an election and contest one constituency, each for at most one <b>party</b> (independents allowed).</li>
+      <li>Each electronic <b>ballot</b> is cast at one station for one candidate (or is blank), and is <b>anonymous</b>.</li>
+    </ul>
+    <div>
+      <div class="nums">
+        <div><b>7</b><span>provinces</span></div><div><b>77</b><span>districts</span></div>
+        <div><b>753</b><span>local levels</span></div><div><b>165</b><span>FPTP seats, House of Reps</span></div>
+      </div>
+      <div class="callout tip mt2" style="font-size:15px"><span class="lbl">🧠 Method</span>Underline <b>nouns</b> → entity candidates. Underline <b>verbs</b> → relationship candidates. Anything that is just a detail of a noun → attribute. Then ask "how many?" and "must it?" for each verb.</div><div class="callout warn mt0" style="font-size:14px"><span class="lbl">⚠️ Teaching model</span>A deliberately simplified classroom design inspired by Nepal's federal election structure. It is <b>not</b> the Election Commission's actual system or schema.</div>
+    </div>
+  </div>
+  <aside class="notes"><b>2 min.</b> Context numbers: Nepal has 7 provinces, 77 districts and 753 local levels; the House of Representatives has 275 members: 165 elected from single-member (FPTP) constituencies plus 110 by proportional representation. Our model covers FPTP only; PR lists are an extension exercise. Emphasise: this is a teaching model, not ECN's real design. Ask them to underline nouns and verbs on paper for 60 seconds.</aside>
+</section>
+<section data-part="5">
+<div class="toprow"><span class="kicker">Step 1 + 2</span><span class="tag min">nouns → entities</span></div>
+  <h2>Entities and their attributes</h2>
+  <div class="g4"><div class="icard pc"><h4 class="nt" style="font-size:15px">DISTRICT</h4><p style="margin-top:4px"><span class="ac key">district_id</span><span class="ac ">name</span></p></div><div class="icard pc"><h4 class="nt" style="font-size:15px">CONSTITUENCY (weak)</h4><p style="margin-top:4px"><span class="ac par">const_no</span><span class="ac ">area_km2</span><span class="ac der">voter_count</span></p></div><div class="icard pc"><h4 class="nt" style="font-size:15px">POLLING_STATION</h4><p style="margin-top:4px"><span class="ac key">station_id</span><span class="ac ">name</span><span class="ac comp">address</span></p></div><div class="icard pc"><h4 class="nt" style="font-size:15px">VOTER</h4><p style="margin-top:4px"><span class="ac key">voter_id</span><span class="ac comp">name</span><span class="ac ">date_of_birth</span><span class="ac der">age</span><span class="ac multi">phone_no</span></p></div><div class="icard pc"><h4 class="nt" style="font-size:15px">PARTY</h4><p style="margin-top:4px"><span class="ac key">party_id</span><span class="ac ">name</span><span class="ac ">symbol</span></p></div><div class="icard pc"><h4 class="nt" style="font-size:15px">CANDIDATE</h4><p style="margin-top:4px"><span class="ac key">candidate_id</span><span class="ac ">name</span><span class="ac ">date_of_birth</span></p></div><div class="icard pc"><h4 class="nt" style="font-size:15px">ELECTION</h4><p style="margin-top:4px"><span class="ac key">election_id</span><span class="ac ">type</span><span class="ac ">election_date</span></p></div><div class="icard pc"><h4 class="nt" style="font-size:15px">BALLOT</h4><p style="margin-top:4px"><span class="ac key">ballot_id</span><span class="ac ">cast_on</span><span class="ac ">is_blank</span></p></div></div>
+  <div class="g3 mt2">
+    <div class="callout mt0" style="font-size:14.5px"><span class="lbl" style="color:var(--p5)">Notation key for the chips</span><span class="ac key">underlined = key</span><span class="ac comp">composite</span><span class="ac multi">multivalued</span><span class="ac der">derived</span><span class="ac par">partial key</span></div>
+    <div class="callout mt0" style="font-size:14.5px"><span class="lbl" style="color:var(--p5)">Judgement call</span>Is <i>province</i> an attribute of DISTRICT or its own entity? Here: an attribute, to keep the diagram readable. Add PROVINCE as an exercise.</div>
+    <div class="callout danger mt0" style="font-size:14.5px"><span class="lbl">⚠️ Note</span>BALLOT has <b>no voter_id</b>, and no timestamp precise enough to link it to a person. That is deliberate (see next slides).</div>
+  </div>
+  <aside class="notes"><b>2 min.</b> Eight entities from the nouns in R1–R6. "Voter count" on CONSTITUENCY is derived (count of voters in its stations), so it is a dashed attribute. BALLOT's <i>cast_on</i> is a date, not a time: say why on the privacy slide.</aside>
+</section>
+<section data-part="5">
+<div class="toprow"><span class="kicker">Step 3</span><span class="tag min">verbs → relationships</span></div>
+  <h2>Relationships: ratio and participation for each verb</h2>
+  <table class="tb sm"><tr><th>Relationship</th><th>Entity A</th><th>Entity B</th><th>Ratio</th><th>Participation / notes</th></tr><tr><td><span class="vb">divided into</span></td><td><span class="nt">DISTRICT</span></td><td><span class="nt">CONSTITUENCY</span></td><td><span class="pillr">1 : N</span></td><td>both total · identifying</td></tr><tr><td><span class="vb">has</span></td><td><span class="nt">CONSTITUENCY</span></td><td><span class="nt">POLLING_STATION</span></td><td><span class="pillr">1 : N</span></td><td>both total</td></tr><tr><td><span class="vb">registered at</span></td><td><span class="nt">POLLING_STATION</span></td><td><span class="nt">VOTER</span></td><td><span class="pillr">1 : N</span></td><td>VOTER total</td></tr><tr><td><span class="vb">contests in</span></td><td><span class="nt">CONSTITUENCY</span></td><td><span class="nt">CANDIDATE</span></td><td><span class="pillr">1 : N</span></td><td>CANDIDATE total</td></tr><tr><td><span class="vb">represents</span></td><td><span class="nt">PARTY</span></td><td><span class="nt">CANDIDATE</span></td><td><span class="pillr">1 : N</span></td><td>both partial (independents)</td></tr><tr><td><span class="vb">stands in</span></td><td><span class="nt">ELECTION</span></td><td><span class="nt">CANDIDATE</span></td><td><span class="pillr">1 : N</span></td><td>CANDIDATE total</td></tr><tr><td><span class="vb">cast at</span></td><td><span class="nt">POLLING_STATION</span></td><td><span class="nt">BALLOT</span></td><td><span class="pillr">1 : N</span></td><td>BALLOT total</td></tr><tr><td><span class="vb">cast for</span></td><td><span class="nt">CANDIDATE</span></td><td><span class="nt">BALLOT</span></td><td><span class="pillr">1 : N</span></td><td>both partial (blank ballots)</td></tr><tr class=hi><td><span class="vb">voted in</span></td><td><span class="nt">VOTER</span></td><td><span class="nt">ELECTION</span></td><td><span class="pillr">M : N</span></td><td>both partial · attr <span class="ac">voted_at</span></td></tr></table>
+  <div class="g2 mt2">
+    <div class="callout tip mt0" style="font-size:14.5px"><span class="lbl">Why "cast for" is partial on BALLOT</span>Requirement R6 allows blank ballots, so a ballot need not point to a candidate. Change the rule and the diagram changes.</div>
+    <div class="callout discuss mt0" style="font-size:14.5px"><span class="lbl">Why only ONE M:N?</span>Everything else is 1:N. <i>voted in</i> is the only link where both sides repeat; it also carries its own attribute.</div>
+  </div>
+  <aside class="notes"><b>2 min.</b> Walk every row in 10 seconds. Key teaching moment: the "participation" column is not obvious from the text; it comes from asking the client. Highlight the voted-in row: M:N with an attribute.</aside>
+</section>
+<section data-part="5">
+<div class="toprow"><span class="kicker">The answer</span><span class="tag demo">Chen notation</span></div>
+  <h2>The full ER diagram</h2>
+  <div class="diag pad"><svg class="ersvg " viewBox="0 0 1200 420" role="img" aria-label="Chen ER diagram of the Nepal electronic election database"><path class="l dbl" d="M160.0,50.0 L255.0,50.0"/><path class="lbg" d="M160.0,50.0 L255.0,50.0"/><path class="l dbl" d="M255.0,50.0 L350.0,50.0"/><path class="lbg" d="M255.0,50.0 L350.0,50.0"/><path class="l dbl" d="M500.0,50.0 L595.0,50.0"/><path class="lbg" d="M500.0,50.0 L595.0,50.0"/><path class="l dbl" d="M595.0,50.0 L690.0,50.0"/><path class="lbg" d="M595.0,50.0 L690.0,50.0"/><path class="l" d="M840.0,50.0 L935.0,50.0"/><path class="l dbl" d="M935.0,50.0 L1030.0,50.0"/><path class="lbg" d="M935.0,50.0 L1030.0,50.0"/><path class="l" d="M425.0,72.0 L425.0,150.0"/><path class="l dbl" d="M425.0,150.0 L425.0,238.0"/><path class="lbg" d="M425.0,150.0 L425.0,238.0"/><path class="l" d="M160.0,260.0 L255.0,260.0"/><path class="l" d="M255.0,260.0 L350.0,260.0"/><path class="l" d="M500.0,260.0 L595.0,260.0"/><path class="l" d="M595.0,260.0 L690.0,260.0"/><path class="l" d="M765.0,72.0 L765.0,150.0"/><path class="l dbl" d="M765.0,150.0 L765.0,238.0"/><path class="lbg" d="M765.0,150.0 L765.0,238.0"/><path class="l" d="M1105.0,72.0 L1105.0,150.0"/><path class="l" d="M1105.0,150.0 L1105.0,238.0"/><path class="l" d="M1105.0,282.0 L1105.0,372.0 L765.0,372.0"/><path class="l dbl" d="M765.0,372.0 L425.0,372.0 L425.0,282.0"/><path class="lbg" d="M765.0,372.0 L425.0,372.0 L425.0,282.0"/><path class="l" d="M1000.0,150.0 L1040.0,150.0"/><polygon class="r" points="255,18.0 321.0,50 255,82.0 189.0,50"/><polygon class="r2" points="255,24.4 307.8,50 255,75.6 202.2,50"/><text class="tr" x="255.0" y="43.0" text-anchor="middle" dominant-baseline="central" >divided</text><text class="tr" x="255.0" y="57.0" text-anchor="middle" dominant-baseline="central" >into</text><polygon class="r" points="595,18.0 661.0,50 595,82.0 529.0,50"/><text class="tr" x="595.0" y="50.0" text-anchor="middle" dominant-baseline="central" >has</text><polygon class="r" points="935,18.0 1001.0,50 935,82.0 869.0,50"/><text class="tr" x="935.0" y="43.0" text-anchor="middle" dominant-baseline="central" >registered</text><text class="tr" x="935.0" y="57.0" text-anchor="middle" dominant-baseline="central" >at</text><polygon class="r" points="425,118.0 491.0,150 425,182.0 359.0,150"/><text class="tr" x="425.0" y="143.0" text-anchor="middle" dominant-baseline="central" >contests</text><text class="tr" x="425.0" y="157.0" text-anchor="middle" dominant-baseline="central" >in</text><polygon class="r" points="255,228.0 321.0,260 255,292.0 189.0,260"/><text class="tr" x="255.0" y="260.0" text-anchor="middle" dominant-baseline="central" >represents</text><polygon class="r" points="595,228.0 661.0,260 595,292.0 529.0,260"/><text class="tr" x="595.0" y="260.0" text-anchor="middle" dominant-baseline="central" >cast for</text><polygon class="r" points="765,118.0 831.0,150 765,182.0 699.0,150"/><text class="tr" x="765.0" y="150.0" text-anchor="middle" dominant-baseline="central" >cast at</text><polygon class="r" points="1105,118.0 1171.0,150 1105,182.0 1039.0,150"/><text class="tr" x="1105.0" y="150.0" text-anchor="middle" dominant-baseline="central" >voted in</text><polygon class="r" points="765,340.0 831.0,372 765,404.0 699.0,372"/><text class="tr" x="765.0" y="372.0" text-anchor="middle" dominant-baseline="central" >stands in</text><rect class="e " x="10.0" y="28.0" width="150" height="44" rx="5"/><text class="te" x="85.0" y="50.0" text-anchor="middle" dominant-baseline="central" >DISTRICT</text><rect class="e w " x="350.0" y="28.0" width="150" height="44" rx="5"/><rect class="e2 w" x="355.0" y="33.0" width="140" height="34" rx="3"/><text class="te" x="425.0" y="50.0" text-anchor="middle" dominant-baseline="central" >CONSTITUENCY</text><rect class="e " x="681.0" y="28.0" width="168" height="44" rx="5"/><text class="te" x="765.0" y="50.0" text-anchor="middle" dominant-baseline="central" >POLLING_STATION</text><rect class="e " x="1030.0" y="28.0" width="150" height="44" rx="5"/><text class="te" x="1105.0" y="50.0" text-anchor="middle" dominant-baseline="central" >VOTER</text><rect class="e " x="10.0" y="238.0" width="150" height="44" rx="5"/><text class="te" x="85.0" y="260.0" text-anchor="middle" dominant-baseline="central" >PARTY</text><rect class="e " x="350.0" y="238.0" width="150" height="44" rx="5"/><text class="te" x="425.0" y="260.0" text-anchor="middle" dominant-baseline="central" >CANDIDATE</text><rect class="e " x="690.0" y="238.0" width="150" height="44" rx="5"/><text class="te" x="765.0" y="260.0" text-anchor="middle" dominant-baseline="central" >BALLOT</text><rect class="e " x="1030.0" y="238.0" width="150" height="44" rx="5"/><text class="te" x="1105.0" y="260.0" text-anchor="middle" dominant-baseline="central" >ELECTION</text><ellipse class="a" cx="950.0" cy="150.0" rx="52.0" ry="16.0"/><text class="ta" x="950.0" y="150.0" text-anchor="middle" dominant-baseline="central" >voted_at</text><text class="tc" x="177.0" y="37.0" text-anchor="middle" dominant-baseline="central" >1</text><text class="tc" x="333.0" y="37.0" text-anchor="middle" dominant-baseline="central" >N</text><text class="tc" x="517.0" y="37.0" text-anchor="middle" dominant-baseline="central" >1</text><text class="tc" x="673.0" y="37.0" text-anchor="middle" dominant-baseline="central" >N</text><text class="tc" x="857.0" y="37.0" text-anchor="middle" dominant-baseline="central" >1</text><text class="tc" x="1013.0" y="37.0" text-anchor="middle" dominant-baseline="central" >N</text><text class="tc" x="412.0" y="89.0" text-anchor="middle" dominant-baseline="central" >1</text><text class="tc" x="412.0" y="221.0" text-anchor="middle" dominant-baseline="central" >N</text><text class="tc" x="177.0" y="247.0" text-anchor="middle" dominant-baseline="central" >1</text><text class="tc" x="333.0" y="247.0" text-anchor="middle" dominant-baseline="central" >N</text><text class="tc" x="517.0" y="247.0" text-anchor="middle" dominant-baseline="central" >1</text><text class="tc" x="673.0" y="247.0" text-anchor="middle" dominant-baseline="central" >N</text><text class="tc" x="752.0" y="89.0" text-anchor="middle" dominant-baseline="central" >1</text><text class="tc" x="752.0" y="221.0" text-anchor="middle" dominant-baseline="central" >N</text><text class="tc" x="1092.0" y="89.0" text-anchor="middle" dominant-baseline="central" >M</text><text class="tc" x="1092.0" y="221.0" text-anchor="middle" dominant-baseline="central" >N</text><text class="tc" x="1092.0" y="299.0" text-anchor="middle" dominant-baseline="central" >1</text><text class="tc" x="438.0" y="299.0" text-anchor="middle" dominant-baseline="central" >N</text></svg></div>
+  <p class="cap" style="margin-top:8px"><b>Legend.</b> ▭ entity · ▭▭ weak entity (CONSTITUENCY) · ◇ relationship · ◈ identifying relationship · ═ total participation · ─ partial · <b>1 / N / M</b> cardinality · ⬭ <i>voted_at</i> relationship attribute. Attribute ellipses for each entity are on the previous slide.</p>
+  <aside class="notes"><b>3 min.</b> Walk it as a story: top row = geography (district → constituency → polling station → voter). Bottom row = the contest (party → candidate → ballot; election). Show the single M:N on the right. Ask: "Which line would you remove if ballots did not need to be tied to stations?" Everything is also readable aloud as sentences (use the template).</aside>
+</section>
+<section data-part="5">
+<div class="toprow"><span class="kicker">Design thinking</span></div>
+  <h2>What the diagram says about privacy, identity and rules</h2>
+  <div class="g2">
+    <div class="icard pc"><span class="ic">🔒</span><h4>The secret ballot is a diagram property</h4><p>There is <b>no path</b> from VOTER to BALLOT. Turnout lives in <i>voted in</i> (who voted, when); choices live in <i>cast for</i> (what was chosen). There is no shared key to join them on. Adding a VOTER–BALLOT line would break ballot secrecy.</p><span class="meta">Also coarsen timestamps: <i>cast_on</i> is a date; a precise time could be matched with <i>voted_at</i>.</span></div>
+    <div class="icard pc"><span class="ic">🏷️</span><h4>Weak entity = "Kathmandu-3"</h4><p>CONSTITUENCY has no key of its own. In tables: <span class="mono">PRIMARY KEY (district_id, const_no)</span>.</p></div>
+    <div class="icard pc"><span class="ic">⚖️</span><h4>Partial participation = real-world rules</h4><p>Independent candidates (no PARTY) and blank ballots (no CANDIDATE) are legal, so those lines are single.</p></div>
+    <div class="icard pc"><span class="ic">📎</span><h4>M:N with an attribute</h4><p>VOTER–ELECTION carries <i>voted_at</i>. It will become its own table with a two-column primary key.</p></div>
+  </div>
+  <div class="callout discuss mt2" style="font-size:15px"><span class="lbl">🧩 What we left out (your extensions)</span><b>PROVINCE</b> and <b>LOCAL_LEVEL / WARD</b> above DISTRICT · <b>PR (proportional) lists</b> · <b>EVM device</b> and the <b>ELECTION_OFFICER</b> deployed at a station (a ternary relationship!) · <b>audit log</b> of device events · <b>NOTA</b> / invalid ballot status. Each is one more box and a few lines.</div>
+  <aside class="notes"><b>2 min.</b> Strongest teaching moment of the day: a <b>constraint can be enforced by the shape of the diagram</b>. Mention that real systems also worry about side-channels (timestamps, ordering, small precincts). Invite students to propose extensions; each is a 5-minute exercise.</aside>
+</section>
+<section data-part="5">
+<div class="toprow"><span class="kicker">Same model</span><span class="tag min">crow's foot</span></div>
+  <h2>The election model again, in crow's foot</h2>
+  <div class="diag pad"><svg class="ersvg " viewBox="0 0 1200 420" role="img" aria-label="Crow's foot ER diagram of the Nepal electronic election database"><path class="l dash" d="M160.0,50.0 L255.0,50.0 L350.0,50.0"/><path class="l" d="M500.0,50.0 L595.0,50.0 L690.0,50.0"/><path class="l" d="M840.0,50.0 L935.0,50.0 L1030.0,50.0"/><path class="l" d="M425.0,72.0 L425.0,150.0 L425.0,238.0"/><path class="l" d="M160.0,260.0 L255.0,260.0 L350.0,260.0"/><path class="l" d="M500.0,260.0 L595.0,260.0 L690.0,260.0"/><path class="l" d="M765.0,72.0 L765.0,150.0 L765.0,238.0"/><path class="l" d="M1105.0,72.0 L1105.0,150.0 L1105.0,238.0"/><path class="l" d="M1105.0,282.0 L1105.0,372.0 L765.0,372.0 L425.0,372.0 L425.0,282.0"/><line class="cf" x1="170.0" y1="58.0" x2="170.0" y2="42.0"/><line class="cf" x1="177.0" y1="58.0" x2="177.0" y2="42.0"/><line class="cf" x1="335.0" y1="50.0" x2="350.0" y2="41.0"/><line class="cf" x1="335.0" y1="50.0" x2="350.0" y2="50.0"/><line class="cf" x1="335.0" y1="50.0" x2="350.0" y2="59.0"/><line class="cf" x1="329.0" y1="42.0" x2="329.0" y2="58.0"/><line class="cf" x1="510.0" y1="58.0" x2="510.0" y2="42.0"/><line class="cf" x1="517.0" y1="58.0" x2="517.0" y2="42.0"/><line class="cf" x1="675.0" y1="50.0" x2="690.0" y2="41.0"/><line class="cf" x1="675.0" y1="50.0" x2="690.0" y2="50.0"/><line class="cf" x1="675.0" y1="50.0" x2="690.0" y2="59.0"/><line class="cf" x1="669.0" y1="42.0" x2="669.0" y2="58.0"/><line class="cf" x1="850.0" y1="58.0" x2="850.0" y2="42.0"/><line class="cf" x1="857.0" y1="58.0" x2="857.0" y2="42.0"/><line class="cf" x1="1015.0" y1="50.0" x2="1030.0" y2="41.0"/><line class="cf" x1="1015.0" y1="50.0" x2="1030.0" y2="50.0"/><line class="cf" x1="1015.0" y1="50.0" x2="1030.0" y2="59.0"/><circle class="cfo" cx="1004.0" cy="50.0" r="5.5"/><line class="cf" x1="417.0" y1="82.0" x2="433.0" y2="82.0"/><line class="cf" x1="417.0" y1="89.0" x2="433.0" y2="89.0"/><line class="cf" x1="425.0" y1="223.0" x2="434.0" y2="238.0"/><line class="cf" x1="425.0" y1="223.0" x2="425.0" y2="238.0"/><line class="cf" x1="425.0" y1="223.0" x2="416.0" y2="238.0"/><circle class="cfo" cx="425.0" cy="212.0" r="5.5"/><line class="cf" x1="170.0" y1="268.0" x2="170.0" y2="252.0"/><circle class="cfo" cx="181.0" cy="260.0" r="5.5"/><line class="cf" x1="335.0" y1="260.0" x2="350.0" y2="251.0"/><line class="cf" x1="335.0" y1="260.0" x2="350.0" y2="260.0"/><line class="cf" x1="335.0" y1="260.0" x2="350.0" y2="269.0"/><circle class="cfo" cx="324.0" cy="260.0" r="5.5"/><line class="cf" x1="510.0" y1="268.0" x2="510.0" y2="252.0"/><circle class="cfo" cx="521.0" cy="260.0" r="5.5"/><line class="cf" x1="675.0" y1="260.0" x2="690.0" y2="251.0"/><line class="cf" x1="675.0" y1="260.0" x2="690.0" y2="260.0"/><line class="cf" x1="675.0" y1="260.0" x2="690.0" y2="269.0"/><circle class="cfo" cx="664.0" cy="260.0" r="5.5"/><line class="cf" x1="757.0" y1="82.0" x2="773.0" y2="82.0"/><line class="cf" x1="757.0" y1="89.0" x2="773.0" y2="89.0"/><line class="cf" x1="765.0" y1="223.0" x2="774.0" y2="238.0"/><line class="cf" x1="765.0" y1="223.0" x2="765.0" y2="238.0"/><line class="cf" x1="765.0" y1="223.0" x2="756.0" y2="238.0"/><circle class="cfo" cx="765.0" cy="212.0" r="5.5"/><line class="cf" x1="1105.0" y1="87.0" x2="1096.0" y2="72.0"/><line class="cf" x1="1105.0" y1="87.0" x2="1105.0" y2="72.0"/><line class="cf" x1="1105.0" y1="87.0" x2="1114.0" y2="72.0"/><circle class="cfo" cx="1105.0" cy="98.0" r="5.5"/><line class="cf" x1="1105.0" y1="223.0" x2="1114.0" y2="238.0"/><line class="cf" x1="1105.0" y1="223.0" x2="1105.0" y2="238.0"/><line class="cf" x1="1105.0" y1="223.0" x2="1096.0" y2="238.0"/><circle class="cfo" cx="1105.0" cy="212.0" r="5.5"/><line class="cf" x1="1097.0" y1="292.0" x2="1113.0" y2="292.0"/><line class="cf" x1="1097.0" y1="299.0" x2="1113.0" y2="299.0"/><line class="cf" x1="425.0" y1="297.0" x2="416.0" y2="282.0"/><line class="cf" x1="425.0" y1="297.0" x2="425.0" y2="282.0"/><line class="cf" x1="425.0" y1="297.0" x2="434.0" y2="282.0"/><circle class="cfo" cx="425.0" cy="308.0" r="5.5"/><rect x="208.4" y="39.0" width="93.2" height="22" rx="5" fill="#0e1432"/><text class="tn" x="255.0" y="50.0" text-anchor="middle" dominant-baseline="central" >divided into</text><rect x="578.1" y="39.0" width="33.8" height="22" rx="5" fill="#0e1432"/><text class="tn" x="595.0" y="50.0" text-anchor="middle" dominant-baseline="central" >has</text><rect x="885.1" y="39.0" width="99.8" height="22" rx="5" fill="#0e1432"/><text class="tn" x="935.0" y="50.0" text-anchor="middle" dominant-baseline="central" >registered at</text><rect x="381.7" y="139.0" width="86.6" height="22" rx="5" fill="#0e1432"/><text class="tn" x="425.0" y="150.0" text-anchor="middle" dominant-baseline="central" >contests in</text><rect x="215.0" y="249.0" width="80.0" height="22" rx="5" fill="#0e1432"/><text class="tn" x="255.0" y="260.0" text-anchor="middle" dominant-baseline="central" >represents</text><rect x="561.6" y="249.0" width="66.8" height="22" rx="5" fill="#0e1432"/><text class="tn" x="595.0" y="260.0" text-anchor="middle" dominant-baseline="central" >cast for</text><rect x="734.9" y="139.0" width="60.2" height="22" rx="5" fill="#0e1432"/><text class="tn" x="765.0" y="150.0" text-anchor="middle" dominant-baseline="central" >cast at</text><rect x="1071.6" y="139.0" width="66.8" height="22" rx="5" fill="#0e1432"/><text class="tn" x="1105.0" y="150.0" text-anchor="middle" dominant-baseline="central" >voted in</text><rect x="728.3" y="361.0" width="73.4" height="22" rx="5" fill="#0e1432"/><text class="tn" x="765.0" y="372.0" text-anchor="middle" dominant-baseline="central" >stands in</text><rect class="box" x="10.0" y="28.0" width="150" height="44" rx="4"/><rect class="boxh" x="10.0" y="28.0" width="150" height="22" rx="4"/><text class="tn b" x="85.0" y="39.0" text-anchor="middle" dominant-baseline="central" >DISTRICT</text><text class="mono" x="85.0" y="61.0" text-anchor="middle" dominant-baseline="central" style="font-size:10.5px">district_id</text><rect class="box" x="350.0" y="28.0" width="150" height="44" rx="4"/><rect class="boxh" x="350.0" y="28.0" width="150" height="22" rx="4"/><text class="tn b" x="425.0" y="39.0" text-anchor="middle" dominant-baseline="central" >CONSTITUENCY</text><text class="mono" x="425.0" y="61.0" text-anchor="middle" dominant-baseline="central" style="font-size:10.5px">district_id, const_no</text><rect class="box" x="681.0" y="28.0" width="168" height="44" rx="4"/><rect class="boxh" x="681.0" y="28.0" width="168" height="22" rx="4"/><text class="tn b" x="765.0" y="39.0" text-anchor="middle" dominant-baseline="central" >POLLING_STATION</text><text class="mono" x="765.0" y="61.0" text-anchor="middle" dominant-baseline="central" style="font-size:10.5px">station_id</text><rect class="box" x="1030.0" y="28.0" width="150" height="44" rx="4"/><rect class="boxh" x="1030.0" y="28.0" width="150" height="22" rx="4"/><text class="tn b" x="1105.0" y="39.0" text-anchor="middle" dominant-baseline="central" >VOTER</text><text class="mono" x="1105.0" y="61.0" text-anchor="middle" dominant-baseline="central" style="font-size:10.5px">voter_id</text><rect class="box" x="10.0" y="238.0" width="150" height="44" rx="4"/><rect class="boxh" x="10.0" y="238.0" width="150" height="22" rx="4"/><text class="tn b" x="85.0" y="249.0" text-anchor="middle" dominant-baseline="central" >PARTY</text><text class="mono" x="85.0" y="271.0" text-anchor="middle" dominant-baseline="central" style="font-size:10.5px">party_id</text><rect class="box" x="350.0" y="238.0" width="150" height="44" rx="4"/><rect class="boxh" x="350.0" y="238.0" width="150" height="22" rx="4"/><text class="tn b" x="425.0" y="249.0" text-anchor="middle" dominant-baseline="central" >CANDIDATE</text><text class="mono" x="425.0" y="271.0" text-anchor="middle" dominant-baseline="central" style="font-size:10.5px">candidate_id</text><rect class="box" x="690.0" y="238.0" width="150" height="44" rx="4"/><rect class="boxh" x="690.0" y="238.0" width="150" height="22" rx="4"/><text class="tn b" x="765.0" y="249.0" text-anchor="middle" dominant-baseline="central" >BALLOT</text><text class="mono" x="765.0" y="271.0" text-anchor="middle" dominant-baseline="central" style="font-size:10.5px">ballot_id</text><rect class="box" x="1030.0" y="238.0" width="150" height="44" rx="4"/><rect class="boxh" x="1030.0" y="238.0" width="150" height="22" rx="4"/><text class="tn b" x="1105.0" y="249.0" text-anchor="middle" dominant-baseline="central" >ELECTION</text><text class="mono" x="1105.0" y="271.0" text-anchor="middle" dominant-baseline="central" style="font-size:10.5px">election_id</text></svg></div>
+  <p class="cap" style="margin-top:8px"><b>How to read:</b> bar-bar = exactly one · circle + bar = zero or one · bar + prongs = one or many · circle + prongs = zero or many. Dashed line = identifying relationship (CONSTITUENCY depends on DISTRICT). Each box lists its primary key.</p>
+  <aside class="notes"><b>1.5 min.</b> Compare with the Chen version: same eight entities, same nine relationships. In crow's foot the M:N (VOTER–ELECTION) is drawn directly here; in a physical model a junction table would sit between them.</aside>
+</section>
+<section data-part="5">
+<div class="toprow"><span class="kicker">Preview of Day 2</span><span class="tag min">ER → tables</span></div>
+  <h2>From diagram to tables: three mapping rules</h2>
+  <div class="split">
+    <div class="dlist">
+      <div class="icard pc"><span class="ic">1️⃣</span><h4>1:N → foreign key on the "many" side</h4><p>VOTER gets <span class="mono">station_id</span> pointing at POLLING_STATION. Total participation → <span class="mono">NOT NULL</span>.</p></div>
+      <div class="icard pc"><span class="ic">2️⃣</span><h4>M:N → a new junction table</h4><p>VOTER_ELECTION holds both keys plus <span class="mono">voted_at</span>; primary key = the pair.</p></div>
+      <div class="icard pc"><span class="ic">3️⃣</span><h4>Weak entity → composite primary key</h4><p>CONSTITUENCY = (district_id, const_no).</p></div>
+      <div class="icard pc"><span class="ic">🔒</span><h4>Privacy in SQL</h4><p>BALLOT has <b>no voter_id column</b>: the design is carried into the schema.</p></div>
+    </div>
+    <div class="sqlwin xs"><div class="bar"><i></i><i></i><i></i><span>MySQL · mapping the diagram</span></div><pre><code class="language-sql">CREATE TABLE constituency (          -- weak entity
+  district_id INT NOT NULL,
+  const_no    INT NOT NULL,
+  PRIMARY KEY (district_id, const_no),
+  FOREIGN KEY (district_id) REFERENCES district(district_id)
+);
+
+CREATE TABLE voter_election (        -- M:N + attribute
+  voter_id    INT      NOT NULL,
+  election_id INT      NOT NULL,
+  voted_at    DATETIME NOT NULL,
+  PRIMARY KEY (voter_id, election_id),
+  FOREIGN KEY (voter_id)    REFERENCES voter(voter_id),
+  FOREIGN KEY (election_id) REFERENCES election(election_id)
+);
+
+CREATE TABLE ballot (                -- no voter_id!
+  ballot_id    INT PRIMARY KEY,
+  station_id   INT  NOT NULL,        -- cast at
+  candidate_id INT  NULL,            -- NULL = blank
+  cast_on      DATE NOT NULL,
+  FOREIGN KEY (station_id)   REFERENCES polling_station(station_id),
+  FOREIGN KEY (candidate_id) REFERENCES candidate(candidate_id)
+);</code></pre></div>
+  </div>
+  <aside class="notes"><b>1.5 min.</b> Just a preview: the Day 2 main deck covers the full mapping algorithm (strong, weak, 1:1, 1:N, M:N, multivalued, ISA). The statements shown were run (with their parent tables) in SQLite with foreign keys on; the syntax is identical in MySQL.</aside>
+</section>
+<section data-part="lab">
+  <div class="toprow"><span class="kicker">Quick quiz · 6 questions</span><span class="tag demo">▶ click an answer</span><span class="tag min">score <b data-score style="margin-left:4px">0 / 6</b></span></div>
+  <div class="quiz" data-widget="quiz"><div class="qcard" data-answer="1"><p class="qn">Question 1 of 6</p><p class="qt">Who introduced the Entity-Relationship model, and when?</p><div class="opts"><button><i>A</i>E. F. Codd, 1970</button><button><i>B</i>Peter Chen, 1976</button><button><i>C</i>Raymond Boyce, 1974</button><button><i>D</i>Larry Ellison, 1979</button></div><p class="why"><b>B.</b> Peter Chen published it in ACM TODS in 1976. Codd's 1970 paper was the relational model.</p></div><div class="qcard" data-answer="2"><p class="qn">Question 2 of 6</p><p class="qt">In Chen notation, which shape is a <u>relationship</u>?</p><div class="opts"><button><i>A</i>Rectangle</button><button><i>B</i>Ellipse</button><button><i>C</i>Diamond</button><button><i>D</i>Triangle</button></div><p class="why"><b>C.</b> Rectangle = entity, ellipse = attribute, diamond = relationship, triangle = ISA.</p></div><div class="qcard" data-answer="3"><p class="qn">Question 3 of 6</p><p class="qt">A double ellipse represents a…</p><div class="opts"><button><i>A</i>Key attribute</button><button><i>B</i>Derived attribute</button><button><i>C</i>Weak entity</button><button><i>D</i>Multivalued attribute</button></div><p class="why"><b>D.</b> Double ellipse = multivalued (e.g. phone_no). Derived is dashed; key is underlined.</p></div><div class="qcard" data-answer="1"><p class="qn">Question 4 of 6</p><p class="qt">In arrow notation, the arrowhead points toward…</p><div class="opts"><button><i>A</i>the "many" side</button><button><i>B</i>the "one" side</button><button><i>C</i>the weaker entity</button><button><i>D</i>the relationship set</button></div><p class="why"><b>B.</b> Arrow means "at most one": it points at the "one" side.</p></div><div class="qcard" data-answer="2"><p class="qn">Question 5 of 6</p><p class="qt">VOTER <i>voted in</i> ELECTION is best described as…</p><div class="opts"><button><i>A</i>1:1</button><button><i>B</i>1:N</button><button><i>C</i>M:N, needs a junction table</button><button><i>D</i>ISA</button></div><p class="why"><b>C.</b> A voter takes part in many elections and each election has many voters.</p></div><div class="qcard" data-answer="1"><p class="qn">Question 6 of 6</p><p class="qt">Why is CONSTITUENCY ("Kathmandu-3") a weak entity?</p><div class="opts"><button><i>A</i>It has no attributes</button><button><i>B</i>Its number alone is not unique; it needs the district</button><button><i>C</i>It has many voters</button><button><i>D</i>It is derived from DISTRICT</button></div><p class="why"><b>B.</b> Number 3 exists in many districts; identity = district + number.</p></div>
+    <div class="qnav"><button class="btn" data-q="prev">← Back</button><div class="qdots"></div><button class="btn ok" data-q="next">Next →</button></div>
+  </div>
+  <aside class="notes"><b>3 min.</b> Read the question, count to five, let the room shout A–D, then click. Use the on-slide ← → buttons (the keyboard arrows still move between slides).</aside>
+</section>
+<section data-part="5">
+<div class="toprow"><span class="kicker">Wrap up</span></div>
+  <h2>Recap, homework and what's next 🚀</h2>
+  <div class="g3">
+    <div class="icard pc"><span class="ic">🧠</span><h4>Remember</h4><p>① ER = conceptual blueprint (Chen, 1976).<br>② ▭ entity · ⬭ attribute · ◇ relationship.<br>③ Cardinality = max; participation = min.<br>④ Weak entity: double box + owner.<br>⑤ Arrow → points at the "one".<br>⑥ Crow's foot is what tools use.</p></div>
+    <div class="icard pc"><span class="ic">📋</span><h4>Homework</h4><p>① Finish the TBC-library diagram; export PNG + .drawio.<br>② Extend the election model with <b>PROVINCE</b> and <b>ELECTION_OFFICER</b> (ternary: officer – station – election).<br>③ Redraw the election in crow's foot in draw.io.</p></div>
+    <div class="icard pc"><span class="ic">🔮</span><h4>Next: Day 2 main deck</h4><p>ER → SQL: mapping every construct to <b>CREATE TABLE</b>, data types and constraints (PRIMARY KEY, FOREIGN KEY, NOT NULL, CHECK). Bring your PNGs.</p><span class="meta">Bring your laptop with MySQL working.</span></div>
+  </div>
+  <div class="callout tip mt2" style="font-size:15px"><span class="lbl">📚 Free reading</span>Chen (1976) original paper, <i>ACM TODS</i> · Silberschatz et al., <i>Database System Concepts</i>, ER chapter · Elmasri &amp; Navathe, <i>Fundamentals of Database Systems</i>, ER chapters · draw.io docs: <span class="mono">www.drawio.com/doc</span> · Mermaid ER docs: <span class="mono">mermaid.js.org</span></div>
+  <aside class="notes"><b>1 min.</b> Collect the library exercise diagrams next class. Read the "still fuzzy" answers before Day 2 to decide how long to spend on the recap.</aside>
+</section>
+<section class="pdiv" data-part="2" data-label="Appendix · Chapter 2 revision" data-background-gradient="radial-gradient(800px 560px at 18% 50%, rgba(167,139,250,.17), transparent 70%)">
+  <div class="pwrap">
+    <div class="pnum ico">📎</div>
+    <div>
+      <p class="kicker">Appendix · revision</p>
+      <p class="big">Chapter 2 <span class="pg">revision</span></p>
+      <p class="dsub">Record-based models and exam-style questions</p>
+      <div class="pchips"><span>🗂️ Relational · hierarchical · network</span><span>❓ 10 exam questions</span></div>
+    </div>
+  </div>
+  <aside class="notes">Optional reference slides drawn from the Chapter 2 course notes. Skip in class; post with the deck.</aside>
+</section>
+<section data-part="2">
+<div class="toprow"><span class="kicker">Chapter 2 notes</span><span class="tag min">★ from the course notes</span></div>
+  <h2>Record-based models compared</h2>
+  <table class="tb sm">
+    <tr><th></th><th>Hierarchical</th><th>Network</th><th>Relational</th></tr>
+    <tr><td>Structure</td><td>Tree of records (rooted tree)</td><td>Graph of records</td><td>Tables (relations) of rows and columns</td></tr>
+    <tr><td>Links</td><td>Parent → child; each child has <b>one parent</b></td><td>A record may have <b>many parents</b></td><td>Foreign keys, no physical links</td></tr>
+    <tr><td>Many-to-many</td><td>Not allowed; split into two trees</td><td>Supported directly</td><td>Via a junction table</td></tr>
+    <tr><td>Diagram</td><td>Tree-structure diagram (boxes, arrows)</td><td>Graph-structure diagram</td><td>Schema / ER diagram</td></tr>
+    <tr><td>Origin</td><td>Early mainframe DBMSs</td><td>Fix for hierarchical limits</td><td>E. F. Codd, IBM, 1970</td></tr>
+  </table>
+  <div class="g3 mt2">
+    <div class="icard pc"><span class="ic">📊</span><h4>Relational vocabulary</h4><p><b>Relation</b> = table · <b>tuple</b> = row · <b>attribute</b> = column · <b>domain</b> = allowed values · <b>degree</b> = number of attributes · <b>cardinality</b> of a relation = number of tuples.</p></div>
+    <div class="icard pc"><span class="ic">🧾</span><h4>Relation schema</h4><p>Name + attributes, e.g. <span class="mono">Branch(branchNo, street, city, postcode)</span>. A set of schemas = the relational database schema.</p></div>
+    <div class="icard"><span class="ic">⚠️</span><h4>Two meanings of "degree"</h4><p>Degree of a <i>relationship</i> = entities taking part (2 = binary). Degree of a <i>relation</i> = number of columns. Same word, different things.</p></div>
+  </div>
+  <aside class="notes"><b>Reference.</b> Chapter 2 §2.6. Exam Q5 and Q10 ask for these differences. Memorise one sentence per model: hierarchical = one parent; network = many parents, graph; relational = tables joined by keys.</aside>
+</section>
+<section data-part="2">
+<div class="toprow"><span class="kicker">Chapter 2 notes</span><span class="tag min">★ from the course notes</span></div>
+  <h2>Exam-style questions</h2>
+  <div class="g2">
+    <div class="callout mt0" style="font-size:15px;margin:0"><span class="lbl" style="color:var(--p2)">ER questions</span>
+      <ol style="margin:4px 0 0 1.1em;line-height:1.55">
+        <li>Cardinality vs degree of a relationship?</li>
+        <li>Strong vs weak entity sets, with examples.</li>
+        <li>What is total participation?</li>
+        <li>Generalization and specialization, with an example.</li>
+        <li>Total vs partial participation, with an example.</li>
+        <li>What is a discriminator? Explain the keys used in database design, with examples.</li>
+      </ol></div>
+    <div class="callout mt0" style="font-size:15px;margin:0"><span class="lbl" style="color:var(--p2)">Related theory</span>
+      <ol start="7" style="margin:4px 0 0 1.1em;line-height:1.55">
+        <li>What are data models? Explain the types.</li>
+        <li>Network vs relational data model.</li>
+        <li>Hierarchical vs network vs relational.</li>
+        <li>DBMS vs RDBMS.</li>
+      </ol></div>
+  </div>
+  <div class="callout tip mt2" style="font-size:15px"><span class="lbl">🧭 Where each answer lives in this deck</span>Q1 slides 15 + 17 · Q2 slides 19–20 · Q3, Q5 slide 18 · Q4 slides 21–22 · Q6 slides 14 + 20 · Q7 slide 8 · Q8–9 slide 51 · Q10: revise from the Day 1 deck (not covered here).</div>
+  <aside class="notes"><b>Reference.</b> The ten questions are the Chapter 2 exercise list. DBMS vs RDBMS is covered in Day 1 notes. Use them as the start-of-class quiz next week.</aside>
+</section>
+<section class="pdiv" data-part="1" data-background-gradient="radial-gradient(800px 560px at 50% 45%, rgba(34,211,238,.14), transparent 70%)">
+  <div style="text-align:center">
+    <p class="big" style="font-size:62px;font-family:var(--display);font-weight:800;margin:0 0 14px">Draw first. <span class="grad">Build second.</span> ✏️</p>
+    <p class="dsub" style="font-size:21px;color:var(--ink-dim)">Every good database starts as a sketch someone could read aloud.</p>
+    <p class="dsub" style="font-size:21px;color:var(--ink-dim)">Questions? Find me after class, or <em>gautamrabinraj@gmail.com</em></p>
+    <p class="dsub mt2" style="font-size:19px"><kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>Esc</kbd> overview · <kbd>F</kbd> fullscreen · <kbd>S</kbd> speaker view</p>
+  </div>
+  <aside class="notes"></aside>
+</section>
+
+</div>
+
+<footer>
+  <span><span class="f-name">Er. Rabin Raj Gautam</span> · <span class="f-mail">gautamrabinraj@gmail.com</span></span>
+  <span class="f-day">Advanced Databases · Day 2a · ER Diagrams · <span class="f-part">Welcome</span></span>
+</footer>
+</div>
+
+<script src="lib/reveal/reveal.js"></script>
+<script src="lib/hljs/highlight.min.js"></script>
+<script src="lib/hljs/sql.min.js"></script>
+<script src="assets/deck.js"></script>
+<script src="assets/day1.js"></script>
+</body>
+</html>
